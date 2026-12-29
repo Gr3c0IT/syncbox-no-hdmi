@@ -29,13 +29,12 @@ As of 29 December 2026. All tests used one box, one TCL 55C7K, one Xbox Series X
 - **Fire Stick:** needs its app, because the TCL cannot read that HDMI input (HDCP 2.2).
 - **USB debugging** must stay on.
 - **Variable refresh rate:** tested with a game that stayed close to 120 Hz.
-- **Alexa, brightness from 2% to 9%:** in 0.9 and 0.9.1 it calls a profile instead of dimming the light. The next version removes this.
 - **Delay between picture and lights:** judged by eye, never measured.
 
 ## Not tested yet
 
 - other TVs and processors;
-- what is new in v0.9.1 on the box: firmware type warning and configurable number of LEDs;
+- what is new in v0.9.2 on the box: English pages, Alexa brightness from 1%, firmware type warning and configurable number of LEDs;
 - profiles on the box;
 - ESP32 update from the `/aggiorna` page;
 - full restore of the factory firmware;

@@ -1,4 +1,4 @@
-# Firmware RGB e RGBW, versione 0.9.1
+# Firmware RGB e RGBW, versione 0.9.2
 
 [English](en/rgbw.md)
 
@@ -6,12 +6,12 @@ Due firmware separati per il modulo BK7238 della box, compilati dagli stessi sor
 
 | File | Striscia | Stato |
 |---|---|---|
-| `hdmi_syncbox.yaml` (RGB) | quella originale, 28 zone, alimentata dalla box | la v0.9 è installata e provata su una box vera; le novità della 0.9.1 sono provate solo al PC |
+| `hdmi_syncbox.yaml` (RGB) | quella originale, 28 zone, alimentata dalla box | la v0.9 è installata e provata su una box vera, Alexa compresa; le novità della 0.9.2 sono provate solo al PC |
 | `hdmi_syncbox_rgbw.yaml` (RGBW) | SK6812 RGBW indirizzabile, un chip per LED | **sperimentale: mai provato su una box né su una striscia RGBW** |
 
 Le funzioni sono le stesse: home, mappa, profili, effetti, Alexa e aggiornamento dal browser. La versione RGBW aggiunge il gruppo "Striscia RGBW" (uso e luminosità del LED bianco, ordine dei colori) e la memoria libera.
 
-La pagina mostra "0.9.1 RGB" oppure "0.9.1 RGBW". Se il file scelto in Aggiornamento è per l'altro tipo di striscia, non viene selezionato, compare un avviso e il pulsante diventa "Passa al firmware RGBW" (o RGB). Il tipo si legge anche da un `.uf2` caricato da solo. Le versioni fino alla 0.9.0 non hanno questo controllo.
+La pagina mostra "0.9.2 RGB" oppure "0.9.2 RGBW". Se il file scelto in Aggiornamento è per l'altro tipo di striscia, non viene selezionato, compare un avviso e il pulsante diventa "Passa al firmware RGBW" (o RGB). Il tipo si legge anche da un `.uf2` caricato da solo. Le versioni fino alla 0.9.0 non hanno questo controllo.
 
 ## Avvisi hardware per la striscia RGBW
 
@@ -42,16 +42,28 @@ Per una striscia RGB con un numero di zone diverso da 28 vale lo stesso, ma va a
 
 Velocità massima della striscia RGBW: circa 94 aggiornamenti al secondo con 155 LED, 57 con 256. Oltre 245 LED si scende quindi sotto i 60 della TV. Con più di 122 LED RGBW i fotogrammi intermedi non sono disponibili.
 
+## Lingua delle pagine
+
+Italiano e inglese, secondo la lingua del browser; in tutti gli altri casi inglese. Si cambia dal menu in alto a destra nella home e la scelta resta in quel browser.
+Per aggiungerne una: copiare `web/lingue/en.json` in `web/lingue/<codice>.json` (per esempio `fr.json`), tradurre i valori e `_nome`, poi lanciare `python3 web/genera.py`, che segnala i testi mancanti, e ricompilare.
+I nomi dei profili sono dati: si cambiano dalla pagina, oppure in `profiles` nel file YAML prima di compilare.
+
+## Alexa
+
+La box si presenta come un ponte Philips Hue con un solo dispositivo, senza account né skill: acceso, luminosità dall'1 % al 100 % e colore. "Accendi" porta sempre ad Ambilight.
+Il nome si sceglie prima di compilare con `alexa_name` (predefinito "Striscia"; in inglese per esempio "TV lights").
+
 ## Programma della TV
 
 Non richiede modifiche: legge la mappa dalla box e manda tante zone quante ne ha la box. Il programma accetta fino a 400 zone, la box 256.
 
 ## Cosa è stato provato, solo al PC
 
-- Compilazione: RGB 28 zone (flash 75,7 %, RAM 24,1 %), RGBW 155 zone (76,1 %, 24,2 %), RGBW 256 zone su quattro lati.
+- Compilazione: RGB 28 zone (flash 76,2 %, RAM 24,1 %), RGBW 155 zone (76,6 %, 24,2 %). La configurazione RGBW a 256 zone su quattro lati è stata compilata con la 0.9.1.
 - Segnale RGBW calcolato dal codice reale: nessun errore di bit, impulsi da 0,31/0,92 e 0,62/0,62 µs, nei limiti del datasheet.
 - Configurazioni: 3 e 4 lati, senso orario e antiorario, e rifiuto di quelle oltre i limiti.
-- Pagine: home RGB e RGBW, mappa con 155 e 256 zone, avviso sul tipo di firmware, 12 scenari di aggiornamento simulati.
+- Alexa: ogni percentuale da 1 a 100 cambia solo la luminosità e nessun profilo.
+- Pagine: tutte in italiano e in inglese, home RGB e RGBW, mappa con 155 e 256 zone, avviso sul tipo di firmware, 12 scenari di aggiornamento simulati.
 - Programma TV: 465 e 768 byte per pacchetto, 60 al secondo, lati nell'ordine giusto.
 
 Da provare su hardware: colori e bianco reali, tenuta del segnale su strisce lunghe, consumo, memoria libera durante l'uso.

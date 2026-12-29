@@ -487,8 +487,6 @@ async def to_code(config):
         cg.add(alexa.set_light(await cg.get_variable(conf[CONF_LIGHT])))
         cg.add(alexa.set_ambilight_brightness(await cg.get_variable(conf["ambilight_brightness"])))
         cg.add(alexa.set_name(conf[CONF_NAME]))
-        if CONF_PROFILES in config:
-            cg.add(alexa.set_profiles(profiles))
     if CONF_WEB_UPDATE in config:
         cg.add_define("HDMI_SYNCBOX_WEB_UPDATE")
         cg.add(var.set_update_password(config[CONF_WEB_UPDATE]["password"]))

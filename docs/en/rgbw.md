@@ -1,4 +1,4 @@
-# RGB and RGBW firmware, version 0.9.1
+# RGB and RGBW firmware, version 0.9.2
 
 [Italiano](../rgbw.md)
 
@@ -6,12 +6,12 @@ Two separate firmware builds for the box's BK7238 module, from the same sources:
 
 | File | Strip | Status |
 |---|---|---|
-| `hdmi_syncbox.yaml` (RGB) | the original one, 28 zones, powered by the box | v0.9 is installed and tested on a real box; what is new in 0.9.1 has only been tested on a computer |
+| `hdmi_syncbox.yaml` (RGB) | the original one, 28 zones, powered by the box | v0.9 is installed and tested on a real box, Alexa included; what is new in 0.9.2 has only been tested on a computer |
 | `hdmi_syncbox_rgbw.yaml` (RGBW) | addressable SK6812 RGBW, one chip per LED | **experimental: never tested on a box or on an RGBW strip** |
 
 Both have the same features. The RGBW build adds a "Striscia RGBW" group (use and brightness of the white LED, color order) and shows free memory.
 
-The page shows "0.9.1 RGB" or "0.9.1 RGBW". If the file you pick on the update page is for the other type of strip, it is not selected, a warning appears and the button changes to "Passa al firmware RGBW" (switch to the RGBW firmware) or RGB. Versions up to 0.9.0 do not have this check.
+The page shows "0.9.2 RGB" or "0.9.2 RGBW". If the file you pick on the update page is for the other type of strip, it is not selected, a warning appears and the button changes to "Switch to the RGBW firmware" (or RGB). Versions up to 0.9.0 do not have this check.
 
 ## Hardware warnings for the RGBW strip
 
@@ -42,16 +42,31 @@ The same applies to an RGB strip with a number of zones other than 28, but you m
 
 Top speed of the RGBW strip: about 94 updates per second with 155 LEDs and 57 with 256. Above 245 LEDs it drops below the TV's 60. With more than 122 RGBW LEDs, in-between frames are not available.
 
+## Page language
+
+Italian and English, following the browser's language, with English for everything else. Change it from the menu at the top right of the home page; that browser remembers it.
+
+To add a language, copy `web/lingue/en.json` to `web/lingue/<code>.json` (for example `fr.json`), translate the values and `_nome`, then run `python3 web/genera.py`, which lists any missing text, and rebuild. Paths start from `firmware/bk7238/`.
+
+Profile names are data: change them on the page, or under `profiles` in the YAML file before building.
+
+## Alexa
+
+The box appears as a Philips Hue bridge with a single device, without accounts or skills: on and off, brightness from 1% to 100% and color. "Turn on" always goes back to Ambilight.
+
+Choose the name before building with `alexa_name`. The default is "Striscia" (strip); in English you could use "TV lights".
+
 ## TV program
 
 No changes needed: it reads the map from the box and sends as many zones as the box has. The program accepts up to 400 zones, the box 256.
 
 ## What has been tested, on a computer only
 
-- Builds: RGB 28 zones (flash 75.7%, RAM 24.1%), RGBW 155 zones (76.1%, 24.2%), RGBW 256 zones on four sides.
+- Builds: RGB 28 zones (flash 76.2%, RAM 24.1%), RGBW 155 zones (76.6%, 24.2%). The RGBW setup with 256 zones on four sides was built with 0.9.1.
 - RGBW signal computed by the real code: no bit errors, pulses of 0.31/0.92 and 0.62/0.62 µs, within the datasheet limits.
 - Configurations: 3 and 4 sides, clockwise and counterclockwise, and rejection of those over the limits.
-- Pages: RGB and RGBW home, map with 155 and 256 zones, firmware type warning, 12 simulated update scenarios.
+- Alexa: every percentage from 1 to 100 changes only the brightness and no profile.
+- Pages: all in Italian and English, RGB and RGBW home, map with 155 and 256 zones, firmware type warning, 12 simulated update scenarios.
 - TV program: 465 and 768 bytes per packet, 60 per second, sides in the right order.
 
 Still to test on hardware: real colors and white, signal quality on long strips, power draw and free memory in use.

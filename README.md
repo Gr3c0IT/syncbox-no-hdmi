@@ -33,20 +33,18 @@ Custom firmware and a TV-side sender for the **LSC Smart Connect HDMI Sync Box**
 | Fire Stick 4K Max with VLC | ✅ works through the optional Fire Stick app |
 | Prime Video | ⚠️ menus only, no colors in protected movies |
 | Netflix and DAZN on the TV | ❔ not tested |
-| Alexa | ✅ a real Echo finds the "Striscia" (strip) device and controls it. In these sources, 2% to 9% brightness [calls a profile instead](docs/en/test-log.md#known-limits); the next version removes that |
+| Alexa | ✅ a real Echo finds the "Striscia" (strip) device and controls it. You can [change its name](docs/en/rgbw.md#alexa) |
 | RGBW strip | 🧪 experimental, never tested on a real strip |
 
-The RGB firmware **v0.9** is installed and tested on a real box. These sources are **v0.9.1**, which adds a warning if you pick the firmware for the wrong strip and a configurable number of LEDs. Those additions have only been tested on a computer. Full list: [test log](docs/en/test-log.md).
+The RGB firmware **v0.9** is installed and tested on a real box. These sources are **v0.9.2**, which adds English pages, simpler Alexa brightness, a configurable number of LEDs and a warning if you pick the firmware for the wrong strip. Those additions have only been tested on a computer. Full list: [test log](docs/en/test-log.md).
 
 **Being an Android TV is not enough.** See [which TVs can work](docs/en/compatibility.md) and run the read-only check before you buy or open anything.
 
 ## Control it from your phone
 
-<img src="docs/immagini/v0.7-profili.png" width="700" alt="Box home page with power, profiles, brightness and colors">
+<img src="docs/immagini/home-en.png" width="300" alt="Box home page in English: power, profiles, brightness, smoothness and colors"> <img src="docs/immagini/map-en.png" width="300" alt="Strip map page in English: drag each zone to where it lights up">
 
-<img src="docs/immagini/v0.6-mappa-aggiornamento.png" width="460" alt="Zone map and browser update pages">
-
-Real pages, captured against a simulated box. The interface is in Italian.
+Real pages, captured against a simulated box. They are in English and Italian and follow your browser's language; [other languages](docs/en/rgbw.md#page-language) are easy to add. The names of the starting profiles are in Italian and can be changed.
 
 ## What you need
 
@@ -66,7 +64,7 @@ Real pages, captured against a simulated box. The interface is in Italian.
 | File | `hdmi_syncbox.yaml` | `hdmi_syncbox_rgbw.yaml` |
 | Strip | the original one, 28 zones | SK6812 RGBW, 12 V, 60 LEDs/m, 155 LEDs |
 | Power | the box's own supply | **separate 12 V supply** for the strip, about 5 A (estimate for 2.6 m) |
-| Status | v0.9 installed and tested; v0.9.1 additions tested on a computer only | compiles, **never tested on a real strip** |
+| Status | v0.9 installed and tested; v0.9.2 additions tested on a computer only | compiles, **never tested on a real strip** |
 
 Both files are in `firmware/bk7238/`. They are not interchangeable. Read the [RGBW guide](docs/en/rgbw.md) before wiring anything: it covers the supply, the connector and other strip lengths.
 

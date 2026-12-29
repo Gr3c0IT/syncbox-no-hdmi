@@ -117,8 +117,8 @@ void AlexaServer::refresh_() {
     this->commanded_ms_ = 0;
   }
   this->state_.on = on;
-  // The Ambilight brightness moves in steps: keep the requested value if it is the closest match.
-  if (std::abs(int(this->state_.bri) - bri) > 7)
+  // The Ambilight brightness moves by 1%: keep the requested value if it is the closest match.
+  if (std::abs(int(this->state_.bri) - bri) > 2)
     this->state_.bri = bri;
 }
 
@@ -136,19 +136,6 @@ void AlexaServer::set_brightness_(uint8_t bri) {
   } else {
     this->light_->make_call().set_brightness(level).perform();
   }
-}
-
-// False if this brightness is not a profile.
-bool AlexaServer::apply_profile_(uint8_t bri) {
-#ifdef HDMI_SYNCBOX_PROFILES
-  const int slot = hue_percent(bri) - 2;
-  if (this->profiles_ != nullptr && slot >= 0 && slot < int(Profiles::MAX_PROFILES) &&
-      this->profiles_->get_name(slot)[0] != '\0') {
-    this->profiles_->apply(slot);
-    return true;
-  }
-#endif
-  return false;
 }
 
 // Main loop only.
@@ -169,8 +156,6 @@ void AlexaServer::execute_(const HueCommand &cmd) {
     call.perform();
     return;
   }
-  if (cmd.has_bri && this->apply_profile_(cmd.bri))
-    return;
   if (cmd.has_on && !cmd.has_bri) {
     if (!was_on || !this->is_ambilight_())
       this->light_->turn_on().set_effect("Ambilight").perform();

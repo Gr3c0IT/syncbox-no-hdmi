@@ -2,6 +2,7 @@
 
 | Versione | Novità | Stato |
 |---|---|---|
+| 0.9.2 | pagine in italiano e inglese; Alexa imposta solo la luminosità, dall'1 % al 100 %; nome per Alexa configurabile | novità provate solo al PC |
 | 0.9.1 | nomi RGB e RGBW distinti, con avviso se si carica quello sbagliato; numero di LED configurabile | novità provate solo al PC |
 | 0.9 | Alexa con il solo dispositivo "Striscia" | installata e provata |
 | 0.8 | Alexa in rete locale; gamma ed effetti per la TV | provata sulla box |
@@ -29,7 +30,7 @@ Si aggiunge **Personale**, creato con le regolazioni in uso. I profili sono al m
 
 La box si presenta a un Echo come un ponte Philips Hue. "Accendi la striscia" porta ad Ambilight. Un Echo vero trova "Striscia" e la comanda.
 
-**Nella 0.9 e nella 0.9.1** la luminosità dal 2 % al 9 % richiama un profilo invece di abbassare la luce. La prossima versione toglie questa funzione, così quei valori tornano luminosità normali.
+Le percentuali impostano solo la luminosità. I profili si scelgono dalla pagina della box.
 
 ## Per altri programmi in rete
 

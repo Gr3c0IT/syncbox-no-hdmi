@@ -68,7 +68,7 @@ Rimettere `log_baud: "0"`, ricompilare e creare lo zip:
 ```bash
 esphome compile firmware/bk7238/hdmi_syncbox.yaml
 cp $B/firmware.uf2 rgb.uf2
-python firmware/bk7238/crea_zip.py aggiornamento.zip rgb.uf2=0.9.1-rgb firmware/esp32/syncbox_esp32_v14.7_app_0x20000.bin=14.7
+python firmware/bk7238/crea_zip.py aggiornamento.zip rgb.uf2=0.9.2-rgb firmware/esp32/syncbox_esp32_v14.7_app_0x20000.bin=14.7
 ```
 
 Aprire `http://IP/aggiorna`, scegliere lo zip e inserire `syncbox_ota_password`. Non togliere corrente e non chiudere la pagina fino all'esito. L'aggiornamento dell'ESP32 da questa pagina non è ancora stato provato su una box vera; da terminale sì:

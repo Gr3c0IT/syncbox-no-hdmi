@@ -69,7 +69,7 @@ On the TCL we tested, USB debugging opens port 5555 to the whole home network. E
 
 - **Dark scenes:** `GAMMA=0.4 ./tv.sh avvia` brightens them. The default is 0.5. With box firmware v0.8 or later, set it on the box page.
 - **Black bars** are removed after about 1 second, up to 20% at top and bottom and 14% at the sides.
-- **Game effects** are turned on under "Effetti nei giochi" on the box page. `--fx-demo polizia` shows the police lights without playing.
+- **Game effects** are turned on under "Game effects" on the box page. `--fx-demo polizia` shows the police lights without playing.
 
 For GTA VI, the police effect reads the wanted stars: red and blue while you are chased, slow red while they search. Explosion detection is still unreliable.
 

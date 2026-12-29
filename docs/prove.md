@@ -27,13 +27,12 @@ Stato al 29/12/2026. Tutte su una sola box, un TCL 55C7K, una Xbox Series X e un
 - **Fire Stick:** il TCL non può leggere il suo ingresso HDMI (HDCP 2.2), quindi serve l'app. Le app che vietano la cattura restano senza colori.
 - **Debug USB:** deve restare acceso sulla TV.
 - **Frequenza variabile (VRR):** provata con un gioco rimasto quasi fermo a 120 Hz.
-- **Alexa, luminosità dal 2 % al 9 %:** nella 0.9 e nella 0.9.1 richiama un profilo invece di abbassare la luce. Sarà tolto nella prossima versione.
 - **Ritardo tra immagine e luci:** giudicato a occhio, mai misurato.
 
 ## Da provare
 
 - altre TV e altri processori;
-- novità della v0.9.1 sulla box: avviso sul tipo di firmware e numero di LED configurabile;
+- novità della v0.9.2 sulla box: pagine in inglese, luminosità Alexa dall'1 %, avviso sul tipo di firmware e numero di LED configurabile;
 - profili sulla box;
 - aggiornamento dell'ESP32 dalla pagina `/aggiorna`;
 - ripristino completo del firmware originale;

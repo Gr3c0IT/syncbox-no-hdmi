@@ -33,12 +33,13 @@ p.warn{color:var(--bad,#ff9b8f);font-weight:600}
 <div id="msg" role="status"></div>
 </main><!--MENU--><script>
 'use strict';
+/*LINGUA*/
 const $=i=>document.getElementById(i),wait=t=>new Promise(r=>setTimeout(r,t));
 const BOARD='generic-bk7238-tuya',FAMILY=0x159AC324,BLOCK=4096;
 let info=null,found={esp32:[],bk7238:[]},running=false;
 const u32=(d,o)=>(d[o]|d[o+1]<<8|d[o+2]<<16|d[o+3]<<24)>>>0,u16=(d,o)=>d[o]|d[o+1]<<8;
 const latin=new TextDecoder('latin1');
-function say(t,c){$('msg').textContent=t;$('msg').className=c||''}
+function say(t,c){$('msg').textContent=T(t);$('msg').className=c||''}
 function md5(d){
   const K=Array.from({length:64},(_,i)=>Math.floor(Math.abs(Math.sin(i+1))*2**32)|0),S=[7,12,17,22,5,9,14,20,4,11,16,23,6,10,15,21];
   const n=d.length,m=new Uint8Array((n+8>>6)*64+64);m.set(d);m[n]=128;
@@ -112,20 +113,20 @@ const size=f=>Math.round(f.data.length/1024)+' KB';
 function card(chip,title,note){
   const list=found[chip];if(!list.length)return;
   const c=document.createElement('div');c.className='card';
-  const h=document.createElement('h2');h.textContent=title;c.append(h);
+  const h=document.createElement('h2');h.textContent=T(title);c.append(h);
   const now=info[chip],same=list.length===1&&list[0].version===now;
   const add=(label,detail,value,on)=>{
     const l=document.createElement('label'),r=document.createElement('input'),s=document.createElement('span');
     l.className='pick';r.type='radio';r.name=chip;r.value=value;r.checked=on;s.textContent=label;if(detail)s.append(Object.assign(document.createElement('small'),{textContent:detail}));l.append(r,s);c.append(l);r.onchange=ready;
   };
-  list.forEach((f,i)=>add('Installa '+(f.version||'versione non indicata')+(f.version===now?', già installata':'')+(chip==='bk7238'&&other(f)?', per strisce '+other(f):''),f.name.split('/').pop()+', '+size(f),i,list.length===1&&!same&&!(chip==='bk7238'&&other(f))));
+  list.forEach((f,i)=>add(T('Installa {0}',f.version||T('versione non indicata'))+(f.version===now?T(', già installata'):'')+(chip==='bk7238'&&other(f)?T(', per strisce {0}',other(f)):''),f.name.split('/').pop()+', '+size(f),i,list.length===1&&!same&&!(chip==='bk7238'&&other(f))));
   const wrong=chip==='bk7238'&&list.some(other);
-  add('Non toccare, resta '+now,'',-1,same||list.length>1||wrong);
-  if(wrong){const p=document.createElement('p');p.className='warn';p.textContent='Attenzione: la box ha il firmware per strisce '+kind(now)+', questo file è per strisce '+other(list.find(other))+'. Installalo solo se hai cambiato la striscia: con quella sbagliata i colori sono errati, e una RGBW lunga richiede un alimentatore più potente.';c.append(p)}
-  const p=document.createElement('p');p.textContent=note;c.append(p);$('plan').append(c);
+  add(T('Non toccare, resta {0}',T(now)),'',-1,same||list.length>1||wrong);
+  if(wrong){const p=document.createElement('p');p.className='warn';p.textContent=T('Attenzione: la box ha il firmware per strisce {0}, questo file è per strisce {1}. Installalo solo se hai cambiato la striscia: con quella sbagliata i colori sono errati, e una RGBW lunga richiede un alimentatore più potente.',kind(now),other(list.find(other)));c.append(p)}
+  const p=document.createElement('p');p.textContent=T(note);c.append(p);$('plan').append(c);
 }
 const chosen=chip=>{const r=document.querySelector(`input[name=${chip}]:checked`);return r&&+r.value>=0?found[chip][+r.value]:null};
-function ready(){const k=other(chosen('bk7238'));$('go').textContent=k?'Passa al firmware '+k:'Aggiorna';$('go').disabled=running||!(chosen('esp32')||chosen('bk7238'))}
+function ready(){const k=other(chosen('bk7238'));$('go').textContent=k?T('Passa al firmware {0}',k):T('Aggiorna');$('go').disabled=running||!(chosen('esp32')||chosen('bk7238'))}
 $('file').onchange=async()=>{
   const file=$('file').files[0];if(!file)return;
   $('plan').textContent='';$('form').hidden=true;found={esp32:[],bk7238:[]};say('Controllo il file…');
@@ -137,10 +138,10 @@ $('file').onchange=async()=>{
     for(const f of files)if(/json$/i.test(f.name))Object.assign(versions,JSON.parse(new TextDecoder().decode(f.data)));
     for(const f of files){
       if(/json$/i.test(f.name))continue;
-      const why=identify(f);if(why){no.push(f.name.split('/').pop()+' '+why);continue}
+      const why=identify(f);if(why){no.push(f.name.split('/').pop()+' '+T(why));continue}
       f.version=versions[f.id]||(/-/.test(f.tag)?f.tag:'');found[f.chip].push(f);
     }
-    if(!found.esp32.length&&!found.bk7238.length)throw no.length?'Nessun aggiornamento utilizzabile: '+no.join('; ')+'.':'Nello zip non ci sono file .uf2 o .bin.';
+    if(!found.esp32.length&&!found.bk7238.length)throw no.length?T('Nessun aggiornamento utilizzabile: {0}.',no.join('; ')):'Nello zip non ci sono file .uf2 o .bin.';
     card('esp32','ESP32 (legge l\'HDMI)','Se la nuova versione non funziona torna da solo alla precedente.');
     card('bk7238','Tuya BK7238 (Wi-Fi e striscia)','Viene installato per ultimo, poi la box si riavvia. Mappa e impostazioni restano.');
     $('form').hidden=false;ready();
@@ -152,10 +153,10 @@ async function refresh(ms=4000){
   try{
     const r=await fetch('/update/info',{cache:'no-store',signal:a.signal});if(!r.ok)throw 0;
     info=await r.json();if(info.esp32==='0.0')info.esp32='non rilevata';
-    $('vb').textContent=kind(info.bk7238)?info.bk7238.replace(/-\w+$/,' ')+kind(info.bk7238):info.bk7238;$('ve').textContent=info.esp32;return info;
+    $('vb').textContent=kind(info.bk7238)?info.bk7238.replace(/-\w+$/,' ')+kind(info.bk7238):info.bk7238;$('ve').textContent=T(info.esp32);return info;
   }finally{clearTimeout(t)}
 }
-function step(t,v){$('step').textContent=t;if(v===undefined)$('bar').removeAttribute('value');else $('bar').value=v}
+function step(t,v){$('step').textContent=T(t);if(v===undefined)$('bar').removeAttribute('value');else $('bar').value=v}
 async function sendEsp(f,pw){
   step('ESP32: preparazione…');
   const i=await refresh(),n=f.data.length;
@@ -207,7 +208,7 @@ async function sendBk(f,pw){
     if(!i)continue;
     // Fino alla v0.5 boot era uguale a ogni avvio: vale anche il cambio di versione.
     if(i.boot!==boot||i.bk7238!==before){
-      if(f.version&&i.bk7238!==f.version)throw'La box è ripartita con la versione '+i.bk7238+': la nuova non è stata installata.';
+      if(f.version&&i.bk7238!==f.version)throw T('La box è ripartita con la versione {0}: la nuova non è stata installata.',i.bk7238);
       return;
     }
     if(!i.busy&&Date.now()-t0>20000)throw'L\'aggiornamento non è arrivato alla box. La versione attuale è rimasta: riprova.';
@@ -221,9 +222,9 @@ $('form').onsubmit=async e=>{
   try{
     if(esp){await sendEsp(esp,pw);done.push('ESP32')}
     if(bk){await sendBk(bk,pw);done.push('Tuya')}
-    say('Aggiornamento riuscito: '+done.join(' e ')+'.','ok');
+    say(T('Aggiornamento riuscito: {0}.',done.join(T(' e '))),'ok');
     $('plan').textContent='';$('form').hidden=true;$('file').value='';
-  }catch(e){say((done.length?done.join()+' aggiornato. Poi: ':'')+(typeof e==='string'?e:'La box non risponde.'),'bad')}
+  }catch(e){say((done.length?T('{0} aggiornato. Poi: ',done.join()):'')+T(typeof e==='string'?e:'La box non risponde.'),'bad')}
   running=false;document.querySelector('nav').hidden=false;$('file').disabled=false;$('run').hidden=true;ready();refresh().catch(()=>{});
 };
 addEventListener('beforeunload',e=>{if(running)e.preventDefault()});

@@ -59,12 +59,12 @@ Prima di comprare o aprire qualcosa, leggere [quali TV possono funzionare](docs/
 | Prime Video | colori nei menu, **assenti nei film protetti** |
 | Accensione, spegnimento e riavvio della TV | la striscia segue da sola, senza PC |
 | Firmware RGB v0.9 della box | installato e provato |
-| Alexa con un Echo vero | trova il dispositivo "Striscia" e lo comanda; dal 2 % al 9 % [parte un profilo](docs/prove.md#limiti-noti), funzione che sarà tolta nella prossima versione |
+| Alexa con un Echo vero | trova il dispositivo "Striscia" e lo comanda |
 
 | Non provato o incerto | Stato |
 |---|---|
 | Altri modelli di TV | nessuna prova nostra: vedi [compatibilità](docs/compatibilita.md) |
-| Novità della **v0.9.1**, quella di questi sorgenti: avviso se si sceglie il firmware per l'altra striscia, numero di LED configurabile | provate solo al PC |
+| Novità della **v0.9.2**, quella di questi sorgenti: pagine anche in inglese, luminosità Alexa dall'1 % al 100 %, avviso se si sceglie il firmware per l'altra striscia, numero di LED configurabile | provate solo al PC |
 | Esplosioni e lampi nei giochi | soglie tarate su una sola esplosione |
 | Striscia RGBW | mai provata su una striscia vera |
 | Netflix e DAZN sulla TV | da provare; se protetti non danno colori |
@@ -94,7 +94,8 @@ La particolarità è l'insieme: una box HDMI economica usata senza HDMI, con un 
 - mappa delle zone da allineare agli angoli della TV con il telefono;
 - aggiornamento dei due chip dal browser, protetto da password;
 - profili: Gioco, Cinema, Calcio, Notte e personali;
-- pagina principale in italiano e spegnimento della striscia quando non arrivano colori;
+- pagine in italiano e in inglese, con [altre lingue](docs/rgbw.md#lingua-delle-pagine) facili da aggiungere;
+- spegnimento della striscia quando non arrivano colori;
 - comandi Alexa in rete locale, senza account aggiuntivi: provati con un Echo vero.
 
 **Sulla TV e sulla Fire Stick:**
@@ -127,7 +128,7 @@ Il modulo Wi-Fi ha due firmware distinti. Si sceglie in base alla striscia e non
 | Striscia | quella originale, 28 zone | SK6812 RGBW a 12 V, 60 LED/m, controllabile LED per LED |
 | Zone | 7 a sinistra, 14 sopra, 7 a destra | 155 LED: 41 a sinistra, 73 sopra, 41 a destra |
 | Alimentazione | alimentatore della box | **alimentatore separato** a 12 V per la striscia, circa 5 A (stima per 2,6 m) |
-| Stato | v0.9 installata e provata; novità della v0.9.1 provate solo al PC | compila, **mai provato su una striscia vera** |
+| Stato | v0.9 installata e provata; novità della v0.9.2 provate solo al PC | compila, **mai provato su una striscia vera** |
 
 Con la RGBW il bianco viene calcolato dalla box e il numero di LED va adattato nel file. Alla box si collegano solo dati e massa: i 12 V arrivano dall'alimentatore separato. Prima di collegare qualcosa leggere la [guida RGBW](docs/rgbw.md).
 

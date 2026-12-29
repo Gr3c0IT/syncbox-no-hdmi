@@ -51,13 +51,6 @@ class Profiles : public Component, public AsyncWebHandler {
   void add_default(const char *name, const char *effect) { this->defaults_.push_back({name, effect, {}}); }
   void add_default_setting(const char *key, float value);
 
-  // For other parts of the firmware, main loop only. A slot keeps its number when profiles are renamed or deleted;
-  // a new profile takes the first free slot.
-  const char *get_name(unsigned slot) const { return slot < MAX_PROFILES ? this->profiles_[slot].name : ""; }
-  void apply(unsigned slot) {
-    if (slot < MAX_PROFILES)
-      this->apply_(slot, false);
-  }
   int get_active() const;  // -1 = none
 
   void setup() override;

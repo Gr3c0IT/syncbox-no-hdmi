@@ -4,6 +4,7 @@
 <meta name="theme-color" content="#0d0f14"><meta name="apple-mobile-web-app-title" content="Sync Box">
 <title>Sync Box</title>
 <style>/*STILE*/
+header{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}header select{font-size:14px;color:var(--dim)}
 .hero{position:relative;overflow:hidden;padding:0;--glow:#2a2f3c}
 .scene{display:block;width:100%;height:auto}
 .halo{fill:var(--glow);transition:fill 1.2s}
@@ -33,13 +34,13 @@ button.sure{background:var(--bad);color:#1b0c0b}
 .set .btn{display:inline-flex;align-items:center;color:var(--text)}
 .fx{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .prof{display:flex;flex-wrap:wrap;gap:8px}
-.prof button{flex:1 1 calc(33.3% - 8px);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prof button{flex:1 1 calc(33.3% - 8px);min-width:0;padding:8px 5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .phead{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 8px}
 .phead b{font-weight:600}.phead button{min-height:40px;margin-right:-12px;background:none;color:var(--accent)}
 #pmod{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:15px;color:var(--dim)}
 #pmod button{flex:none;color:var(--text)}
 .pedit{display:flex;flex-wrap:wrap;gap:6px 8px;padding:8px 0}.pedit+.pedit{border-top:1px solid var(--line)}
-.pedit button{flex:none}.pedit small{width:100%;padding-left:2px;color:var(--dim);font-size:13px}
+.pedit button{flex:none}
 input[type=text]{flex:1;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--ctl);color:inherit;font:inherit;padding:0 12px}
 a.go{display:flex;align-items:center;gap:14px;color:var(--text)}
 a.go svg{width:30px;height:30px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -53,7 +54,7 @@ details[open] summary::after{transform:rotate(225deg);margin-top:4px}
 #msg{position:fixed;left:16px;right:16px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:2;max-width:528px;min-height:0;margin:auto;padding:12px 14px;border-radius:12px;background:#2b3040;box-shadow:0 4px 18px #0009}#msg:empty{display:none}
 #off{position:sticky;top:0;z-index:2;margin:0 0 10px;padding:9px 12px;border-radius:12px;background:#4a2a2c;color:#ffd9d6;font-size:15px}
 </style></head><body><main>
-<h1>Sync Box</h1>
+<header><h1>Sync Box</h1><select id="lang" aria-label="Lingua"></select></header>
 <div id="off" hidden>La box non risponde. Riprovo da solo.</div>
 <section class="card hero" id="hero">
 <svg class="scene" viewBox="0 0 360 170" aria-hidden="true"><defs><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="17"/></filter></defs><rect class="halo" x="82" y="24" width="196" height="112" rx="14" filter="url(#b)"/><rect x="98" y="38" width="164" height="93" rx="4" fill="#06070a" stroke="#4a5163"/><path d="M150 141h60" stroke="#4a5163" stroke-width="3" stroke-linecap="round"/></svg>
@@ -79,6 +80,7 @@ details[open] summary::after{transform:rotate(225deg);margin-top:4px}
 <div id="msg" role="status"></div>
 </main><!--MENU--><script>
 'use strict';
+/*LINGUA*/
 const $=i=>document.getElementById(i),LIGHT='light/TV Backlight';
 // Nome in ESPHome, etichetta, spiegazione. Le voci non elencate finiscono in "Altro" col loro nome.
 const AMBI=[['number/Ambilight brightness','Luminosità'],['number/Ambilight smoothing','Morbidezza','Più bassa è più pronta, più alta è più dolce'],['number/Color: saturation','Intensità dei colori']];
@@ -92,16 +94,18 @@ const GROUPS=[
 const FX={Rainbow:'Arcobaleno','Rainbow fast':'Arcobaleno veloce','Color wipe':'Passata di colori',Scan:'Scansione',Twinkle:'Scintillio','Random twinkle':'Scintillio colorato',Fireworks:'Fuochi d\'artificio',Flicker:'Tremolio',Breathing:'Respiro',Wave:'Onda'};
 const WORDS={'no data from ESP32':'nessun dato','no signal':'nessun segnale',ON:'Sì',OFF:'No'};
 const COLORS=['#ffffff','#ffb46b','#ff7a1a','#ff2d20','#ff2d92','#a64dff','#2f6bff','#17c8ff','#25d366'];
+for(const l in LANGS)$('lang').append(new Option(LANGS[l].n,l,false,l===lang));
+$('lang').onchange=e=>{try{localStorage.setItem('lang',e.target.value)}catch(x){}location.reload()};
 const E={},ui={},known=new Set([LIGHT,'text_sensor/Ambilight source','button/Restart','button/Restart in safe mode','button/Reset (incl. Wi-Fi)']);
 let view=null,other=null;
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
 let sayt;
-function say(t,ok){clearTimeout(sayt);if(ok)sayt=setTimeout(()=>say(''),4000);$('msg').textContent=t;$('msg').className=t?ok?'ok':'bad':''}
+function say(t,ok){clearTimeout(sayt);if(ok)sayt=setTimeout(()=>say(''),4000);$('msg').textContent=T(t);$('msg').className=t?ok?'ok':'bad':''}
 // Il primo tocco chiede conferma, il secondo entro 4 secondi esegue.
 function twice(b,run){
   const text=b.textContent;let t=0;
   const reset=()=>{clearTimeout(t);t=0;b.textContent=text;b.classList.remove('sure')};
-  b.onclick=()=>{if(t){reset();run()}else{b.textContent='Confermi?';b.classList.add('sure');t=setTimeout(reset,4000)}};
+  b.onclick=()=>{if(t){reset();run()}else{b.textContent=T('Confermi?');b.classList.add('sure');t=setTimeout(reset,4000)}};
 }
 async function post(id,action,args){
   try{
@@ -120,8 +124,9 @@ function slider(min,max,step,send,show){
   return r;
 }
 const digits=s=>(String(s).split('.')[1]||'').length;
-const show=(v,d,u)=>v.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d})+(u?' '+u:'');
+const show=(v,d,u)=>v.toLocaleString(lang,{minimumFractionDigits:d,maximumFractionDigits:d})+(u?' '+u:'');
 function control(id,label,note){
+  if(known.has(id)){label=T(label);note=note&&T(note)}
   const s=E[id],flag=id.startsWith('number/')&&+s.min_value===0&&+s.max_value===1&&+s.step===1,kind=flag?'switch':id.split('/')[0],box=el('div','set');
   const title=el('span','',label);if(note)title.append(el('small','',note));
   if(kind==='number'){
@@ -137,10 +142,10 @@ function control(id,label,note){
       const b=el('select');b.setAttribute('aria-label',label);for(const v of s.option||[])b.append(new Option(v,v));
       b.onchange=()=>post(id,'set',{option:b.value});box.append(b);ui[id]=()=>b.value=E[id].value;
     }else if(kind==='button'){
-      const b=el('button','','Esegui');twice(b,()=>post(id,'press'));box.append(b);ui[id]=()=>{};
+      const b=el('button','',T('Esegui'));twice(b,()=>post(id,'press'));box.append(b);ui[id]=()=>{};
     }else{
       const v=el('span');box.append(v);
-      ui[id]=()=>{const t=String(E[id].state??'');v.textContent=WORDS[t]||(t===''||t==='NA'?'non disponibile':t)};
+      ui[id]=()=>{const t=String(E[id].state??'');v.textContent=t===''||t==='NA'?T('non disponibile'):WORDS[t]?T(WORDS[t]):t};
     }
   }
   ui[id]();return box;
@@ -162,7 +167,7 @@ function paint(){
   else if(/UDP/.test(src)){t='Segue la TV';s='Colori ricevuti via Wi-Fi'}
   else if(src==='HDMI'){t='Segue l\'HDMI';s=(E['text_sensor/HDMI input']||{}).state||'';s=WORDS[s]||s}
   else{t='In attesa della TV';s='La striscia si accende quando arrivano i colori'}
-  $('title').textContent=t;$('sub').textContent=s;
+  $('title').textContent=T(t);$('sub').textContent=T(s);
   const avg=(E['text_sensor/Average color']||{}).state,live=/UDP|HDMI/.test(src);
   $('hero').style.setProperty('--glow',!lit||m==='ambi'&&!live?'#2a2f3c':m==='color'&&l.color?hex(l.color):/^#/.test(avg||'')?avg:'#6d8dff');
   if(view===null)view=m;
@@ -176,21 +181,21 @@ function build(){
   const add=(list,to)=>{for(const[id,label,note]of list){known.add(id);if(E[id]&&!ui[id])to.append(control(id,label,note))}};
   add(AMBI,$('ambi'));
   GROUPS.forEach(([name,list],i)=>{
-    let d=$('g'+i);if(!d){d=el('details','card');d.id='g'+i;d.append(el('summary','',name));$('groups').append(d)}
+    let d=$('g'+i);if(!d){d=el('details','card');d.id='g'+i;d.append(el('summary','',T(name)));$('groups').append(d)}
     add(list,d);d.hidden=d.children.length<2;
   });
   for(const id in E)if(!known.has(id)&&!ui[id]&&/^(number|switch|select|button|sensor|text_sensor|binary_sensor)\//.test(id)){
-    if(!other){other=el('details','card');other.append(el('summary','','Altro'));$('groups').append(other)}
+    if(!other){other=el('details','card');other.append(el('summary','',T('Altro')));$('groups').append(other)}
     other.append(control(id,id.slice(id.indexOf('/')+1)));
   }
   const l=E[LIGHT];
   if(l&&l.effects&&!$('fxs').children.length)for(const n of l.effects)if(n!=='None'&&n!=='Ambilight'){
-    const b=el('button','',FX[n]||n);b.dataset.fx=n;b.onclick=()=>light({effect:n});$('fxs').append(b);
+    const b=el('button','',T(FX[n]||n));b.dataset.fx=n;b.onclick=()=>light({effect:n});$('fxs').append(b);
   }
 }
-for(const c of COLORS){const b=el('button');b.dataset.c=c;b.style.background=c;b.setAttribute('aria-label','Colore '+c);b.onclick=()=>light({effect:'None',...rgb(c)});$('sws').append(b)}
-{const l=el('label'),i=el('input');i.type='color';i.value='#ffb46b';i.setAttribute('aria-label','Altro colore');i.onchange=()=>light({effect:'None',...rgb(i.value)});l.append(i);$('sws').append(l)}
-{const w=el('div','set'),l=el('label'),o=el('output');bright=slider(1,100,1,v=>light({brightness:Math.round(v*2.55)}),v=>o.textContent=v+' %');bright.setAttribute('aria-label','Luminosità');l.append(el('span','','Luminosità'),o);w.append(l,bright);$('bri').append(w)}
+for(const c of COLORS){const b=el('button');b.dataset.c=c;b.style.background=c;b.setAttribute('aria-label',T('Colore {0}',c));b.onclick=()=>light({effect:'None',...rgb(c)});$('sws').append(b)}
+{const l=el('label'),i=el('input');i.type='color';i.value='#ffb46b';i.setAttribute('aria-label',T('Altro colore'));i.onchange=()=>light({effect:'None',...rgb(i.value)});l.append(i);$('sws').append(l)}
+{const w=el('div','set'),l=el('label'),o=el('output');bright=slider(1,100,1,v=>light({brightness:Math.round(v*2.55)}),v=>o.textContent=v+' %');bright.setAttribute('aria-label',T('Luminosità'));l.append(el('span','',T('Luminosità')),o);w.append(l,bright);$('bri').append(w)}
 $('power').onclick=()=>post(LIGHT,on(LIGHT)?'turn_off':'turn_on');
 // "Ambilight" si attiva subito; per colore ed effetti si sceglie prima quale.
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{view=b.dataset.m;paint();if(view==='ambi'&&!(on(LIGHT)&&mode()==='ambi'))light({effect:'Ambilight'})});
@@ -221,12 +226,12 @@ function rows(){
   $('profs').hidden=false;$('plist').textContent='';$('prows').textContent='';
   for(const p of P){
     const b=el('button','',p.name);b.dataset.pn=p.name;b.onclick=()=>use(p);$('plist').append(b);
-    const f=el('form','pedit'),i=el('input'),ok=el('button','main','Rinomina'),x=el('button','','Elimina');
-    i.type='text';i.maxLength=20;i.value=p.name;i.setAttribute('aria-label','Nome del profilo '+p.name);ok.hidden=true;x.type='button';
+    const f=el('form','pedit'),i=el('input'),ok=el('button','main',T('Rinomina')),x=el('button','',T('Elimina'));
+    i.type='text';i.maxLength=20;i.value=p.name;i.setAttribute('aria-label',T('Nome del profilo {0}',p.name));ok.hidden=true;x.type='button';
     i.oninput=()=>{const d=i.value.trim()!==p.name;ok.hidden=!d;x.hidden=d};
     f.onsubmit=async e=>{e.preventDefault();const to=i.value.trim();if(to&&to!==p.name&&await change('rename',{n:p.name,to})&&plast===p.name)plast=to;marks()};
     twice(x,()=>{if(plast===p.name)plast='';change('delete',{n:p.name})});
-    f.append(i,ok,x,el('small','','Nelle routine di Alexa: luminosità '+(p.slot+2)+'%'));$('prows').append(f);
+    f.append(i,ok,x);$('prows').append(f);
   }
   $('pnew').hidden=P.length>=8;
 }
@@ -236,14 +241,14 @@ function marks(){
   if(act)plast=act.name;
   document.querySelectorAll('[data-pn]').forEach(b=>{const v=!!act&&b.dataset.pn===act.name;b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)});
   const l=!act&&on(LIGHT)&&P.find(p=>p.name===plast);
-  $('pmod').hidden=!l;if(l)$('pmod').firstChild.textContent='Regolazioni diverse da '+l.name;
+  $('pmod').hidden=!l;if(l)$('pmod').firstChild.textContent=T('Regolazioni diverse da {0}',l.name);
 }
-$('pmod').lastChild.onclick=async()=>{if(await change('save',{n:plast}))say('Salvato in '+plast+'.',true)};
-$('pman').onclick=()=>{const o=$('pedit').hidden;$('pedit').hidden=!o;$('plist').hidden=o;$('pman').textContent=o?'Fine':'Modifica'};
+$('pmod').lastChild.onclick=async()=>{if(await change('save',{n:plast}))say(T('Salvato in {0}.',plast),true)};
+$('pman').onclick=()=>{const o=$('pedit').hidden;$('pedit').hidden=!o;$('plist').hidden=o;$('pman').textContent=T(o?'Fine':'Modifica')};
 $('pnew').onsubmit=async e=>{
   e.preventDefault();const i=$('pnew').querySelector('input'),n=i.value.trim();if(!n)return;
   if(P.some(p=>p.name.toLowerCase()===n.toLowerCase())){say('Esiste già un profilo con questo nome.');return}
-  if(await change('save',{n})){plast=n;i.value='';i.blur();marks();say('Profilo '+n+' salvato.',true)}
+  if(await change('save',{n})){plast=n;i.value='';i.blur();marks();say(T('Profilo {0} salvato.',n),true)}
 };
 profiles();
 let es,seen=0,pending=false;
@@ -264,5 +269,5 @@ connect();
 setInterval(()=>{if(document.hidden)return;if(Date.now()-seen>35000){$('off').hidden=false;connect()}},5000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)es.close();else{connect();if($('pedit').hidden)profiles()}});
 addEventListener('pagehide',()=>es.close());
-fetch('/update/info',{cache:'no-store'}).then(r=>r.json()).then(i=>$('ver').textContent='Versione '+i.bk7238.replace(/-(uso|rgb)$/,' RGB').replace(/-rgbw$/,' RGBW')+(i.esp32!=='0.0'?', ESP32 '+i.esp32:'')).catch(()=>{});
+fetch('/update/info',{cache:'no-store'}).then(r=>r.json()).then(i=>$('ver').textContent=T('Versione {0}',i.bk7238.replace(/-(uso|rgb)$/,' RGB').replace(/-rgbw$/,' RGBW'))+(i.esp32!=='0.0'?', ESP32 '+i.esp32:'')).catch(()=>{});
 </script></body></html>

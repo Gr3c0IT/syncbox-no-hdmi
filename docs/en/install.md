@@ -23,6 +23,8 @@ cp firmware/bk7238/secrets.example.yaml firmware/bk7238/secrets.yaml
 
 In `secrets.yaml`, replace each `cambiami` with your own password of at least 8 characters. Your home Wi-Fi does not go here: you enter it from your phone on first start.
 
+To give the strip an English name for Alexa, change `alexa_name` in `firmware/bk7238/hdmi_syncbox.yaml`, for example to "TV lights".
+
 For the first flash, set `log_baud: "115200"` in `firmware/bk7238/hdmi_syncbox.yaml`, then:
 
 ```bash
@@ -70,7 +72,7 @@ Set `log_baud: "0"` again, rebuild and create the zip:
 ```bash
 esphome compile firmware/bk7238/hdmi_syncbox.yaml
 cp $B/firmware.uf2 rgb.uf2
-python firmware/bk7238/crea_zip.py aggiornamento.zip rgb.uf2=0.9.1-rgb firmware/esp32/syncbox_esp32_v14.7_app_0x20000.bin=14.7
+python firmware/bk7238/crea_zip.py aggiornamento.zip rgb.uf2=0.9.2-rgb firmware/esp32/syncbox_esp32_v14.7_app_0x20000.bin=14.7
 ```
 
 Open `http://BOX-IP/aggiorna`, pick the zip and enter `syncbox_ota_password`. Do not cut power or close the page until it reports the result. Updating the ESP32 from this page has not been tested on a real box yet. From a terminal it has:

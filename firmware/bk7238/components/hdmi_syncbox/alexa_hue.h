@@ -98,9 +98,6 @@ inline bool hue_parse(const char *json, HueCommand &cmd) {
   return cmd.has_on || cmd.has_bri || cmd.has_color;
 }
 
-// Percentage asked by voice, whichever way the Echo rounded it.
-inline int hue_percent(uint8_t bri) { return (bri * 100 + 127) / 254; }
-
 // The echoed state must match the request, or Alexa answers that the device is not responding.
 inline void hue_apply(HueLight &light, const HueCommand &cmd) {
   if (cmd.has_on)

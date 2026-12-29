@@ -83,7 +83,7 @@ On the TCL we tested, USB debugging opens port 5555 to the whole home network. E
 - **Black bars** are removed after about 1 second, up to 20% at top and bottom and 14% at the sides.
 - **Game effects** are turned on under "Game effects" on the box page. `--fx-demo polizia` shows the police lights without playing.
 
-For GTA VI, the police effect reads the wanted stars: red and blue while you are chased, slow red while they search. Explosion detection is still unreliable.
+For GTA VI, the police effect reads the wanted stars: red and blue while you are chased, slow red while they search. Explosion detection is still unreliable. Details: [game effects](game-effects.md).
 
 **Warning:** these effects flash the lights. Do not use them around photosensitive people.
 

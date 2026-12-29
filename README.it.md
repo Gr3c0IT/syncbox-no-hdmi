@@ -99,6 +99,14 @@ Il vantaggio è reale, ma **non è un primato**: altri sistemi fanno a meno dell
 
 La particolarità è l'insieme: una box HDMI economica usata senza HDMI, con un TV TCL che le invia i colori senza root, comprese le console collegate alla TV. Il firmware vevsvevs accettava già colori dalla rete. Nemmeno leggere gli ingressi HDMI senza root è un'esclusiva: lo fanno HyperionCapture su un TCL 55C7L e [un altro progetto](https://github.com/fvnttm/xiaomi-tv-govee-ambilight) su una TV Xiaomi. Universal Ambient Light usa la stessa libreria TCL di questo progetto.
 
+## Luci che reagiscono al gioco
+
+In **GTA VI** la striscia può seguire la polizia: rosso e blu mentre ti insegue, un respiro rosso lento mentre ti cerca, colori normali quando la semini. Il programma sulla TV legge le stelle sullo schermo, senza mod e senza aggiungere niente alla console. Ci sono anche le esplosioni, ancora sperimentali.
+
+Sono regole scritte a mano e tarate su registrazioni del gioco, non un modello di intelligenza artificiale. La stessa idea potrebbe valere per altri giochi, o per le partite di calcio, con la striscia che festeggia il gol nei colori della squadra che ha segnato. Per ora sono idee, non funzioni. [Come funziona e che cosa è stato provato](docs/effetti.md).
+
+**Attenzione:** questi effetti fanno lampeggiare le luci. All'inizio sono spenti: non attivarli vicino a persone fotosensibili.
+
 ## Che cosa abbiamo aggiunto
 
 **Nella box**, partendo dal firmware di vevsvevs:
@@ -116,9 +124,7 @@ La particolarità è l'insieme: una box HDMI economica usata senza HDMI, con un 
 - app che lo riavvia all'accensione della TV;
 - app per la Fire Stick;
 - eliminazione delle bande nere dei film;
-- effetti per GTA VI, spenti in partenza: luci della polizia ed esplosioni.
-
-**Attenzione:** gli effetti per i giochi fanno lampeggiare la striscia. Non attivarli in presenza di persone fotosensibili.
+- effetti per GTA VI, spenti in partenza: luci della polizia ed esplosioni: vedi [effetti](docs/effetti.md).
 
 ## Installazione
 

@@ -99,6 +99,8 @@ Sul TCL provato, il Debug USB apre la porta 5555 a tutta la rete di casa. Chiede
 - **Polizia:** legge le stelle in alto a destra. Bianche: rosso e blu alternati. Rosse: respiro rosso lento. Lampeggianti: colori normali. Viste fino a quattro stelle.
 - **Esplosioni:** un impulso del colore dell'esplosione, al massimo uno al secondo. Riconoscimento ancora poco affidabile.
 
+Dettagli, prove e idee future: [effetti per i giochi](../docs/effetti.md).
+
 **Attenzione:** sono luci lampeggianti, da non usare in presenza di persone fotosensibili.
 
 ## Licenza

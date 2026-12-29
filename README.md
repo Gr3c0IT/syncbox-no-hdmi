@@ -49,6 +49,14 @@ The RGB firmware **v0.10.0**, the one in these sources, is installed and tested 
 
 Real pages, captured against a simulated box. They are in English and Italian and follow your browser's language; [other languages](docs/en/rgbw.md#page-language) are easy to add. The names of the starting profiles are in Italian and can be changed.
 
+## Lights that react to the game
+
+In **GTA VI**, the strip can follow the police: red and blue while they chase you, a slow red pulse while they search for you, normal colors once you get away. The program on the TV reads the wanted stars on screen, with no mods and nothing extra on the console. Explosions are supported too, but still experimental.
+
+It uses hand-written rules tuned on recorded gameplay, not an AI model. The same idea could work for other games, or for football matches, with the strip celebrating a goal in the colors of the team that scored. Those are ideas for now, not features. [How it works and what has been tested](docs/en/game-effects.md).
+
+**Warning:** these effects flash the lights. They are off by default; keep them off around photosensitive people.
+
 ## What you need
 
 | Item | Required | Notes |

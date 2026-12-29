@@ -62,7 +62,7 @@ def english(text):
         "Wave", "None", "Restart", "Content-Type", "no data from ESP32", "no signal", "Restart in safe mode",
         "Ambilight brightness", "Ambilight smoothing", "Ambilight cut detection", "Ambilight cut boost", "Color: saturation",
         "Color: gamma", "TV: shadow curve", "Game effects: flashes", "Game effects: police", "Game effects: intensity",
-        "HyperHDR / UDP", "Standby (no source)", "NOT running", "NOT saved", "X-Offset", "X-Session", "set line",
+        "HyperHDR / UDP", "Standby (no source)", "Waiting for a picture", "NOT running", "NOT saved", "X-Offset", "X-Session", "set line",
     }  # fmt: skip
 
 

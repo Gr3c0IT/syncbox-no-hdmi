@@ -35,7 +35,8 @@ Stato al 29/12/2026. Tutte su una sola box, un TCL 55C7K, una Xbox Series X e un
 ## Da provare
 
 - altre TV e altri processori;
-- prima scrittura via cavo del file già pronto 0.10.0 (lo stesso formato è stato usato con la v0.1);
+- accensione da Alexa, home e pulsante a TV spenta con la v0.10.1, provata solo al PC;
+- prima scrittura via cavo del file già pronto 0.10.1 (lo stesso formato è stato usato con la v0.1);
 - recupero della password dal pulsante, pagine in inglese sulla box, luminosità Alexa dall'1 %, avviso sul tipo di firmware e numero di LED diverso da 28;
 - aggiornamento dell'ESP32 dalla pagina `/aggiorna`;
 - ripristino completo del firmware originale;

@@ -116,7 +116,7 @@ void AlexaServer::loop() {
 // Copies the real state for the web server task.
 void AlexaServer::refresh_() {
   const auto &values = this->light_->remote_values;
-  const bool on = values.is_on(), ambilight = this->is_ambilight_();
+  const bool on = this->lamp_->appears_on(), ambilight = this->is_ambilight_();
   const float level = ambilight && this->ambilight_brightness_ != nullptr && this->ambilight_brightness_->has_state()
                           ? this->ambilight_brightness_->state / 100.0f
                           : values.get_brightness();
@@ -153,6 +153,7 @@ void AlexaServer::set_brightness_(uint8_t bri) {
 // Main loop only.
 void AlexaServer::execute_(const HueCommand &cmd) {
   const bool was_on = this->light_->remote_values.is_on();
+  const uint32_t now = millis();
   if (cmd.has_on && !cmd.on) {
     if (was_on)
       this->light_->turn_off().perform();
@@ -162,19 +163,22 @@ void AlexaServer::execute_(const HueCommand &cmd) {
     float r, g, b;
     hue_to_rgb(cmd, r, g, b);
     auto call = this->light_->turn_on();
-    call.set_effect("None").set_rgb(r, g, b).set_color_brightness(1.0f);
+    call.set_rgb(r, g, b).set_color_brightness(1.0f);
     if (cmd.has_bri)
       call.set_brightness(cmd.bri / 254.0f);
-    call.perform();
+    this->lamp_->set_color(call);
     return;
   }
   if (cmd.has_on && !cmd.has_bri) {
-    if (!was_on || !this->is_ambilight_())
-      this->light_->turn_on().set_effect("Ambilight").perform();
+    this->lamp_->turn_on(now);
+    return;
+  }
+  if (cmd.has_bri && this->lamp_->lights_instead(now)) {
+    this->lamp_->light_up(cmd.bri / 254.0f);
     return;
   }
   if (!was_on)
-    this->light_->turn_on().perform();
+    this->lamp_->resume(now);
   if (cmd.has_bri) {
     // After switching on, the previous effect resumes a moment later; it decides which brightness to change.
     const uint8_t bri = cmd.bri;

@@ -102,6 +102,8 @@ inline bool hue_parse(const char *json, HueCommand &cmd) {
 inline void hue_apply(HueLight &light, const HueCommand &cmd) {
   if (cmd.has_on)
     light.on = cmd.on;
+  else if (cmd.has_bri || cmd.has_color)
+    light.on = true;  // These switch the strip on.
   if (cmd.has_bri)
     light.bri = cmd.bri;
   if (cmd.has_color && light.color) {

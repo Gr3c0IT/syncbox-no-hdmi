@@ -283,13 +283,15 @@ bool SyncBox::uses_output_dithering() const {
 const char *SyncBox::get_source() const {
   if (this->light_ == nullptr || !this->light_->is_on())
     return "Off";
+  if (this->lamp_.is_idle())
+    return "Standby (no source)";
   if (this->mode_ != MODE_VIDEO)
     return this->light_->is_effect_active() ? "Effect" : "Light";
   if (this->source_ == AmbilightSource::UDP)
     return "HyperHDR / UDP";
   if (this->source_ == AmbilightSource::HDMI)
     return "HDMI";
-  return "Standby (no source)";
+  return "Waiting for a picture";
 }
 
 void SyncBox::open_raw_socket_(uint32_t now) {
@@ -328,7 +330,13 @@ bool SyncBox::poll_raw_(uint32_t now) {
     const auto size = this->raw_socket_->read(this->raw_packet_.data(), this->raw_packet_.size());
     if (size < 0)
       break;
-    if (!accept || static_cast<size_t>(size) != this->raw_rgb_.size())
+    if (static_cast<size_t>(size) != this->raw_rgb_.size())
+      continue;
+    if (!this->arbiter_.prefers_hdmi()) {
+      const auto end = this->raw_packet_.begin() + size;
+      this->lamp_.source_frame(now, std::any_of(this->raw_packet_.begin(), end, [](uint8_t v) { return v > 3; }));
+    }
+    if (!accept)
       continue;
 
     std::copy_n(this->raw_packet_.begin(), this->raw_rgb_.size(), this->raw_rgb_.begin());
@@ -970,6 +978,10 @@ void SyncBox::loop() {
   if (consumed_hdmi_frame && !udp_active) {
     received_hdmi_frame = this->process_frame_();
     this->hdmi_target_ready_ = received_hdmi_frame;
+    if (received_hdmi_frame) {
+      const auto &levels = this->hdmi_levels_;
+      this->lamp_.source_frame(now, std::any_of(levels.begin(), levels.end(), [](float v) { return v > 8.0f; }));
+    }
   } else if (consumed_hdmi_frame && !this->skip_hdmi_) {
     this->hdmi_sample_ms_ = now;
     this->skip_hdmi_ = true;
@@ -1003,6 +1015,7 @@ void SyncBox::loop() {
     if (this->test_active_)
       return;
   }
+  this->lamp_.loop(now);
   const bool source_changed = this->update_source_();
   const bool clock_changed = this->update_strip_clock_();
   if (this->source_ == AmbilightSource::MANUAL) {
@@ -1918,6 +1931,8 @@ void SyncBoxLight::setup_state(light::LightState *state) {
   AddressableLight::setup_state(state);
   this->manual_transition_ms_ = state->get_default_transition_length();
   state->add_remote_values_listener(this);
+  if (this->parent_ != nullptr)
+    this->parent_->get_lamp()->setup(state);
 }
 
 void SyncBoxLight::on_light_remote_values_update() {

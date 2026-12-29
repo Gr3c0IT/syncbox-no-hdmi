@@ -12,6 +12,7 @@
 #include "frame_timing.h"
 #include "input_activity.h"
 #include "source_arbiter.h"
+#include "standby_lamp.h"
 #include "esp_update.h"
 #include "zone_map.h"
 
@@ -229,6 +230,7 @@ class SyncBox : public Component {
   void set_source_transition(uint32_t ms) { this->source_transition_us_ = ms * 1000; }
   bool uses_video_brightness() const { return this->source_ != AmbilightSource::MANUAL; }
   const char *get_source() const;
+  StandbyLamp *get_lamp() { return &this->lamp_; }
   void set_enable(bool on);
   bool is_enabled() const { return this->enabled_; }
   uint16_t total_segments() const {
@@ -469,6 +471,7 @@ class SyncBox : public Component {
   AmbilightSource source_{AmbilightSource::MANUAL};
   UdpActivity raw_activity_;
   SourceArbiter arbiter_;
+  StandbyLamp lamp_;
   bool network_wins_{false};
   uint32_t hdmi_sample_ms_{0};
   std::unique_ptr<socket::Socket> raw_socket_;
@@ -547,6 +550,7 @@ class SyncBoxLight : public light::AddressableLight, public light::LightRemoteVa
     return this->power_fading_() || (this->state_parent_ != nullptr && this->state_parent_->is_transitioning());
   }
   void update_transition_default();
+  light::LightState *get_state() const { return this->state_parent_; }
   bool is_requested_on() const { return this->state_parent_ != nullptr && this->state_parent_->remote_values.is_on(); }
   void reset_precision();
   void begin_source_transition(uint32_t duration_us);

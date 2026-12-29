@@ -29,7 +29,7 @@ substitutions:
 
   # 115200 = log anche sul connettore Wi-Fi (prova al banco); 0 = uso normale, log solo via rete.
   log_baud: "0"
-  version: "0.10.0"
+  version: "0.10.1"
   build_label: "rgbw"          # Tells the RGB and RGBW firmware apart on the /aggiorna page. Keep it.
 
 esphome:
@@ -878,7 +878,7 @@ binary_sensor:
           - ON for at most 1s
           - OFF for at least 0.2s
         then:
-          - light.toggle: strip
+          - lambda: id(box).get_lamp()->toggle(millis());
       - timing:
           - ON for 5s to 9s
           - OFF for at least 0.2s
@@ -891,6 +891,13 @@ binary_sensor:
           - button.press: do_factory_reset
 
 button:
+  # The switch of the home page: a plain light while the TV is off.
+  - platform: template
+    name: "Strip on"
+    on_press:
+      - lambda: id(box).get_lamp()->resume(millis());
+    web_server:
+      sorting_group_id: grp_control
   - platform: factory_reset
     id: do_factory_reset
     internal: true   # Only with the button on the box: it also deletes the password.

@@ -15,14 +15,14 @@ Non installare OpenBeken: sostituirebbe il bootloader Tuya, necessario agli aggi
 
 ## 1. Procurarsi il firmware BK7238
 
-**Già pronto:** scaricare `syncbox-0.10.0-rgb-cable-0x11000.bin` dalle [release](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases) e confrontarlo con `SHA256SUMS`. Non contiene reti Wi-Fi né password: si scelgono al primo avvio.
+**Già pronto:** scaricare `syncbox-0.10.1-rgb-cable-0x11000.bin` dalle [release](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases) e confrontarlo con `SHA256SUMS`. Non contiene reti Wi-Fi né password: si scelgono al primo avvio.
 
 **Compilato da sé:**
 
 ```bash
 esphome compile firmware/bk7238/hdmi_syncbox.yaml
 B=firmware/bk7238/.esphome/build/hdmi-syncbox/.pioenvs/hdmi-syncbox
-cp $B/image_bk7238_app.0x011000.crc syncbox-0.10.0-rgb-cable-0x11000.bin
+cp $B/image_bk7238_app.0x011000.crc syncbox-0.10.1-rgb-cable-0x11000.bin
 ```
 
 Versioni usate da noi: ESPHome 2026.12.2 e LibreTiny 1.14.0. I due file sono per la striscia originale. Per il firmware RGBW, sperimentale, si usano i file `rgbw` e una striscia con [alimentatore separato](rgbw.md); conviene installare e provare prima quello RGB.
@@ -34,7 +34,7 @@ Versioni usate da noi: ESPHome 2026.12.2 e LibreTiny 1.14.0. I due file sono per
 Stessi collegamenti del backup, 3V3 scollegato.
 
 ```bash
-python strumenti/bk7238.py scrivi backup/bk7238-1.bin syncbox-0.10.0-rgb-cable-0x11000.bin -p /dev/ttyUSB0
+python strumenti/bk7238.py scrivi backup/bk7238-1.bin syncbox-0.10.1-rgb-cable-0x11000.bin -p /dev/ttyUSB0
 ```
 
 1. Scrivere `SCRIVI` quando richiesto.
@@ -63,11 +63,11 @@ Atteso: `Hash of data verified`. Riavviare senza premere 5S1.
 
 ## 4. Provare gli aggiornamenti prima di chiudere la box
 
-Scaricare `update-0.10.0-rgb.zip` dalla stessa release, senza estrarlo. Chi ha compilato da sé crea lo zip:
+Scaricare `update-0.10.1-rgb.zip` dalla stessa release, senza estrarlo. Chi ha compilato da sé crea lo zip:
 
 ```bash
 cp $B/firmware.uf2 rgb.uf2
-python firmware/bk7238/crea_zip.py update.zip rgb.uf2=0.10.0-rgb firmware/esp32/syncbox_esp32_v14.7_app_0x20000.bin=14.7
+python firmware/bk7238/crea_zip.py update.zip rgb.uf2=0.10.1-rgb firmware/esp32/syncbox_esp32_v14.7_app_0x20000.bin=14.7
 ```
 
 Aprire `http://IP/aggiorna`, scegliere lo zip e inserire la propria password. Non togliere corrente e non chiudere la pagina fino all'esito. L'aggiornamento dell'ESP32 da questa pagina non è ancora stato provato su una box vera; da terminale sì:

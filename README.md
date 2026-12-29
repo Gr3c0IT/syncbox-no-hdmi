@@ -39,7 +39,7 @@ The box's own **HDMI input still works** too, as an option for a single source: 
 | Alexa | ✅ a real Echo finds the "Striscia" (strip) device and controls it. You can [change its name](docs/en/rgbw.md#alexa) |
 | RGBW strip | 🧪 experimental, never tested on a real strip |
 
-The RGB firmware **v0.10.0**, the one in these sources, is installed and tested on a real box. Since v0.9 it adds automatic switching between Wi-Fi colors and HDMI, English pages, simpler Alexa brightness, a password you choose on first start, a configurable number of LEDs and a warning if you pick the firmware for the wrong strip. Not tried on the box yet: password reset from the button, a different number of LEDs and the wrong-strip warning. Full list: [test log](docs/en/test-log.md).
+These sources are **v0.10.1**. It lets Alexa, the box page and the button turn the strip on while the TV is off; this has been tested on a computer, with real-box checks still to be recorded. The RGB firmware **v0.10.0**, which it is based on, is installed and tested on a real box. Since v0.9 it adds automatic switching between Wi-Fi colors and HDMI, English pages, simpler Alexa brightness, a password you choose on first start, a configurable number of LEDs and a warning if you pick the firmware for the wrong strip. Not tried on the box yet: password reset from the button, a different number of LEDs and the wrong-strip warning. Full list: [test log](docs/en/test-log.md).
 
 **Being an Android TV is not enough.** See [which TVs can work](docs/en/compatibility.md) and run the read-only check before you buy or open anything.
 
@@ -83,7 +83,7 @@ It uses hand-written rules tuned on recorded gameplay, not an AI model. The same
 | File | `hdmi_syncbox.yaml` | `hdmi_syncbox_rgbw.yaml` |
 | Strip | the original one, 28 zones | SK6812 RGBW, 12 V, 60 LEDs/m, 155 LEDs |
 | Power | the box's own supply | **separate 12 V supply** for the strip, about 5 A (estimate for 2.6 m) |
-| Status | v0.10.0 installed and tested on a real box | compiles, **never tested on a real strip** |
+| Status | v0.10.0 tested on a real box; the v0.10.1 change on a computer only | compiles, **never tested on a real strip** |
 
 Both files are in `firmware/bk7238/`. They are not interchangeable. Read the [RGBW guide](docs/en/rgbw.md) before wiring anything: it covers the supply, the connector and other strip lengths.
 

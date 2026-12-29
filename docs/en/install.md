@@ -17,14 +17,14 @@ Do not install OpenBeken: it would replace the Tuya bootloader, which this versi
 
 ## 1. Get the BK7238 firmware
 
-**Ready-made:** download `syncbox-0.10.0-rgb-cable-0x11000.bin` from [Releases](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases) and check it against `SHA256SUMS`. It contains no Wi-Fi network and no password: you choose both on first start.
+**Ready-made:** download `syncbox-0.10.1-rgb-cable-0x11000.bin` from [Releases](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases) and check it against `SHA256SUMS`. It contains no Wi-Fi network and no password: you choose both on first start.
 
 **Built by you:**
 
 ```bash
 esphome compile firmware/bk7238/hdmi_syncbox.yaml
 B=firmware/bk7238/.esphome/build/hdmi-syncbox/.pioenvs/hdmi-syncbox
-cp $B/image_bk7238_app.0x011000.crc syncbox-0.10.0-rgb-cable-0x11000.bin
+cp $B/image_bk7238_app.0x011000.crc syncbox-0.10.1-rgb-cable-0x11000.bin
 ```
 
 We used ESPHome 2026.12.2 and LibreTiny 1.14.0. Both files are for the original strip. The experimental RGBW firmware uses the `rgbw` files and a strip with a [separate supply](rgbw.md). Install and test the RGB firmware first.
@@ -36,7 +36,7 @@ We used ESPHome 2026.12.2 and LibreTiny 1.14.0. Both files are for the original 
 Same wiring as the backup, 3V3 not connected.
 
 ```bash
-python strumenti/bk7238.py scrivi backup/bk7238-1.bin syncbox-0.10.0-rgb-cable-0x11000.bin -p /dev/ttyUSB0
+python strumenti/bk7238.py scrivi backup/bk7238-1.bin syncbox-0.10.1-rgb-cable-0x11000.bin -p /dev/ttyUSB0
 ```
 
 1. Type `SCRIVI` (write) when asked.
@@ -65,11 +65,11 @@ Expected: `Hash of data verified`. Restart without pressing 5S1.
 
 ## 4. Test updates before closing the box
 
-Download `update-0.10.0-rgb.zip` from the same release and do not extract it. If you built the firmware yourself, create the zip:
+Download `update-0.10.1-rgb.zip` from the same release and do not extract it. If you built the firmware yourself, create the zip:
 
 ```bash
 cp $B/firmware.uf2 rgb.uf2
-python firmware/bk7238/crea_zip.py update.zip rgb.uf2=0.10.0-rgb firmware/esp32/syncbox_esp32_v14.7_app_0x20000.bin=14.7
+python firmware/bk7238/crea_zip.py update.zip rgb.uf2=0.10.1-rgb firmware/esp32/syncbox_esp32_v14.7_app_0x20000.bin=14.7
 ```
 
 Open `http://BOX-IP/aggiorna`, pick the zip and enter your password. Do not cut power or close the page until it reports the result. Updating the ESP32 from this page has not been tested on a real box yet. From a terminal it has:

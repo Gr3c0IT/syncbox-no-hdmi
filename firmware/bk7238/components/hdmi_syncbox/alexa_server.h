@@ -9,6 +9,7 @@
 
 #include "alexa_hue.h"
 #include "names.h"
+#include "standby_lamp.h"
 #include "esphome/components/light/light_state.h"
 #include "esphome/components/number/number.h"
 #include "esphome/components/socket/socket.h"
@@ -20,7 +21,8 @@
 namespace esphome::hdmi_syncbox {
 
 // Lets Echo devices on the same network control the strip by voice, posing as a Philips Hue bridge.
-// Shows one light: on, brightness, color. A plain "on" always goes back to Ambilight, since no other light does it.
+// Shows one light: on, brightness, color. A plain "on" always goes back to Ambilight, since no other light does it;
+// while the TV is off it gives a plain light instead, see standby_lamp.h.
 // Web requests run in the web server task and see a copy of the state; changes are deferred to the main loop.
 class AlexaServer : public Component, public AsyncWebHandler {
  public:
@@ -30,6 +32,7 @@ class AlexaServer : public Component, public AsyncWebHandler {
   float get_setup_priority() const override { return setup_priority::AFTER_WIFI; }
 
   void set_light(light::LightState *light) { this->light_ = light; }
+  void set_lamp(StandbyLamp *lamp) { this->lamp_ = lamp; }
   // Brightness of the Ambilight effect, in percent.
   void set_ambilight_brightness(number::Number *number) { this->ambilight_brightness_ = number; }
   // As called by voice, until the owner chooses another one with POST /alexa/name.
@@ -51,6 +54,7 @@ class AlexaServer : public Component, public AsyncWebHandler {
   bool is_ambilight_() { return this->light_->get_effect_name() == "Ambilight"; }
 
   light::LightState *light_{nullptr};
+  StandbyLamp *lamp_{nullptr};
   number::Number *ambilight_brightness_{nullptr};
 
   Mutex mutex_;  // Guards the next three members.

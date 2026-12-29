@@ -2,6 +2,7 @@
 
 | Versione | Novità | Stato |
 |---|---|---|
+| 0.10.1 | a TV spenta Alexa, home e pulsante accendono una luce fissa; Ambilight torna con l'immagine | provata al PC |
 | 0.10.0 | scelta automatica tra i colori via Wi-Fi e l'HDMI della box; prima con i file già pronti | RGB installata e provata su una box vera |
 | 0.9.3 | nessuna password nel firmware: si sceglie al primo avvio; password dimenticata recuperabile dal pulsante; nome per Alexa modificabile dalla home | compresa nella 0.10.0 |
 | 0.9.2 | pagine in italiano e inglese; Alexa imposta solo la luminosità, dall'1 % al 100 %; nome per Alexa configurabile | compresa nella 0.10.0 |

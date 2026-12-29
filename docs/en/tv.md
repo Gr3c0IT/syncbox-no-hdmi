@@ -1,0 +1,78 @@
+# Send colors from the TV
+
+[Italiano](../../tv/README.md)
+
+`tvambi` reads the screen edges and sends them to the box over Wi-Fi. It runs through the TV's USB debugging, without root. **Tested only on a TCL 55C7K with Android 14.**
+
+## 1. Check your TV
+
+Turn on Developer options and USB debugging, accept the computer on the TV, then:
+
+```bash
+cd tv
+./controlla_tv.sh TV-IP
+```
+
+This read-only check looks at the model, library and capture service. **Possible** does not mean it works: you still need step 2. Brands and models are in [compatibility](compatibility.md).
+
+## 2. Build and try it
+
+You need Android NDK r27c and a box already running this firmware:
+
+```bash
+cd tv
+NDK=/path/to/android-ndk-r27c ./compila.sh
+TV=TV-IP ./tv.sh avvia      # start
+TV=TV-IP ./tv.sh stato      # status
+```
+
+Expected: `attivo` (running) and about 60 fps. `tv.sh ferma` stops it and `tv.sh pulisci` removes its files from the TV. If the box is not found by name, add `BOX=BOX-IP`.
+
+`mappa.json` describes our own mounting and is used only until the box provides its map. Create yours at `http://BOX-IP/mappa`.
+
+## 3. Start automatically
+
+```bash
+cd tv
+export KEY_PASS=choose-a-password SDK_BT=/path/to/build-tools SDK_JAR=/path/to/android.jar
+./firestick/compila.sh          # also creates chiave.jks the first time
+./tcl/compila.sh
+adb -s TV-IP:5555 install -r tcl/colori-led-tv.apk
+adb -s TV-IP:5555 shell appops set tv.fam.tcl AUTO_START allow
+```
+
+Open the app on the TV and choose "Always allow" in the debugging prompt. Keep `chiave.jks` and its password: without them you must uninstall the apps to update them. **Never publish them.**
+
+## HDMI inputs
+
+On the TCL 55C7K, 10 is HDMI1, 11 is HDMI2 and 12 is HDMI3.
+
+- `--fx-src 11`: game effects only with the console on HDMI2.
+- `--bridge-src 12`: Fire Stick colors only from HDMI3. This is the default.
+
+If your setup differs, change them in `tv.sh` and in `KeeperService.java`, where `--bridge-src` must be added to the options.
+
+## Protected content
+
+If the TV reports protected content, the program stops sending and tries again every half second. **It does not bypass the protection.** With no colors and no HDMI signal, the strip turns off.
+
+## ADB port
+
+On the TCL we tested, USB debugging opens port 5555 to the whole home network. Each new computer must be authorized, but the connection is not encrypted.
+
+- Do not accept unexpected debugging prompts.
+- Never forward port 5555 on your router.
+- If you can, keep the TV on a separate network that still reaches the box and the Fire Stick.
+- When you no longer need it, turn off USB debugging and revoke its authorizations.
+
+## Settings
+
+- **Dark scenes:** `GAMMA=0.4 ./tv.sh avvia` brightens them. The default is 0.5. With box firmware v0.8 or later, set it on the box page.
+- **Black bars** are removed after about 1 second, up to 20% at top and bottom and 14% at the sides.
+- **Game effects** are turned on under "Effetti nei giochi" on the box page. `--fx-demo polizia` shows the police lights without playing.
+
+For GTA VI, the police effect reads the wanted stars: red and blue while you are chased, slow red while they search. Explosion detection is still unreliable.
+
+**Warning:** these effects flash the lights. Do not use them around photosensitive people.
+
+`tvambi.c`, and therefore `tvambi-arm` and the TCL app that contains it, are under PolyForm Noncommercial. See [credits](credits.md).

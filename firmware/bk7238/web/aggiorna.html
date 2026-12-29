@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aggiorna la box</title>
+<style>/*STILE*/
+.card h2{font-size:17px;color:var(--text);margin:0 0 4px}
+.card p{font-size:14px}
+label{display:block;margin:0 0 12px;font-size:15px;color:var(--dim)}
+label input[type=file],label input[type=password]{margin-top:6px;color:var(--text)}
+label.pick{display:flex;gap:12px;align-items:center;min-height:44px;margin:0;color:var(--text);font-size:16px;overflow-wrap:anywhere}
+label.pick small{display:block;color:var(--dim);font-size:13px}
+input[type=radio]{width:22px;height:22px;flex:none;margin:0;accent-color:var(--accent)}
+.vers{display:flex;gap:10px;margin:0 0 14px}.vers .card{flex:1;margin:0}.vers span{display:block;color:var(--dim);font-size:13px}.vers b{font-size:20px}
+#go{width:100%;margin-bottom:12px}
+progress{-webkit-appearance:none;appearance:none;display:block;width:100%;height:8px;border:0;border-radius:4px;overflow:hidden;background:#343a49}
+progress::-webkit-progress-bar{background:#343a49}progress::-webkit-progress-value{background:var(--ok);transition:width .3s}progress::-moz-progress-bar{background:var(--ok)}
+progress:indeterminate{animation:p 1.2s infinite alternate}@keyframes p{from{opacity:.45}}
+p.warn{color:var(--bad,#ff9b8f);font-weight:600}
+#step{color:var(--text);font-weight:600}
+</style></head><body><main>
+<h1>Aggiornamento</h1>
+<p class="lead">Scegli lo zip senza estrarlo. Controllo i file prima di scrivere qualcosa.</p>
+<div class="vers"><div class="card"><span>Tuya, Wi-Fi e striscia</span><b id="vb">…</b></div><div class="card"><span>ESP32, HDMI</span><b id="ve">…</b></div></div>
+<label>File dell'aggiornamento<input id="file" type="file"></label>
+<div id="plan"></div>
+<form id="form" hidden>
+<input type="text" autocomplete="username" value="syncbox" hidden>
+<label>Password di aggiornamento<input id="pw" type="password" autocomplete="current-password" autocapitalize="off"></label>
+<button id="go" class="main">Aggiorna</button>
+</form>
+<div id="run" class="card" hidden><p id="step"></p><progress id="bar" max="1" value="0"></progress>
+<p>Non togliere corrente alla box, resta su questa pagina e tieni acceso lo schermo.</p></div>
+<div id="msg" role="status"></div>
+</main><!--MENU--><script>
+'use strict';
+const $=i=>document.getElementById(i),wait=t=>new Promise(r=>setTimeout(r,t));
+const BOARD='generic-bk7238-tuya',FAMILY=0x159AC324,BLOCK=4096;
+let info=null,found={esp32:[],bk7238:[]},running=false;
+const u32=(d,o)=>(d[o]|d[o+1]<<8|d[o+2]<<16|d[o+3]<<24)>>>0,u16=(d,o)=>d[o]|d[o+1]<<8;
+const latin=new TextDecoder('latin1');
+function say(t,c){$('msg').textContent=t;$('msg').className=c||''}
+function md5(d){
+  const K=Array.from({length:64},(_,i)=>Math.floor(Math.abs(Math.sin(i+1))*2**32)|0),S=[7,12,17,22,5,9,14,20,4,11,16,23,6,10,15,21];
+  const n=d.length,m=new Uint8Array((n+8>>6)*64+64);m.set(d);m[n]=128;
+  const v=new DataView(m.buffer);v.setUint32(m.length-8,n<<3>>>0,true);v.setUint32(m.length-4,Math.floor(n/2**29),true);
+  let a=0x67452301,b=0xefcdab89|0,c=0x98badcfe|0,e=0x10325476;const w=new Int32Array(16);
+  for(let o=0;o<m.length;o+=64){
+    for(let i=0;i<16;i++)w[i]=v.getInt32(o+i*4,true);
+    let A=a,B=b,C=c,D=e;
+    for(let i=0;i<64;i++){
+      let f,g;const r=i>>4;
+      if(r===0){f=B&C|~B&D;g=i}else if(r===1){f=D&B|~D&C;g=5*i+1&15}else if(r===2){f=B^C^D;g=3*i+5&15}else{f=C^(B|~D);g=7*i&15}
+      f=f+A+K[i]+w[g]|0;A=D;D=C;C=B;const s=S[r*4+(i&3)];B=B+(f<<s|f>>>32-s)|0;
+    }
+    a=a+A|0;b=b+B|0;c=c+C|0;e=e+D|0;
+  }
+  const out=new DataView(new ArrayBuffer(16));[a,b,c,e].forEach((x,i)=>out.setInt32(i*4,x,true));
+  return[...new Uint8Array(out.buffer)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+const text5=t=>md5(new TextEncoder().encode(t));
+const CRC=new Uint32Array(256).map((_,i)=>{for(let k=0;k<8;k++)i=i&1?i>>>1^0xEDB88320:i>>>1;return i});
+function crc32(d){let c=~0;for(let i=0;i<d.length;i++)c=c>>>8^CRC[(c^d[i])&255];return~c>>>0}
+async function unzip(d){
+  let e=d.length-22;while(e>=0&&u32(d,e)!==0x06054b50)e--;
+  if(e<0)throw'Lo zip è incompleto o rovinato: scaricalo di nuovo.';
+  const out=[];let p=u32(d,e+16);
+  for(let i=u16(d,e+10);i>0;i--){
+    if(u32(d,p)!==0x02014b50)throw'Lo zip è incompleto o rovinato: scaricalo di nuovo.';
+    const how=u16(d,p+10),crc=u32(d,p+16),size=u32(d,p+20),full=u32(d,p+24),n=u16(d,p+28),at=u32(d,p+42);
+    const name=new TextDecoder().decode(d.subarray(p+46,p+46+n));
+    p+=46+n+u16(d,p+30)+u16(d,p+32);
+    if(!/(\.(uf2|bin)|(^|\/)versioni\.json)$/i.test(name)||/(^|\/)(__MACOSX|\.)/.test(name)||full>8<<20)continue;
+    const start=at+30+u16(d,at+26)+u16(d,at+28);let data=d.subarray(start,start+size);
+    if(how===8){
+      if(!self.DecompressionStream)throw'Questo browser non apre gli zip: serve iOS 16.4 o successivo. Puoi scegliere direttamente il file .uf2 o .bin.';
+      try{data=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
+      catch(x){throw'Lo zip è rovinato: scaricalo di nuovo.'}
+    }else if(how!==0)throw'Formato dello zip non supportato.';
+    if(data.length!==full||crc32(data)!==crc)throw'Lo zip è rovinato: scaricalo di nuovo.';
+    out.push({name,data});
+  }
+  return out;
+}
+// Riconosce il chip dal contenuto, mai dal nome.
+function identify(f){
+  const d=f.data;
+  if(d.length>=1024&&d.length%512===0&&u32(d,0)===0x0A324655&&u32(d,4)===0x9E5D5157){
+    const n=d.length/512,tags=latin.decode(d.subarray(0,512));
+    if(u32(d,28)!==FAMILY||!tags.includes(BOARD))return'è per un altro modulo';
+    if(!tags.includes('esphome'))return'non è il firmware di questa box';
+    for(let i=0;i<n;i++){
+      const o=i*512;
+      if(u32(d,o)!==0x0A324655||u32(d,o+508)!==0x0AB16F30||u32(d,o+20)!==i||u32(d,o+24)!==n)return'è incompleto o rovinato';
+    }
+    // Versione scritta nel file: vale anche per un .uf2 caricato da solo.
+    for(let o=32+u32(d,16);o<508&&d[o]>4;o+=d[o]+3&~3)if((u32(d,o)>>>8)===0x9FC7BC)f.tag=latin.decode(d.subarray(o+4,o+d[o]));
+    f.chip='bk7238';f.md5=f.id=md5(d);return'';
+  }
+  if(d.length>1024&&d[0]===0xE9&&u16(d,12)===0&&u32(d,32)===0xABCD5432){
+    if(!latin.decode(d.subarray(80,112)).startsWith('syncbox_esp32\0'))return'non è il firmware ESP32 di questa box';
+    // Intestazione, segmenti e lunghezza: un file troncato non passa.
+    let p=24;for(let i=0;i<d[1]&&p<d.length;i++)p+=8+u32(d,p+4);
+    p=(p+16&~15)+(d[23]?32:0);if(p!==d.length)return'è incompleto o rovinato';
+    f.chip='esp32';f.crc=f.id=crc32(d).toString(16).padStart(8,'0');return'';
+  }
+  return'non è un aggiornamento via Wi-Fi';
+}
+// Due firmware, uno per tipo di striscia. Fino alla v0.9 quello RGB si chiamava "uso".
+const kind=v=>/-rgbw$/.test(v)?'RGBW':/-(rgb|uso)$/.test(v)?'RGB':'';
+const other=f=>{const a=kind(info.bk7238),b=f&&kind(f.version);return a&&b&&a!==b?b:''};
+const size=f=>Math.round(f.data.length/1024)+' KB';
+function card(chip,title,note){
+  const list=found[chip];if(!list.length)return;
+  const c=document.createElement('div');c.className='card';
+  const h=document.createElement('h2');h.textContent=title;c.append(h);
+  const now=info[chip],same=list.length===1&&list[0].version===now;
+  const add=(label,detail,value,on)=>{
+    const l=document.createElement('label'),r=document.createElement('input'),s=document.createElement('span');
+    l.className='pick';r.type='radio';r.name=chip;r.value=value;r.checked=on;s.textContent=label;if(detail)s.append(Object.assign(document.createElement('small'),{textContent:detail}));l.append(r,s);c.append(l);r.onchange=ready;
+  };
+  list.forEach((f,i)=>add('Installa '+(f.version||'versione non indicata')+(f.version===now?', già installata':'')+(chip==='bk7238'&&other(f)?', per strisce '+other(f):''),f.name.split('/').pop()+', '+size(f),i,list.length===1&&!same&&!(chip==='bk7238'&&other(f))));
+  const wrong=chip==='bk7238'&&list.some(other);
+  add('Non toccare, resta '+now,'',-1,same||list.length>1||wrong);
+  if(wrong){const p=document.createElement('p');p.className='warn';p.textContent='Attenzione: la box ha il firmware per strisce '+kind(now)+', questo file è per strisce '+other(list.find(other))+'. Installalo solo se hai cambiato la striscia: con quella sbagliata i colori sono errati, e una RGBW lunga richiede un alimentatore più potente.';c.append(p)}
+  const p=document.createElement('p');p.textContent=note;c.append(p);$('plan').append(c);
+}
+const chosen=chip=>{const r=document.querySelector(`input[name=${chip}]:checked`);return r&&+r.value>=0?found[chip][+r.value]:null};
+function ready(){const k=other(chosen('bk7238'));$('go').textContent=k?'Passa al firmware '+k:'Aggiorna';$('go').disabled=running||!(chosen('esp32')||chosen('bk7238'))}
+$('file').onchange=async()=>{
+  const file=$('file').files[0];if(!file)return;
+  $('plan').textContent='';$('form').hidden=true;found={esp32:[],bk7238:[]};say('Controllo il file…');
+  try{
+    if(!info)await refresh();
+    const d=new Uint8Array(await file.arrayBuffer()),zip=u32(d,0)===0x04034b50;
+    const files=zip?await unzip(d):[{name:file.name,data:d}],no=[],versions={};
+    // versioni.json: impronta del file (MD5 per il BK7238, CRC32 per l'ESP32) e versione. Nell'immagine è compressa.
+    for(const f of files)if(/json$/i.test(f.name))Object.assign(versions,JSON.parse(new TextDecoder().decode(f.data)));
+    for(const f of files){
+      if(/json$/i.test(f.name))continue;
+      const why=identify(f);if(why){no.push(f.name.split('/').pop()+' '+why);continue}
+      f.version=versions[f.id]||(/-/.test(f.tag)?f.tag:'');found[f.chip].push(f);
+    }
+    if(!found.esp32.length&&!found.bk7238.length)throw no.length?'Nessun aggiornamento utilizzabile: '+no.join('; ')+'.':'Nello zip non ci sono file .uf2 o .bin.';
+    card('esp32','ESP32 (legge l\'HDMI)','Se la nuova versione non funziona torna da solo alla precedente.');
+    card('bk7238','Tuya BK7238 (Wi-Fi e striscia)','Viene installato per ultimo, poi la box si riavvia. Mappa e impostazioni restano.');
+    $('form').hidden=false;ready();
+    say(found.esp32.length>1||found.bk7238.length>1?'Lo zip contiene più versioni: scegli quale installare.':'File controllato.');
+  }catch(e){say(typeof e==='string'?e:'Non riesco a leggere il file.','bad')}
+};
+async function refresh(ms=4000){
+  const a=new AbortController(),t=setTimeout(()=>a.abort(),ms);
+  try{
+    const r=await fetch('/update/info',{cache:'no-store',signal:a.signal});if(!r.ok)throw 0;
+    info=await r.json();if(info.esp32==='0.0')info.esp32='non rilevata';
+    $('vb').textContent=kind(info.bk7238)?info.bk7238.replace(/-\w+$/,' ')+kind(info.bk7238):info.bk7238;$('ve').textContent=info.esp32;return info;
+  }finally{clearTimeout(t)}
+}
+function step(t,v){$('step').textContent=t;if(v===undefined)$('bar').removeAttribute('value');else $('bar').value=v}
+async function sendEsp(f,pw){
+  step('ESP32: preparazione…');
+  const i=await refresh(),n=f.data.length;
+  const r=await fetch('/update/esp32',{method:'POST',body:new URLSearchParams({size:n,crc:f.crc,auth:text5(`${i.code}:${pw}:esp32:${n}:${f.crc}`)})});
+  const session=await r.text();if(!r.ok)throw session;
+  let o=0,quiet=Date.now();
+  while(o<n){
+    const end=Math.min(n,o+BLOCK);let ok=false;
+    const a=new AbortController(),t=setTimeout(()=>a.abort(),4000);
+    try{
+      const r=await fetch('/update/esp32/data',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-Session':session,'X-Offset':o},body:f.data.slice(o,end),signal:a.signal});
+      ok=r.ok;if(!ok&&+await r.text()===end)ok=true;  // Il blocco era arrivato, si era persa la risposta.
+    }catch(e){}
+    clearTimeout(t);
+    if(ok){o=end;quiet=Date.now();step('ESP32: invio…',o/n);continue}
+    await wait(40);
+    if(Date.now()-quiet>1500){
+      const i=await refresh().catch(()=>null);
+      if(i&&i.state==='failed')throw i.error;
+      if(i&&i.state==='idle')throw'La box si è riavviata durante l\'invio.';
+      if(Date.now()-quiet>25000)throw'Invio interrotto: la box non risponde.';
+      await wait(300);
+    }
+  }
+  const t0=Date.now();
+  for(;;){
+    step('ESP32: controllo, riavvio e conferma (può durare un paio di minuti)…');await wait(1000);
+    const i=await refresh().catch(()=>null);
+    if(i&&i.state==='done')return;
+    if(i&&i.state==='failed')throw i.error;
+    if(i&&i.state==='idle')throw'La box si è riavviata prima della conferma.';
+    if(Date.now()-t0>220000)throw'Nessuna conferma dall\'ESP32.';
+  }
+}
+async function sendBk(f,pw){
+  step('Tuya: preparazione…');
+  const i=await refresh(),boot=i.boot,before=i.bk7238;
+  await new Promise((ok,no)=>{
+    const x=new XMLHttpRequest();x.open('POST','/update/bk7238');
+    x.setRequestHeader('Content-Type','application/octet-stream');x.setRequestHeader('X-MD5',f.md5);
+    x.setRequestHeader('X-Auth',text5(`${i.code}:${pw}:bk7238:${f.md5}`));
+    x.upload.onprogress=e=>step(e.loaded<e.total?'Tuya: invio e scrittura…':'Tuya: scrittura e controllo…',e.loaded/e.total);
+    x.onload=()=>x.status===200?ok():no(x.responseText);x.onerror=()=>no('lost');x.send(f.data);
+  }).catch(async e=>{if(e!=='lost')throw e});  // Risposta persa: decide la versione dopo il riavvio.
+  const t0=Date.now();
+  while(Date.now()-t0<150000){
+    step('Tuya: installazione e riavvio, circa un minuto…');await wait(2000);
+    const i=await refresh(3000).catch(()=>null);
+    if(!i)continue;
+    // Fino alla v0.5 boot era uguale a ogni avvio: vale anche il cambio di versione.
+    if(i.boot!==boot||i.bk7238!==before){
+      if(f.version&&i.bk7238!==f.version)throw'La box è ripartita con la versione '+i.bk7238+': la nuova non è stata installata.';
+      return;
+    }
+    if(!i.busy&&Date.now()-t0>20000)throw'L\'aggiornamento non è arrivato alla box. La versione attuale è rimasta: riprova.';
+  }
+  throw'La box non è ancora tornata. Aspetta due minuti e ricarica la pagina prima di togliere corrente.';
+}
+$('form').onsubmit=async e=>{
+  e.preventDefault();const pw=$('pw').value,esp=chosen('esp32'),bk=chosen('bk7238');if(running||!esp&&!bk)return;
+  if(!pw){say('Scrivi la password di aggiornamento.','bad');return}
+  running=true;ready();document.querySelector('nav').hidden=true;$('file').disabled=true;$('run').hidden=false;say('');const done=[];
+  try{
+    if(esp){await sendEsp(esp,pw);done.push('ESP32')}
+    if(bk){await sendBk(bk,pw);done.push('Tuya')}
+    say('Aggiornamento riuscito: '+done.join(' e ')+'.','ok');
+    $('plan').textContent='';$('form').hidden=true;$('file').value='';
+  }catch(e){say((done.length?done.join()+' aggiornato. Poi: ':'')+(typeof e==='string'?e:'La box non risponde.'),'bad')}
+  running=false;document.querySelector('nav').hidden=false;$('file').disabled=false;$('run').hidden=true;ready();refresh().catch(()=>{});
+};
+addEventListener('beforeunload',e=>{if(running)e.preventDefault()});
+refresh().catch(()=>say('La box non risponde. Ricarica la pagina.','bad'));
+</script></body></html>

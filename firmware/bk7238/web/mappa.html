@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Mappa striscia LED</title>
+<style>/*STILE*/
+#tv{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.tv{padding:6px 6px 14px}
+.pick{display:flex;align-items:center;gap:8px;padding:0 10px}
+.pick button{width:54px;font-size:26px;line-height:1;padding:0 0 4px}
+#zone{flex:1;text-align:center;font-size:19px;font-weight:600}
+.slide{padding:4px 12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+details p:last-child{padding-bottom:12px}
+summary{min-height:30px;padding:4px 0;font-weight:600;cursor:pointer}
+.save{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:1;padding:8px 0;margin:0;background:linear-gradient(#0d0f1400,var(--bg) 25%)}
+.save .row{margin:0}.save #msg{min-height:0;margin:0 2px}.save #msg:not(:empty){margin:8px 2px}
+</style></head><body><main>
+<h1>Mappa della striscia</h1>
+<p class="lead">Si accende una zona alla volta: trascina il cerchio bianco dove la vedi, guardando la TV <b>di fronte</b>.</p>
+<section class="card tv"><svg id="tv" viewBox="0 0 400 260" role="img" aria-label="TV vista di fronte con le zone della striscia"></svg>
+<div class="pick"><button id="prev" aria-label="Zona precedente">‹</button><div id="zone">…</div><button id="next" aria-label="Zona successiva">›</button></div>
+<div class="slide"><input id="range" type="range" min="0" max="1" value="0" aria-label="Scegli la zona"></div></section>
+<h2>Cosa mostra la striscia</h2>
+<div class="row"><button data-m="zone">Zona scelta</button><button data-m="sides">Lati colorati</button><button data-m="off">Immagini TV</button></div>
+<h2>La zona accesa è in un angolo?</h2>
+<div class="grid"><button data-c="0">Alto a sinistra</button><button data-c="0.32">Alto a destra</button><button data-c="0.82">Basso a sinistra</button><button data-c="0.5">Basso a destra</button></div>
+<h2>Spostamento fine lungo il bordo</h2>
+<div class="row"><button id="ccw">Antiorario</button><button id="cw">Orario</button></div>
+<div class="save"><div id="msg" role="status"></div><div class="row"><button id="undo">Annulla</button><button id="save" class="main">Salva nella box</button></div></div>
+<details class="card"><summary>Altre opzioni</summary>
+<p>I punti blu sono fissi, quelli grigi si distribuiscono da soli in mezzo. Per rifare tutto tocca "Libera tutti", poi fissa le due estremità e le zone agli angoli.</p>
+<div class="grid"><button id="free">Libera questo punto</button><button id="freeall">Libera tutti</button><button id="flip">Inverti destra e sinistra</button><button id="reset">Mappa predefinita</button></div></details>
+</main><!--MENU--><script>
+'use strict';
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const TR=.32,BR=.5,BL=.82,X=40,Y=40,W=320,H=180,STEP=.0005;
+const SIDE={top:'#22c55e',right:'#ff3b30',bottom:'#ffd000',left:'#2f7bff'};
+let n=0,anchors=new Map(),sel=0,mode='zone',history=[],saved='',drag=null;
+const last=()=>n-1;
+const wrap=p=>p-Math.floor(p);
+const keys=()=>[...anchors.keys()].sort((a,b)=>a-b);
+// Senza i giri interi accumulati trascinando sempre nello stesso verso: la box accetta posizioni fino a 3.
+const text=()=>{const t=Math.trunc(anchors.get(0));return keys().map(z=>z+':'+(anchors.get(z)-t).toFixed(4)).join(',')};
+const dir=()=>anchors.get(last())>anchors.get(0)?1:-1;
+function pos(z){
+  if(anchors.has(z))return anchors.get(z);
+  const k=keys();let i=1;while(k[i]<z)i++;
+  const a=k[i-1],b=k[i],p=anchors.get(a);
+  return p+(anchors.get(b)-p)*(z-a)/(b-a);
+}
+function side(p){p=wrap(p);return p<TR?'top':p<BR?'right':p<BL?'bottom':'left'}
+function xy(p,out){
+  p=wrap(p);
+  if(p<TR)return[X+W*p/TR,Y-out];
+  if(p<BR)return[X+W+out,Y+H*(p-TR)/(BR-TR)];
+  if(p<BL)return[X+W*(1-(p-BR)/(BL-BR)),Y+H+out];
+  return[X-out,Y+H*(1-(p-BL)/(1-BL))];
+}
+// Punto del bordo piu' vicino al dito, dentro o fuori dallo schermo.
+function edge(px,py){
+  const x=(px-X)/W,y=(py-Y)/H,cx=Math.min(1,Math.max(0,x)),cy=Math.min(1,Math.max(0,y));
+  const d=[[Math.hypot((x-cx)*W,y*H),cx*TR],[Math.hypot((x-1)*W,(y-cy)*H),TR+cy*(BR-TR)],
+    [Math.hypot((x-cx)*W,(y-1)*H),BR+(1-cx)*(BL-BR)],[Math.hypot(x*W,(y-cy)*H),BL+(1-cy)*(1-BL)]];
+  return d.sort((a,b)=>a[0]-b[0])[0][1];
+}
+const near=(p,ref)=>p+Math.round(ref-p);
+function place(z,p){
+  const s=dir(),e=last();
+  const lo=z===0?s*anchors.get(e)-.999:s*anchors.get(0)+STEP*z;
+  const hi=z===e?s*anchors.get(0)+.999:s*anchors.get(e)-STEP*(e-z);
+  p=s*Math.min(hi,Math.max(lo,s*p));
+  if(!anchors.has(z)&&anchors.size>=32){say('Massimo 32 punti: liberane uno.');return}
+  // I punti fissati che verrebbero scavalcati tornano liberi.
+  for(const k of keys())if(k!==z&&k!==0&&k!==e&&(k<z?s*(p-anchors.get(k))<STEP*(z-k):s*(anchors.get(k)-p)<STEP*(k-z)))anchors.delete(k);
+  anchors.set(z,p);
+}
+function keep(){history.push(new Map(anchors));if(history.length>50)history.shift()}
+function say(t){$('msg').textContent=t}
+function node(tag,at,parent){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);parent.append(e);return e}
+function draw(){
+  const s=$('tv');s.textContent='';
+  node('rect',{x:X,y:Y,width:W,height:H,rx:4,fill:'#06070a',stroke:'#4a5163','stroke-width':2},s);
+  if(mode==='sides'){
+    const l=(a,b,c,d,k)=>node('line',{x1:a,y1:b,x2:c,y2:d,stroke:SIDE[k],'stroke-width':6},s);
+    l(X,Y,X+W,Y,'top');l(X+W,Y,X+W,Y+H,'right');l(X,Y+H,X+W,Y+H,'bottom');l(X,Y,X,Y+H,'left');
+  }
+  const t=(x,y,v)=>{node('text',{x,y,fill:'#78839a','font-size':13,'text-anchor':'middle'},s).textContent=v};
+  t(X+W/2,Y+H/2,'Schermo, visto di fronte');
+  const r=n>60?2.2:5;
+  for(let z=0;z<n;z++){
+    const p=pos(z),[x,y]=xy(p,14),a=anchors.has(z);
+    node('circle',{cx:x,cy:y,r:a?r+1.5:r,fill:mode==='sides'?SIDE[side(p)]:a?'#6d8dff':'#454f61'},s);
+  }
+  for(const[z,v]of[[0,'inizio'],[last(),'fine']]){const[x,y]=xy(pos(z),-14);t(x,y+4,v)}
+  const[x,y]=xy(pos(sel),14);
+  node('circle',{cx:x,cy:y,r:14,fill:'#fff',stroke:'#6d8dff','stroke-width':4},s);
+  const lab=node('text',{x,y:y+4.5,fill:'#14171c','font-size':13,'font-weight':700,'text-anchor':'middle'},s);lab.textContent=sel+1;
+  $('zone').textContent='Zona '+(sel+1)+' di '+n;
+  $('range').value=sel;$('range').style.setProperty('--v',(n>1?sel/(n-1)*100:0)+'%');$('prev').disabled=sel===0;$('next').disabled=sel===last();
+  $('free').disabled=!anchors.has(sel)||sel===0||sel===last();
+  $('freeall').disabled=anchors.size<3;
+  $('undo').disabled=!history.length;$('save').disabled=text()===saved;
+  document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+}
+function colors(){
+  if(mode==='off')return'';
+  let c='';for(let z=0;z<n;z++)c+=mode==='sides'?SIDE[side(pos(z))].slice(1):z===sel?'ffffff':'000000';
+  return c;
+}
+const post=(u,d)=>fetch(u,{method:'POST',body:new URLSearchParams(d)}).then(r=>{if(!r.ok)throw 0});
+// Una richiesta alla volta; conta solo l'ultimo stato.
+let busy=false,again=false,shown=null;
+async function show(force){
+  const c=colors();if(!force&&c===shown)return;
+  if(busy){again=true;return}
+  busy=true;
+  try{await post('/map/test',{c});shown=c}catch(e){shown=null;say('La box non risponde.')}
+  await new Promise(r=>setTimeout(r,80));busy=false;
+  if(again){again=false;show()}
+}
+function change(f){keep();f();draw();show();say(text()===saved?'':'Modifiche non salvate.')}
+function pick(z){sel=Math.min(last(),Math.max(0,z));if(mode==='off')mode='zone';draw();show()}
+function local(e){const m=$('tv').getScreenCTM().inverse();const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);return[p.x,p.y]}
+$('tv').onpointerdown=e=>{
+  if(!n)return;const[x,y]=local(e);
+  const[sx,sy]=xy(pos(sel),14);
+  if(Math.hypot(sx-x,sy-y)<26){drag={moved:false};$('tv').setPointerCapture(e.pointerId);return}
+  let best=-1,d=30;for(let z=0;z<n;z++){const[a,b]=xy(pos(z),14),q=Math.hypot(a-x,b-y);if(q<d){d=q;best=z}}
+  if(best>=0)pick(best);
+};
+$('tv').onpointermove=e=>{
+  if(!drag)return;if(!drag.moved){keep();drag.moved=true}
+  const[x,y]=local(e);place(sel,near(edge(x,y),pos(sel)));draw();show();
+};
+$('tv').onpointerup=$('tv').onpointercancel=()=>{if(drag&&drag.moved)say('Modifiche non salvate.');drag=null};
+$('prev').onclick=()=>pick(sel-1);$('next').onclick=()=>pick(sel+1);$('range').oninput=e=>pick(+e.target.value);
+$('cw').onclick=()=>change(()=>place(sel,pos(sel)+.002));$('ccw').onclick=()=>change(()=>place(sel,pos(sel)-.002));
+$('free').onclick=()=>change(()=>anchors.delete(sel));
+$('freeall').onclick=()=>change(()=>{for(const z of keys())if(z!==0&&z!==last())anchors.delete(z)});
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>change(()=>place(sel,near(+b.dataset.c,pos(sel)))));
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;draw();show()});
+$('undo').onclick=()=>{anchors=history.pop();draw();show();say(text()===saved?'':'Modifiche non salvate.')};
+$('flip').onclick=()=>change(()=>{for(const[z,p]of anchors)anchors.set(z,TR-p)});
+async function load(){
+  const r=await fetch('/map.json',{cache:'no-store'});if(!r.ok)throw 0;
+  const m=await r.json();n=m.zones;anchors=new Map(m.anchors);saved=text();$('range').max=n-1;return m;
+}
+$('save').onclick=async()=>{
+  const want=text();say('Salvo…');
+  try{
+    await post('/map',{a:want});
+    for(let i=0;;i++){await new Promise(r=>setTimeout(r,400));const h=history;await load();history=h;if(saved===want)break;if(i>5)throw 0}
+    say('Salvata nella box. La TV la usa entro pochi secondi: tocca "Immagini TV" per vedere il risultato.');
+  }catch(e){anchors=new Map(want.split(',').map(t=>t.split(':').map(Number)));say('Salvataggio non riuscito. Riprova.')}
+  draw();
+};
+let armed=0;
+$('reset').onclick=async()=>{
+  if(Date.now()-armed>4000){armed=Date.now();say('Tocca ancora "Mappa predefinita" per cancellare quella salvata.');return}
+  armed=0;
+  try{await post('/map/default',{});await new Promise(r=>setTimeout(r,600));await load();history=[];say('Mappa predefinita ripristinata.')}
+  catch(e){say('La box non risponde.')}
+  draw();show();
+};
+setInterval(()=>{if(n&&mode!=='off'&&!document.hidden)show(true)},5000);
+document.addEventListener('visibilitychange',()=>{if(!n)return;if(document.hidden){navigator.sendBeacon('/map/test',new URLSearchParams({c:''}));shown=''}else show(true)});
+addEventListener('pagehide',()=>navigator.sendBeacon('/map/test',new URLSearchParams({c:''})));
+load().then(m=>{draw();show();say(m.default?'Stai vedendo la mappa predefinita.':'')}).catch(()=>say('La box non risponde. Ricarica la pagina.'));
+</script></body></html>

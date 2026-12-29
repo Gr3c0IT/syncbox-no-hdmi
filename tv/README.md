@@ -1,0 +1,92 @@
+# Colori dalla TV alla Sync Box
+
+`tvambi` legge i bordi dello schermo e li invia alla box via Wi-Fi. Gira dal Debug USB della TV, senza root. **Provato solo su TCL 55C7K con Android 14.**
+
+| File | Uso |
+|---|---|
+| `tvambi.c` e file `.h` | programma per la TV |
+| `controlla_tv.sh` | controllo in sola lettura della TV |
+| `compila.sh`, `tv.sh` | compilazione e avvio dal PC |
+| `tcl/` | app Colori LED TV: avvia `tvambi` quando si accende la TV |
+| `firestick/` | app Colori LED per la Fire Stick, facoltativa |
+| `ricevitore.py` | finta box sul PC, per provare la TV senza striscia |
+| `prova.py`, `prova_effetti.py` | prove automatiche al PC |
+| `raccogli.py`, `rivedi.py` | registrazioni per mettere a punto gli effetti |
+
+## 1. Controllare la propria TV
+
+Attivare Opzioni sviluppatore e Debug USB, accettare il PC sulla TV, poi:
+
+```bash
+cd tv
+./controlla_tv.sh IP-TV
+```
+
+Controlla in sola lettura modello, libreria e servizio di cattura. **Possibile** non vuol dire che funziona: serve la prova del punto 2. Marche e modelli in [docs/compatibilita.md](../docs/compatibilita.md).
+
+## 2. Compilare e provare
+
+Serve Android NDK r27c. Con la box già installata:
+
+```bash
+cd tv
+NDK=/percorso/android-ndk-r27c ./compila.sh
+TV=IP-TV ./tv.sh avvia
+TV=IP-TV ./tv.sh stato
+```
+
+Atteso: `attivo` e circa 60 fps. `tv.sh ferma` lo arresta, `tv.sh pulisci` toglie i file dalla TV. Se la box non si trova per nome, aggiungere `BOX=IP-BOX`.
+
+`mappa.json` descrive il nostro montaggio e vale solo finché la box non fornisce la sua: la mappa giusta si crea da `http://IP-BOX/mappa`.
+
+## 3. Avvio automatico
+
+```bash
+cd tv
+export KEY_PASS=password-scelta-da-voi SDK_BT=/percorso/build-tools SDK_JAR=/percorso/android.jar
+./firestick/compila.sh          # la prima volta crea anche chiave.jks
+./tcl/compila.sh
+adb -s IP-TV:5555 install -r tcl/colori-led-tv.apk
+adb -s IP-TV:5555 shell appops set tv.fam.tcl AUTO_START allow
+```
+
+Aprire l'app sulla TV e accettare la finestra di debug con "Consenti sempre". Conservare `chiave.jks` e la password: senza, le app vanno disinstallate per aggiornarle. **Non pubblicarle.**
+
+## Ingressi HDMI
+
+I numeri sono quelli del TCL 55C7K: 10 = HDMI1, 11 = HDMI2, 12 = HDMI3.
+
+- `--fx-src 11`: effetti per i giochi solo con la console su HDMI2.
+- `--bridge-src 12`: colori della Fire Stick solo da HDMI3; è il valore predefinito.
+
+Con collegamenti diversi cambiarli in `tv.sh` e in `KeeperService.java`, dove `--bridge-src` va aggiunto alle opzioni.
+
+## Sorgenti protette
+
+Se la TV dichiara protetto il contenuto, il programma smette di inviare e riprova ogni mezzo secondo. **Non aggira la protezione.** Senza colori e senza HDMI la striscia si spegne.
+
+## Porta ADB
+
+Sul TCL provato, il Debug USB apre la porta 5555 a tutta la rete di casa. Chiede di autorizzare ogni nuovo computer, ma il collegamento non è cifrato.
+
+- Non accettare finestre di debug inattese.
+- Non inoltrare mai la porta 5555 dal router.
+- Se possibile, tenere la TV su una rete separata, lasciandola però comunicare con la box e la Fire Stick.
+- Quando non serve più, spegnere il Debug USB e revocare le autorizzazioni.
+
+## Regolazioni
+
+- **Scene scure:** `GAMMA=0.4 ./tv.sh avvia` le schiarisce; il valore predefinito è 0,5. Con la box v0.8 o successiva si regola dalla sua pagina.
+- **Bande nere:** vengono tolte dopo circa 1 secondo, fino al 20 % sopra e sotto e al 14 % ai lati.
+- **Effetti:** si accendono da "Effetti nei giochi" nella pagina della box. `--fx-demo polizia` li mostra senza giocare.
+
+## Effetti per GTA VI
+
+- **Polizia:** legge le stelle in alto a destra. Bianche: rosso e blu alternati. Rosse: respiro rosso lento. Lampeggianti: colori normali. Viste fino a quattro stelle.
+- **Esplosioni:** un impulso del colore dell'esplosione, al massimo uno al secondo. Riconoscimento ancora poco affidabile.
+
+**Attenzione:** sono luci lampeggianti, da non usare in presenza di persone fotosensibili.
+
+## Licenza
+
+`tvambi.c`, e quindi `tvambi-arm` e l'app per il TCL che lo contiene, sono sotto PolyForm Noncommercial: vedi [CREDITI.md](../CREDITI.md).

@@ -1,0 +1,105 @@
+# TV-synced lights with nothing plugged into the HDMI box
+
+Custom firmware and a TV-side sender for the **LSC Smart Connect HDMI Sync Box** sold by Action (3225765). The TV reads its own screen and sends the colors to the box over Wi-Fi. Consoles and players stay plugged into the TV.
+
+**English** · [Italiano](README.it.md)
+
+<!-- RIPRESA-VERA: when real footage exists, put docs/immagini/demo.gif here and move the simulation below -->
+<img src="docs/immagini/simulazione-en.webp" width="800" alt="Simulation, drawn and not filmed: the strip follows a sunset and a city, then shows police lights and a slow red pulse, then skips the black bars of a movie">
+
+*Simulation, not real footage. The scenes are drawn; the 28 colors come from the same code that runs on the TV. [How it is made](docs/immagini/simulazione/crea.py).*
+
+<img src="docs/immagini/schema-en.svg" alt="Consoles and a Fire Stick connect to the TV, the TV sends colors to the box over Wi-Fi, the box drives the strip">
+
+## Why
+
+- **Your video signal skips the box.** Tested with an Xbox in 4K at 120 Hz, plugged straight into the TV.
+- **Built-in TV apps work too**, as long as they allow screen reading. YouTube does.
+- **No root** on the TV.
+- **Everything runs locally**: phone-friendly web page, light profiles, zone map and browser updates.
+
+**Protected video gives no colors.** If the TV or an app blocks screen reading, the strip gets nothing. This project does not bypass that protection.
+
+## Compatibility
+
+| Device or source | Status |
+|---|---|
+| TCL 55C7K, Android 14 | ✅ works, the only TV tested |
+| Other TCL TVs with the same MediaTek service | 👥 others read the screen on a 55C7L and a C6K with different programs; not tested with this one |
+| Hisense, Sony, Xiaomi and other Google TVs on MediaTek | ❔ no proof with this program, probably needs porting |
+| Samsung, LG, Roku, Vizio, Hisense VIDAA, non-MediaTek TVs | ❌ not with this program |
+| Xbox Series X on the TV, 4K120 | ✅ about 60 color updates per second |
+| YouTube and Rakuten TV on the TV | ✅ works |
+| Fire Stick 4K Max with VLC | ✅ works through the optional Fire Stick app |
+| Prime Video | ⚠️ menus only, no colors in protected movies |
+| Netflix and DAZN on the TV | ❔ not tested |
+| Alexa | ❔ written, never tested with a real Echo |
+| RGBW strip | 🧪 experimental, never tested on a real strip |
+
+Firmware **v0.8** is in daily use. These sources are **v0.9.1**: they compile, but have only been tested on a computer so far. Full list: [test log](docs/en/test-log.md).
+
+**Being an Android TV is not enough.** See [which TVs can work](docs/en/compatibility.md) and run the read-only check before you buy or open anything.
+
+## Control it from your phone
+
+<img src="docs/immagini/v0.7-profili.png" width="700" alt="Box home page with power, profiles, brightness and colors">
+
+<img src="docs/immagini/v0.6-mappa-aggiornamento.png" width="460" alt="Zone map and browser update pages">
+
+Real pages, captured against a simulated box. The interface is in Italian.
+
+## What you need
+
+| Item | Required | Notes |
+|---|---|---|
+| LSC Sync Box **3225765**, board `A4E32MGS02KR_V5`, and its strip | yes | you open it and reflash both chips |
+| Android TV that can read its screen | yes | tested on the **TCL 55C7K only** |
+| USB debugging left on | yes | read [the risks](docs/en/tv.md#adb-port) first |
+| **3.3 V** USB serial adapter and soldering iron | yes | for the backup and first flash |
+| Amazon Fire Stick with the Colori LED app | no | only if you watch through one |
+| SK6812 RGBW strip and a **separate 12 V supply** | no | only for the experimental RGBW firmware |
+
+## Two firmware builds
+
+| | RGB | RGBW, **experimental** |
+|---|---|---|
+| File | `hdmi_syncbox.yaml` | `hdmi_syncbox_rgbw.yaml` |
+| Strip | the original one, 28 zones | SK6812 RGBW, 12 V, 60 LEDs/m, 155 LEDs |
+| Power | the box's own supply | **separate 12 V supply** for the strip, about 5 A (estimate for 2.6 m) |
+| Status | v0.8 in use, v0.9.1 not installed yet | compiles, **never tested on a real strip** |
+
+Both files are in `firmware/bk7238/`. They are not interchangeable. Read the [RGBW guide](docs/en/rgbw.md) before wiring anything: it covers the supply, the connector and other strip lengths.
+
+## Install
+
+1. [Back up both chips](docs/en/backup.md). **Without a backup there is no way back to the factory firmware.**
+2. [Build and flash the box](docs/en/install.md).
+3. [Set up the TV](docs/en/tv.md).
+4. Align the strip at `http://BOX-IP/mappa`.
+5. Optional: [install the Fire Stick app](docs/en/fire-stick.md).
+
+There are no prebuilt Wi-Fi module images, because each one contains its builder's passwords. Factory dumps are not provided either: they belong to the manufacturer and hold data unique to each box.
+
+## How it compares
+
+This is not the first way to avoid HDMI pass-through:
+
+| System | Sources go through the box | TV apps | Needs |
+|---|---|---|---|
+| HDMI sync boxes, such as [Govee AI Sync Box 2](https://us.govee.com/blogs/tv-lighting/how-to-setup-govee-ai-sync-box-2-to-tv) | yes | no | HDMI cables into the box |
+| Camera kits, such as [Govee Backlight 3 Pro](https://9to5google.com/2026/11/13/govee-tv-backlight-3-pro-review/) | no | reads what is visible | a camera facing the screen |
+| [Hue Sync TV app](https://www.philips-hue.com/en-gb/support/article/philips-hue-sync-guide/000020) | no | yes | certain recent Samsung and LG TVs, a Hue Bridge and Hue lights |
+| [PicCap](https://repo.webosbrew.org/apps/org.webosbrew.piccap/) on LG | no | yes, except protected video | a rooted TV and a Hyperion or HyperHDR receiver |
+| [Universal Ambient Light](https://github.com/vasmarfas/universal-ambient-light) | no | depends on the TV | a supported LED controller |
+| [HyperionCapture](https://github.com/PatrikTheDev/HyperionCapture) | no | yes, protected apps not tested | a TCL 55C7L and a Hyperion or HyperHDR receiver |
+| **This project** | **no** | **yes, except protected video** | a TCL 55C7K and this modified box |
+
+What is specific here is the combination: an inexpensive HDMI box used without HDMI, fed by a non-rooted TCL TV, including consoles plugged into that TV. The vevsvevs firmware could already receive colors over the network. Reading HDMI inputs without root is not unique either: HyperionCapture does it on a TCL 55C7L, and [another project](https://github.com/fvnttm/xiaomi-tv-govee-ambilight) on a Xiaomi TV. Universal Ambient Light uses the same TCL library as this project.
+
+## Credits and license
+
+Built on the work of **[matiserv](https://github.com/matiserv/action-hdmi-sync-box)**, **[vevsvevs](https://github.com/vevsvevs/action-hdmi-syncbox)** and **[vasmarfas](https://github.com/vasmarfas/universal-ambient-light)**. Thanks also to **[Clean Your TV](https://github.com/Gathin23/cleanyourtv)** by Gathin23, used to clean up the TV we tested. Details in [credits](docs/en/credits.md).
+
+[MIT](LICENSE), **except** `tv/tvambi.c` and any program containing it, including the TCL app. Those are under [PolyForm Noncommercial](LICENZE/PolyForm-Noncommercial-1.0.0.md): no commercial use.
+
+Use at your own risk: opening the box probably voids the warranty and a mistake can brick it. The optional game effects flash the lights, so keep them off around photosensitive people. Independent project, not affiliated with Action, LSC, TCL, Amazon, Microsoft or any other brand mentioned.

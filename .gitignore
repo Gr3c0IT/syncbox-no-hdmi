@@ -1,0 +1,13 @@
+# Mai pubblicare: password, chiavi, backup e firmware compilati (contengono le password)
+secrets.yaml
+backup/
+*.uf2
+*.jks
+*.apk
+aggiornamento*.zip
+.esphome/
+__pycache__/
+.venv/
+/tv/tvambi-arm
+/tv/raccolta/
+/tv/copie-mappa/

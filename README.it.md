@@ -1,0 +1,150 @@
+# Sync Box Action, senza cavi HDMI nella box
+
+Firmware modificato e programmi per far seguire alla striscia della **LSC Smart Connect HDMI Sync Box Action 3225765** i colori letti **dentro la TV** e inviati via Wi-Fi. Alla box non è collegata nessuna sorgente HDMI: console e lettori restano attaccati alla TV.
+
+[English](README.md) · **Italiano**
+
+<!-- RIPRESA-VERA: quando c'è una ripresa reale, mettere qui docs/immagini/demo.gif e spostare sotto la simulazione -->
+<img src="docs/immagini/simulazione-it.webp" width="800" alt="Simulazione, disegnata e non ripresa: la striscia segue un tramonto e una città, poi mostra le luci della polizia e un respiro rosso, infine salta le bande nere di un film">
+
+*Simulazione, non una ripresa reale. Le scene sono disegnate; i 28 colori vengono dallo stesso codice che gira sulla TV. [Come è fatta](docs/immagini/simulazione/crea.py).*
+
+<img src="docs/immagini/schema-it.svg" alt="Console e Fire Stick si collegano alla TV, la TV invia i colori alla box via Wi-Fi, la box pilota la striscia">
+
+## Come funziona
+
+- Le sorgenti non passano dalla box, quindi i suoi limiti video non contano: provato con una Xbox in 4K a 120 Hz collegata direttamente alla TV.
+- Funzionano anche le app della TV che permettono la lettura dello schermo, per esempio YouTube.
+- **I video protetti no**: se la TV o l'app vieta la lettura, i colori mancano. Il programma non aggira la protezione.
+
+## Si controlla dal telefono
+
+<img src="docs/immagini/v0.7-profili.png" width="700" alt="Home della box: accensione, profili, luminosità e colori">
+
+<img src="docs/immagini/v0.6-mappa-aggiornamento.png" width="460" alt="Mappa delle zone e aggiornamento dal browser">
+
+Le schermate vengono dalle pagine della box, aperte con una box simulata.
+
+## Che cosa serve
+
+| Pezzo | Obbligatorio | Note |
+|---|---|---|
+| LSC Sync Box Action **3225765**, scheda `A4E32MGS02KR_V5`, con la sua striscia | sì | va aperta e riprogrammata: vedi [installazione](docs/installazione.md) |
+| TV Android che legge e invia i colori | sì | **provato solo su TCL 55C7K**, Android 14 |
+| Debug USB acceso sulla TV | sì | niente root; leggere prima [i rischi](tv/README.md#porta-adb) |
+| Amazon Fire Stick con l'app Colori LED | no | solo se si usa una Fire Stick: provata una 4K Max |
+| Adattatore USB-seriale a **3,3 V** e saldatore | sì | per il backup e la prima scrittura |
+| Striscia SK6812 RGBW e **alimentatore 12 V separato** | no | solo per il [firmware RGBW](#due-firmware-rgb-e-rgbw), sperimentale |
+
+## Quali TV
+
+**Essere una Android TV non basta**: servono il servizio di cattura MediaTek, la libreria trovata sul TCL e un firmware che li conceda al Debug USB.
+
+| TV | Stato |
+|---|---|
+| TCL 55C7K, Android 14 | ✅ provata da noi |
+| Altri TCL con lo stesso servizio MediaTek | 👥 altri leggono lo schermo su 55C7L e C6K con programmi diversi; non provati con questo |
+| Hisense, Sony, Xiaomi e altre Google TV con MediaTek | ❔ nessuna prova con questo programma, probabilmente va adattato |
+| Samsung, LG, Roku, Vizio, Hisense VIDAA, TV senza MediaTek | ❌ non con questo programma |
+
+Prima di comprare o aprire qualcosa, leggere [quali TV possono funzionare](docs/compatibilita.md) e fare il controllo in sola lettura.
+
+## Che cosa è provato
+
+| Provato | Esito |
+|---|---|
+| Xbox in 4K a 120 Hz collegata alla TV | circa 60 invii al secondo, striscia fluida e in tempo a occhio |
+| YouTube e Rakuten TV sul TCL | colori presenti |
+| Fire Stick 4K Max con VLC | colori presenti, tramite l'app Colori LED |
+| Prime Video | colori nei menu, **assenti nei film protetti** |
+| Accensione, spegnimento e riavvio della TV | la striscia segue da sola, senza PC |
+| Firmware v0.8 della box | installato e in uso |
+
+| Non provato o incerto | Stato |
+|---|---|
+| Altri modelli di TV | nessuna prova nostra: vedi [compatibilità](docs/compatibilita.md) |
+| Firmware **v0.9.1**, quello di questi sorgenti | compila, provato solo al PC |
+| Alexa | mai provata con un Echo vero |
+| Esplosioni e lampi nei giochi | soglie tarate su una sola esplosione |
+| Striscia RGBW | mai provata su una striscia vera |
+| Netflix e DAZN sulla TV | da provare; se protetti non danno colori |
+
+Elenco completo in [docs/prove.md](docs/prove.md).
+
+## Confronto con altri sistemi
+
+Il vantaggio è reale, ma **non è un primato**: altri sistemi fanno a meno dell'HDMI nella box, in modi diversi.
+
+| Sistema | Sorgenti attraverso la box | App della TV | Che cosa richiede |
+|---|---|---|---|
+| Sync box HDMI, per esempio [Govee AI Sync Box 2](https://us.govee.com/blogs/tv-lighting/how-to-setup-govee-ai-sync-box-2-to-tv) | sì | no | cavi HDMI nella box |
+| Telecamera, per esempio [Govee Backlight 3 Pro](https://9to5google.com/2026/11/13/govee-tv-backlight-3-pro-review/) | no | legge ciò che si vede | telecamera davanti allo schermo |
+| [App Hue Sync per TV](https://www.philips-hue.com/en-gb/support/article/philips-hue-sync-guide/000020) | no | sì | certi TV Samsung e LG recenti, Hue Bridge e luci Hue |
+| [PicCap](https://repo.webosbrew.org/apps/org.webosbrew.piccap/) su TV LG | no | sì, tranne i contenuti protetti | root della TV e un ricevitore Hyperion o HyperHDR |
+| [Universal Ambient Light](https://github.com/vasmarfas/universal-ambient-light) | no | dipende dalla TV | un controller LED compatibile |
+| [HyperionCapture](https://github.com/PatrikTheDev/HyperionCapture) | no | sì, app protette non provate | TCL 55C7L e un ricevitore Hyperion o HyperHDR |
+| **Questo progetto** | **no** | **sì, tranne i contenuti protetti** | TCL 55C7K e questa box modificata |
+
+La particolarità è l'insieme: una box HDMI economica usata senza HDMI, con un TV TCL che le invia i colori senza root, comprese le console collegate alla TV. Il firmware vevsvevs accettava già colori dalla rete. Nemmeno leggere gli ingressi HDMI senza root è un'esclusiva: lo fanno HyperionCapture su un TCL 55C7L e [un altro progetto](https://github.com/fvnttm/xiaomi-tv-govee-ambilight) su una TV Xiaomi. Universal Ambient Light usa la stessa libreria TCL di questo progetto.
+
+## Che cosa abbiamo aggiunto
+
+**Nella box**, partendo dal firmware di vevsvevs:
+
+- mappa delle zone da allineare agli angoli della TV con il telefono;
+- aggiornamento dei due chip dal browser, protetto da password;
+- profili: Gioco, Cinema, Calcio, Notte e personali;
+- pagina principale in italiano e spegnimento della striscia quando non arrivano colori;
+- comandi Alexa in rete locale, senza account aggiuntivi (non ancora provati con un Echo).
+
+**Sulla TV e sulla Fire Stick:**
+
+- programma `tvambi`, che legge i bordi e invia i colori;
+- app che lo riavvia all'accensione della TV;
+- app per la Fire Stick;
+- eliminazione delle bande nere dei film;
+- effetti per GTA VI, spenti in partenza: luci della polizia ed esplosioni.
+
+**Attenzione:** gli effetti per i giochi fanno lampeggiare la striscia. Non attivarli in presenza di persone fotosensibili.
+
+## Installazione
+
+1. [Fare il backup dei due chip](docs/backup.md). **Senza backup non si torna al firmware originale.**
+2. [Compilare e installare il firmware della box](docs/installazione.md).
+3. [Preparare la TV](tv/README.md).
+4. Allineare la striscia da `http://IP-DELLA-BOX/mappa`.
+5. Se serve, [installare l'app sulla Fire Stick](tv/firestick/README.md).
+
+Non ci sono firmware del modulo Wi-Fi già compilati: contengono le password di chi li compila, quindi ognuno crea il proprio.
+
+## Due firmware: RGB e RGBW
+
+Il modulo Wi-Fi ha due firmware distinti. Si sceglie in base alla striscia e non sono intercambiabili: con quello sbagliato i colori sono errati.
+
+| | RGB | RGBW, **sperimentale** |
+|---|---|---|
+| File | `firmware/bk7238/hdmi_syncbox.yaml` | `firmware/bk7238/hdmi_syncbox_rgbw.yaml` |
+| Striscia | quella originale, 28 zone | SK6812 RGBW a 12 V, 60 LED/m, controllabile LED per LED |
+| Zone | 7 a sinistra, 14 sopra, 7 a destra | 155 LED: 41 a sinistra, 73 sopra, 41 a destra |
+| Alimentazione | alimentatore della box | **alimentatore separato** a 12 V per la striscia, circa 5 A (stima per 2,6 m) |
+| Stato | v0.8 in uso, v0.9.1 da installare | compila, **mai provato su una striscia vera** |
+
+Con la RGBW il bianco viene calcolato dalla box e il numero di LED va adattato nel file. Alla box si collegano solo dati e massa: i 12 V arrivano dall'alimentatore separato. Prima di collegare qualcosa leggere la [guida RGBW](docs/rgbw.md).
+
+## Cartelle
+
+| Cartella | Contenuto |
+|---|---|
+| `firmware/bk7238/` | sorgenti ESPHome per il modulo Wi-Fi |
+| `firmware/esp32/` | firmware matiserv v14.7, non modificato, e script di aggiornamento |
+| `strumenti/` | scrittura, ripristino e prove |
+| `tv/` | programma e app per TV e Fire Stick |
+| `docs/` | backup, installazione, scheda, prove, versioni |
+
+## Crediti e licenze
+
+Il progetto esiste grazie a **[matiserv](https://github.com/matiserv/action-hdmi-sync-box)**, **[vevsvevs](https://github.com/vevsvevs/action-hdmi-syncbox)** e **[vasmarfas](https://github.com/vasmarfas/universal-ambient-light)**. Grazie anche a **[Clean Your TV](https://github.com/Gathin23/cleanyourtv)** di Gathin23, usato per ripulire la TV delle prove. Dettagli in [CREDITI.md](CREDITI.md).
+
+Licenza [MIT](LICENSE), **tranne** `tv/tvambi.c` e i programmi che lo contengono, compresa l'app per il TCL: [PolyForm Noncommercial](LICENZE/PolyForm-Noncommercial-1.0.0.md), quindi niente uso commerciale.
+
+Si procede a proprio rischio: aprire la box fa probabilmente perdere la garanzia e un errore può renderla inutilizzabile. Progetto indipendente, non legato ad Action, LSC, TCL, Amazon, Microsoft o ad altri marchi citati.

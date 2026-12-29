@@ -41,11 +41,11 @@ Atteso: `attivo` e circa 60 fps. `tv.sh ferma` lo arresta, `tv.sh pulisci` togli
 
 ## 3. Avvio automatico
 
-**App già pronta:** scaricare `colori-led-tv-1.9.apk` dalle [release](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases), poi:
+**App già pronta:** scaricare `led-colors-tv-1.9.apk` dalle [release](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases), poi:
 
 ```bash
 adb connect IP-TV
-adb -s IP-TV:5555 install -r colori-led-tv-1.9.apk
+adb -s IP-TV:5555 install -r led-colors-tv-1.9.apk
 adb -s IP-TV:5555 shell appops set tv.fam.tcl AUTO_START allow
 ```
 

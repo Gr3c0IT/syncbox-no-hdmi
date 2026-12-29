@@ -37,7 +37,7 @@ Il TCL non può leggere il suo ingresso HDMI, protetto con HDCP 2.2. L'app legge
 
 Con l'app TCL già pronta la Fire Stick deve essere su **HDMI3**, perché l'ingresso è fisso nel programma, e `tvambi` attivo sulla TV; per un altro ingresso vedi [Ingressi HDMI](../README.md#ingressi-hdmi).
 
-**App già pronta:** scaricare `colori-led-firestick-1.5.apk` dalle [release](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases), saltare i primi due comandi e installare quel file.
+**App già pronta:** scaricare `led-colors-firestick-1.5.apk` dalle [release](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases), saltare i primi due comandi e installare quel file.
 
 ```bash
 export KEY_PASS=password-scelta-da-voi SDK_BT=/percorso/build-tools SDK_JAR=/percorso/android.jar

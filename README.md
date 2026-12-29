@@ -33,7 +33,7 @@ Custom firmware and a TV-side sender for the **LSC Smart Connect HDMI Sync Box**
 | Fire Stick 4K Max with VLC | ✅ works through the optional Fire Stick app |
 | Prime Video | ⚠️ menus only, no colors in protected movies |
 | Netflix and DAZN on the TV | ❔ not tested |
-| Alexa | ✅ a real Echo finds the "Striscia" (strip) device and controls it; profile routines not tested |
+| Alexa | ✅ a real Echo finds the "Striscia" (strip) device and controls it. In these sources, 2% to 9% brightness [calls a profile instead](docs/en/test-log.md#known-limits); the next version removes that |
 | RGBW strip | 🧪 experimental, never tested on a real strip |
 
 The RGB firmware **v0.9** is installed and tested on a real box. These sources are **v0.9.1**, which adds a warning if you pick the firmware for the wrong strip and a configurable number of LEDs. Those additions have only been tested on a computer. Full list: [test log](docs/en/test-log.md).

@@ -59,13 +59,12 @@ Prima di comprare o aprire qualcosa, leggere [quali TV possono funzionare](docs/
 | Prime Video | colori nei menu, **assenti nei film protetti** |
 | Accensione, spegnimento e riavvio della TV | la striscia segue da sola, senza PC |
 | Firmware RGB v0.9 della box | installato e provato |
-| Alexa con un Echo vero | trova il dispositivo "Striscia" e lo comanda |
+| Alexa con un Echo vero | trova il dispositivo "Striscia" e lo comanda; dal 2 % al 9 % [parte un profilo](docs/prove.md#limiti-noti), funzione che sarà tolta nella prossima versione |
 
 | Non provato o incerto | Stato |
 |---|---|
 | Altri modelli di TV | nessuna prova nostra: vedi [compatibilità](docs/compatibilita.md) |
 | Novità della **v0.9.1**, quella di questi sorgenti: avviso se si sceglie il firmware per l'altra striscia, numero di LED configurabile | provate solo al PC |
-| Profili richiamati con le routine Alexa | mai provati |
 | Esplosioni e lampi nei giochi | soglie tarate su una sola esplosione |
 | Striscia RGBW | mai provata su una striscia vera |
 | Netflix e DAZN sulla TV | da provare; se protetti non danno colori |

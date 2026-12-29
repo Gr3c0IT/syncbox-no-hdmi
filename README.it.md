@@ -165,8 +165,8 @@ Con la RGBW il bianco viene calcolato dalla box e il numero di LED va adattato n
 
 Realizzato da **[Gr3c0IT](https://github.com/Gr3c0IT)** insieme a **Claude** di Anthropic.
 
-Il progetto esiste grazie a **[matiserv](https://github.com/matiserv/action-hdmi-sync-box)**, **[vevsvevs](https://github.com/vevsvevs/action-hdmi-syncbox)** e **[vasmarfas](https://github.com/vasmarfas/universal-ambient-light)**. Grazie anche a **[Clean Your TV](https://github.com/Gathin23/cleanyourtv)** di Gathin23, usato per ripulire la TV delle prove. Dettagli in [CREDITI.md](CREDITI.md).
+Il progetto esiste grazie a **[matiserv](https://github.com/matiserv/action-hdmi-sync-box)**, **[vevsvevs](https://github.com/vevsvevs/action-hdmi-syncbox)** e **[Universal Ambient Light](https://github.com/vasmarfas/universal-ambient-light)** di vasmarfas, con il server MTK AIDL originale di LorexIQ. Grazie anche a **[Clean Your TV](https://github.com/Gathin23/cleanyourtv)** di Gathin23, usato per ripulire la TV delle prove. Dettagli in [CREDITI.md](CREDITI.md).
 
-Licenza [MIT](LICENSE), **tranne** `tv/tvambi.c` e i programmi che lo contengono, compresa l'app per il TCL: [PolyForm Noncommercial](LICENZE/PolyForm-Noncommercial-1.0.0.md), quindi niente uso commerciale.
+Licenza [MIT](LICENSE), **tranne** `tv/tvambi.c` e i programmi che lo contengono, compresa l'app per il TCL: usano codice di Universal Ambient Light con il [permesso dell'autore](tv/licenze/UAL-permission-syncbox-no-hdmi.md), solo per uso non commerciale. [Condizioni complete](CREDITI.md#universal-ambient-light).
 
 Si procede a proprio rischio: aprire la box fa probabilmente perdere la garanzia e un errore può renderla inutilizzabile. Progetto indipendente, non legato ad Action, LSC, TCL, Amazon, Microsoft o ad altri marchi citati.

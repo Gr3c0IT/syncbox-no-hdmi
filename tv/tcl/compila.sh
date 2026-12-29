@@ -4,7 +4,7 @@ set -eu
 cd "$(dirname "$0")"; B=$(mktemp -d); trap 'rm -rf "$B"' EXIT
 KEY=../firestick/chiave.jks
 [ -f $KEY ] || { echo "manca $KEY: compila prima l'app della Fire Stick"; exit 1; }
-mkdir -p "$B/assets"; cp "${PROGRAMMA:-../tvambi-arm}" "$B/assets/tvambi"; cp ../mappa.json "$B/assets/"
+mkdir -p "$B/assets"; cp "${PROGRAMMA:-../tvambi-arm}" "$B/assets/tvambi"; cp ../mappa.json "$B/assets/"; mkdir "$B/assets/licenses"; cp ../licenze/UAL-* "$B/assets/licenses/" # obbligatori: permesso e licenze di Universal Ambient Light
 "$SDK_BT/aapt2" compile --dir res -o "$B/res.zip"
 "$SDK_BT/aapt2" link -I "$SDK_JAR" --manifest AndroidManifest.xml -A "$B/assets" -o "$B/a.apk" "$B/res.zip"
 javac -Xlint:all,-options,-deprecation -Werror -source 8 -target 8 -bootclasspath "$SDK_JAR:$SDK_BT/core-lambda-stubs.jar" -d "$B/c" src/tv/fam/tcl/*.java

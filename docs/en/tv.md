@@ -87,4 +87,4 @@ For GTA VI, the police effect reads the wanted stars: red and blue while you are
 
 **Warning:** these effects flash the lights. Do not use them around photosensitive people.
 
-`tvambi.c`, and therefore `tvambi-arm` and the TCL app that contains it, are under PolyForm Noncommercial. See [credits](credits.md).
+`tvambi.c`, and therefore `tvambi-arm` and the TCL app that contains it, contain code from Universal Ambient Light, used with its author's permission and for noncommercial purposes only. The texts in [tv/licenze/](../../tv/licenze/UAL-permission-syncbox-no-hdmi.md) must stay with every copy: see [credits](credits.md#universal-ambient-light).

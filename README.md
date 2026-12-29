@@ -117,8 +117,8 @@ What is specific here is the combination: an inexpensive HDMI box used without H
 
 Made by **[Gr3c0IT](https://github.com/Gr3c0IT)** together with **Claude** by Anthropic.
 
-Built on the work of **[matiserv](https://github.com/matiserv/action-hdmi-sync-box)**, **[vevsvevs](https://github.com/vevsvevs/action-hdmi-syncbox)** and **[vasmarfas](https://github.com/vasmarfas/universal-ambient-light)**. Thanks also to **[Clean Your TV](https://github.com/Gathin23/cleanyourtv)** by Gathin23, used to clean up the TV we tested. Details in [credits](docs/en/credits.md).
+Built on the work of **[matiserv](https://github.com/matiserv/action-hdmi-sync-box)**, **[vevsvevs](https://github.com/vevsvevs/action-hdmi-syncbox)** and **[Universal Ambient Light](https://github.com/vasmarfas/universal-ambient-light)** by vasmarfas, with the original MTK AIDL server by LorexIQ. Thanks also to **[Clean Your TV](https://github.com/Gathin23/cleanyourtv)** by Gathin23, used to clean up the TV we tested. Details in [credits](docs/en/credits.md).
 
-[MIT](LICENSE), **except** `tv/tvambi.c` and any program containing it, including the TCL app. Those are under [PolyForm Noncommercial](LICENZE/PolyForm-Noncommercial-1.0.0.md): no commercial use.
+[MIT](LICENSE), **except** `tv/tvambi.c` and any program containing it, including the TCL app. Those use code from Universal Ambient Light with [its author's permission](tv/licenze/UAL-permission-syncbox-no-hdmi.md), for noncommercial use only. [Full terms](docs/en/credits.md#universal-ambient-light).
 
 Use at your own risk: opening the box probably voids the warranty and a mistake can brick it. The optional game effects flash the lights, so keep them off around photosensitive people. Independent project, not affiliated with Action, LSC, TCL, Amazon, Microsoft or any other brand mentioned.

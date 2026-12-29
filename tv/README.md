@@ -7,6 +7,7 @@
 | `tvambi.c` e file `.h` | programma per la TV |
 | `controlla_tv.sh` | controllo in sola lettura della TV |
 | `compila.sh`, `tv.sh` | compilazione e avvio dal PC |
+| `licenze/` | permesso e licenze di Universal Ambient Light, da tenere con `tvambi` |
 | `tcl/` | app Colori LED TV: avvia `tvambi` quando si accende la TV |
 | `firestick/` | app Colori LED per la Fire Stick, facoltativa |
 | `ricevitore.py` | finta box sul PC, per provare la TV senza striscia |
@@ -105,4 +106,4 @@ Dettagli, prove e idee future: [effetti per i giochi](../docs/effetti.md).
 
 ## Licenza
 
-`tvambi.c`, e quindi `tvambi-arm` e l'app per il TCL che lo contiene, sono sotto PolyForm Noncommercial: vedi [CREDITI.md](../CREDITI.md).
+`tvambi.c`, e quindi `tvambi-arm` e l'app per il TCL che lo contiene, contengono codice di Universal Ambient Light, usato con il permesso dell'autore e solo per scopi non commerciali. I testi in [licenze/](licenze/UAL-permission-syncbox-no-hdmi.md) vanno tenuti insieme a ogni copia: vedi [CREDITI.md](../CREDITI.md#universal-ambient-light).

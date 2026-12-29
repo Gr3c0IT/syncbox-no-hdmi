@@ -1,6 +1,7 @@
 /*
- * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
- * La lettura dello schermo deriva da Universal Ambient Light di vasmarfas: vedi CREDITI.md.
+ * Screen reading derived from Universal Ambient Light, Copyright (c) 2026 vasmarfas, and its original MTK AIDL server
+ * by LorexIQ (https://github.com/vasmarfas/universal-ambient-light/pull/73). Used with permission, noncommercial use only.
+ * Keep the three texts in tv/licenze/ with every copy, source or binary.
  *
  * tvambi: legge i colori dei bordi dello schermo e li invia in UDP RAW alla LSC Sync Box.
  * Pacchetto: 3 byte per zona, senza intestazione (firmware vevsvevs, porta 5568).

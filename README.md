@@ -115,6 +115,8 @@ What is specific here is the combination: an inexpensive HDMI box used without H
 
 ## Credits and license
 
+Made by **[Gr3c0IT](https://github.com/Gr3c0IT)** together with **Claude** by Anthropic.
+
 Built on the work of **[matiserv](https://github.com/matiserv/action-hdmi-sync-box)**, **[vevsvevs](https://github.com/vevsvevs/action-hdmi-syncbox)** and **[vasmarfas](https://github.com/vasmarfas/universal-ambient-light)**. Thanks also to **[Clean Your TV](https://github.com/Gathin23/cleanyourtv)** by Gathin23, used to clean up the TV we tested. Details in [credits](docs/en/credits.md).
 
 [MIT](LICENSE), **except** `tv/tvambi.c` and any program containing it, including the TCL app. Those are under [PolyForm Noncommercial](LICENZE/PolyForm-Noncommercial-1.0.0.md): no commercial use.

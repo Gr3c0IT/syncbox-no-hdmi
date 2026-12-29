@@ -162,6 +162,8 @@ Con la RGBW il bianco viene calcolato dalla box e il numero di LED va adattato n
 
 ## Crediti e licenze
 
+Realizzato da **[Gr3c0IT](https://github.com/Gr3c0IT)** insieme a **Claude** di Anthropic.
+
 Il progetto esiste grazie a **[matiserv](https://github.com/matiserv/action-hdmi-sync-box)**, **[vevsvevs](https://github.com/vevsvevs/action-hdmi-syncbox)** e **[vasmarfas](https://github.com/vasmarfas/universal-ambient-light)**. Grazie anche a **[Clean Your TV](https://github.com/Gathin23/cleanyourtv)** di Gathin23, usato per ripulire la TV delle prove. Dettagli in [CREDITI.md](CREDITI.md).
 
 Licenza [MIT](LICENSE), **tranne** `tv/tvambi.c` e i programmi che lo contengono, compresa l'app per il TCL: [PolyForm Noncommercial](LICENZE/PolyForm-Noncommercial-1.0.0.md), quindi niente uso commerciale.

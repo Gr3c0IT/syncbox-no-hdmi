@@ -36,6 +36,12 @@ Le schermate vengono dalle pagine della box, aperte con una box simulata.
 | Adattatore USB-seriale a **3,3 V** e saldatore | sì | per il backup e la prima scrittura |
 | Striscia SK6812 RGBW e **alimentatore 12 V separato** | no | solo per il [firmware RGBW](#due-firmware-rgb-e-rgbw), sperimentale |
 
+## Dentro la box
+
+<img src="docs/immagini/scheda-it.webp" width="800" alt="Lato componenti della scheda con le etichette: HK32C030C8T7, ESP32-D0WD-V3 e la sua flash, connettore seriale 5J1, pulsante BOOT 5S1, modulo Wi-Fi T1-U-HL con il BK7238, ingresso 12 V, porte HDMI, GSV2002, uscita della striscia, connettore seriale 6J2">
+
+*Scheda vera, unita da quattro foto al microscopio. Numero di serie e codice QR del modulo sono coperti. Primi piani dei chip e piedinature sono nella [pagina della scheda](docs/scheda.md).*
+
 ## Quali TV
 
 **Essere una Android TV non basta**: servono il servizio di cattura MediaTek, la libreria trovata sul TCL e un firmware che li conceda al Debug USB.

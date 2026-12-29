@@ -4,11 +4,21 @@
 
 Taken from photos, the serial log and measurements of one box.
 
+<img src="../immagini/scheda-en.webp" alt="Front of the board with labels: HK32C030C8T7, ESP32-D0WD-V3 and its flash, 5J1 serial header, 5S1 BOOT button, T1-U-HL Wi-Fi module with the BK7238, 12 V input, HDMI ports, GSV2002, LED strip output, 6J2 serial header">
+
+*Front side, joined from four microscope photos. The lower right edge was outside the shots, so 6J2 is only partly visible. The module's serial number and QR code are covered.*
+
 - PCB `A4E32MGS02KR_V5`, dated 2022-08-21
 - ESP32-D0WD-V3 with 4 MB flash
 - BK7238 on a T1-U-HL Wi-Fi module, Puya P25Q16HBK 2 MB flash
 - GSV2002 HDMI chip, MX9291 converter, HK32C030C8T7 HDMI microcontroller
 - Supply: 12 V, 1.5 A
+
+## Chips up close
+
+<img src="../immagini/chip-en.webp" width="800" alt="Close-ups of six chips: ESP32-D0WD-V3, T1-U-HL module with the BK7238, GSV2002, MX9291, HK32C030C8T7 and the 25VQ32BSIG flash">
+
+The MX9291 is on the back of the board; the others are on the front.
 
 ## Headers
 

@@ -15,7 +15,7 @@ Da fare **prima di scrivere qualsiasi cosa**: è l'unico modo per tornare al fir
 - Per saldare o misurare staccare la spina: l'interruttore della box non toglie corrente al modulo Wi-Fi.
 - Controllare che la scheda sia `A4E32MGS02KR_V5`. Con un'altra sigla fermarsi.
 
-Posizione dei contatti in [scheda.md](scheda.md#connettori); foto nella [guida di matiserv](https://github.com/matiserv/action-hdmi-sync-box#pcb-where-to-connect-and-what-to-press).
+Foto con le etichette e posizione dei contatti in [scheda.md](scheda.md); altre foto nella [guida di matiserv](https://github.com/matiserv/action-hdmi-sync-box#pcb-where-to-connect-and-what-to-press).
 
 ```bash
 python3 -m venv ~/sb && source ~/sb/bin/activate     # Python 3.12 o successivo

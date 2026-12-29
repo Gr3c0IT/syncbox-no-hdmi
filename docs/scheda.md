@@ -2,6 +2,10 @@
 
 Fonti: foto del 27/12/2026, log seriale ed esptool del 28/12/2026.
 
+<img src="immagini/scheda-it.webp" alt="Lato componenti della scheda con le etichette: HK32C030C8T7, ESP32-D0WD-V3 e la sua flash, connettore seriale 5J1, pulsante BOOT 5S1, modulo Wi-Fi T1-U-HL con il BK7238, ingresso 12 V, porte HDMI, GSV2002, uscita della striscia, connettore seriale 6J2">
+
+*Lato componenti, unito da quattro foto al microscopio. Il bordo in basso a destra era fuori dalle inquadrature, quindi 6J2 si vede solo in parte. Numero di serie e codice QR del modulo sono coperti.*
+
 ## Componenti
 
 - PCB `A4E32MGS02KR_V5`, 2022-08-21
@@ -9,6 +13,12 @@ Fonti: foto del 27/12/2026, log seriale ed esptool del 28/12/2026.
 - BK7238 su modulo Wi-Fi T1-U-HL; flash Puya P25Q16HBK da 2 MB, ID 852015
 - HDMI GSV2002, convertitore MX9291, microcontrollore HDMI HK32C030C8T7
 - Alimentatore HS24J-120150-AG, 12 V 1,5 A
+
+### Chip da vicino
+
+<img src="immagini/chip-it.webp" width="800" alt="Primi piani di sei chip: ESP32-D0WD-V3, modulo T1-U-HL con il BK7238, GSV2002, MX9291, HK32C030C8T7 e flash 25VQ32BSIG">
+
+L'MX9291 è sul retro della scheda, gli altri sono sul lato componenti.
 
 ## Connettori
 

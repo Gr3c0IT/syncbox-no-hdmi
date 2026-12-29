@@ -57,6 +57,12 @@ Real pages, captured against a simulated box. They are in English and Italian an
 | Amazon Fire Stick with the Colori LED app | no | only if you watch through one |
 | SK6812 RGBW strip and a **separate 12 V supply** | no | only for the experimental RGBW firmware |
 
+## Inside the box
+
+<img src="docs/immagini/scheda-en.webp" width="800" alt="Front of the board with labels: HK32C030C8T7, ESP32-D0WD-V3 and its flash, 5J1 serial header, 5S1 BOOT button, T1-U-HL Wi-Fi module with the BK7238, 12 V input, HDMI ports, GSV2002, LED strip output, 6J2 serial header">
+
+*Real board, joined from four microscope photos. The module's serial number and QR code are covered. Chip close-ups and pinouts are in the [board notes](docs/en/board.md).*
+
 ## Two firmware builds
 
 | | RGB | RGBW, **experimental** |

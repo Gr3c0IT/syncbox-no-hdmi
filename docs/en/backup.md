@@ -17,7 +17,7 @@ Do this **before writing anything**. It is the only way back to the factory firm
 - Unplug the 12 V supply before soldering or measuring: the switch on the box does not cut power to the Wi-Fi module.
 - Check that the board is marked `A4E32MGS02KR_V5`. Stop if it is not.
 
-Pad positions are in [board.md](board.md#headers). Photos are in [matiserv's guide](https://github.com/matiserv/action-hdmi-sync-box#pcb-where-to-connect-and-what-to-press).
+A labelled photo and the pad positions are in [board.md](board.md). Photos are in [matiserv's guide](https://github.com/matiserv/action-hdmi-sync-box#pcb-where-to-connect-and-what-to-press).
 
 ```bash
 python3 -m venv ~/sb && source ~/sb/bin/activate     # Python 3.12 or later

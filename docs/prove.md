@@ -18,13 +18,16 @@ Stato al 29/12/2026. Tutte su una sola box, un TCL 55C7K, una Xbox Series X e un
 | Striscia accesa e spenta con la TV | confermato |
 | Riavvio completo del TCL | la striscia riparte senza PC |
 | Fire Stick con VLC | colori presenti, app avviata da sola |
+| Firmware v0.10.0: film di Prime con l'app Colori LED aperta, passaggio alla Xbox e ritorno | la box cambia sorgente da sola |
+| Firmware v0.10.0: password, riavvio dalla spina, Alexa, profili, mappa, spegnimento con la TV | funzionano |
+| Fire Stick nell'ingresso HDMI della box, firmware v0.9.3, film di Prime Video in 4K60, senza app | colori presenti, circa 60 al secondo |
 | Bande nere con Rakuten TV sul TCL | stabili |
 | Luci della polizia in GTA VI | sirena e respiro rosso visti in partita |
 
 ## Limiti noti
 
-- **Video protetti:** nessun colore. Con Prime Video funzionano i menu, non i film protetti.
-- **Fire Stick:** il TCL non può leggere il suo ingresso HDMI (HDCP 2.2), quindi serve l'app. Le app che vietano la cattura restano senza colori.
+- **Video protetti letti dalla TV o dall'app:** nessun colore. Con Prime Video funzionano i menu, non i film protetti.
+- **Fire Stick:** il TCL non può leggere il suo ingresso HDMI (HDCP 2.2), quindi serve l'app, oppure si collega la Fire Stick all'[ingresso HDMI della box](../tv/firestick/README.md#due-modi-di-collegarla). Con l'app, i programmi che vietano la cattura restano senza colori.
 - **Debug USB:** deve restare acceso sulla TV.
 - **Frequenza variabile (VRR):** provata con un gioco rimasto quasi fermo a 120 Hz.
 - **Ritardo tra immagine e luci:** giudicato a occhio, mai misurato.
@@ -32,13 +35,14 @@ Stato al 29/12/2026. Tutte su una sola box, un TCL 55C7K, una Xbox Series X e un
 ## Da provare
 
 - altre TV e altri processori;
-- novità della v0.9.2 sulla box: pagine in inglese, luminosità Alexa dall'1 %, avviso sul tipo di firmware e numero di LED configurabile;
-- profili sulla box;
+- prima scrittura via cavo del file già pronto 0.10.0 (lo stesso formato è stato usato con la v0.1);
+- recupero della password dal pulsante, pagine in inglese sulla box, luminosità Alexa dall'1 %, avviso sul tipo di firmware e numero di LED diverso da 28;
 - aggiornamento dell'ESP32 dalla pagina `/aggiorna`;
 - ripristino completo del firmware originale;
 - esplosioni e lampi: finora tarati su una sola esplosione;
-- app Fire Stick 1.4 con un film a bande nere;
-- effetti dell'app TCL 1.8 con la console: il filtro sull'ingresso HDMI è verificato solo al PC;
+- app Fire Stick 1.5 con un film a bande nere;
+- effetti dell'app TCL 1.9 con la console: il filtro sull'ingresso HDMI è verificato solo al PC;
+- altre sorgenti e altre app attraverso l'ingresso HDMI della box, compresi Netflix e DAZN;
 - decoder, YouTube HDR, Netflix e DAZN sulla TV;
 - striscia RGBW.
 

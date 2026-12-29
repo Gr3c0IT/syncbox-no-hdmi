@@ -19,7 +19,7 @@ from esphome.const import (
 
 CODEOWNERS = ["@vevsvevs"]
 DEPENDENCIES = ["libretiny"]
-AUTO_LOAD = ["md5", "web_server_base", "sensor", "binary_sensor", "text_sensor", "socket", "switch"]
+AUTO_LOAD = ["syncbox_password", "md5", "web_server_base", "sensor", "binary_sensor", "text_sensor", "socket", "switch"]
 
 hdmi_syncbox_ns = cg.esphome_ns.namespace("hdmi_syncbox")
 SyncBox = hdmi_syncbox_ns.class_("SyncBox", cg.Component)
@@ -355,11 +355,11 @@ CONFIG_SCHEMA = cv.All(
             cv.Optional(CONF_HDMI_INPUT): text_sensor.text_sensor_schema(),
             cv.Optional(CONF_HDMI_DROPOUTS): sensor.sensor_schema(accuracy_decimals=0),
             # TCP bridge to the ESP32 console, used to update the ESP32 over Wi-Fi.
-            # The password is mandatory: anyone connected can replace the ESP32 firmware.
-            # Update page for both chips at /aggiorna. Needs an ota: platform; the ESP32 needs esp32_console.
+            # Update page for both chips at /aggiorna. The ESP32 needs esp32_console.
+            # The owner chooses the password for all of this on that page: see syncbox_password.
             cv.Optional(CONF_WEB_UPDATE): cv.All(
                 cv.requires_component("ota"),
-                cv.Schema({cv.Required("password"): cv.All(cv.string_strict, cv.Length(min=8, max=64))}),
+                cv.Schema({}),
             ),
             cv.Optional(CONF_PROFILES): PROFILES_SCHEMA,
             # Voice control from Echo devices on the same network. Needs the web server on port 80.
@@ -374,7 +374,6 @@ CONFIG_SCHEMA = cv.All(
             cv.Optional(CONF_ESP32_CONSOLE): cv.Schema(
                 {
                     cv.Optional("port", default=2323): cv.port,
-                    cv.Required("password"): cv.All(cv.string_strict, cv.Length(min=8, max=80)),
                 }
             ),
         }
@@ -489,10 +488,9 @@ async def to_code(config):
         cg.add(alexa.set_name(conf[CONF_NAME]))
     if CONF_WEB_UPDATE in config:
         cg.add_define("HDMI_SYNCBOX_WEB_UPDATE")
-        cg.add(var.set_update_password(config[CONF_WEB_UPDATE]["password"]))
     if CONF_ESP32_CONSOLE in config:
         c = config[CONF_ESP32_CONSOLE]
-        cg.add(var.set_console(c["port"], c["password"]))
+        cg.add(var.set_console(c["port"]))
     if CONF_HDMI_SIGNAL in config:
         b = await binary_sensor.new_binary_sensor(config[CONF_HDMI_SIGNAL])
         cg.add(var.set_signal_sensor(b))

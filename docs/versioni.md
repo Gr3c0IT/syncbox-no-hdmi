@@ -2,8 +2,10 @@
 
 | Versione | Novità | Stato |
 |---|---|---|
-| 0.9.2 | pagine in italiano e inglese; Alexa imposta solo la luminosità, dall'1 % al 100 %; nome per Alexa configurabile | novità provate solo al PC |
-| 0.9.1 | nomi RGB e RGBW distinti, con avviso se si carica quello sbagliato; numero di LED configurabile | novità provate solo al PC |
+| 0.10.0 | scelta automatica tra i colori via Wi-Fi e l'HDMI della box; prima con i file già pronti | RGB installata e provata su una box vera |
+| 0.9.3 | nessuna password nel firmware: si sceglie al primo avvio; password dimenticata recuperabile dal pulsante; nome per Alexa modificabile dalla home | compresa nella 0.10.0 |
+| 0.9.2 | pagine in italiano e inglese; Alexa imposta solo la luminosità, dall'1 % al 100 %; nome per Alexa configurabile | compresa nella 0.10.0 |
+| 0.9.1 | nomi RGB e RGBW distinti, con avviso se si carica quello sbagliato; numero di LED configurabile | compresa nella 0.10.0; avviso e numero di LED provati solo al PC |
 | 0.9 | Alexa con il solo dispositivo "Striscia" | installata e provata |
 | 0.8 | Alexa in rete locale; gamma ed effetti per la TV | provata sulla box |
 | 0.7 | profili | compresa nella 0.8 |

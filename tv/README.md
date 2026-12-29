@@ -41,6 +41,18 @@ Atteso: `attivo` e circa 60 fps. `tv.sh ferma` lo arresta, `tv.sh pulisci` togli
 
 ## 3. Avvio automatico
 
+**App già pronta:** scaricare `colori-led-tv-1.9.apk` dalle [release](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases), poi:
+
+```bash
+adb connect IP-TV
+adb -s IP-TV:5555 install -r colori-led-tv-1.9.apk
+adb -s IP-TV:5555 shell appops set tv.fam.tcl AUTO_START allow
+```
+
+Poi aprire **Colori LED TV** e scegliere **Avvia**. Chi ha già un'app firmata con una propria chiave deve prima disinstallarla.
+
+**Compilata da sé:**
+
 ```bash
 cd tv
 export KEY_PASS=password-scelta-da-voi SDK_BT=/percorso/build-tools SDK_JAR=/percorso/android.jar
@@ -49,6 +61,8 @@ export KEY_PASS=password-scelta-da-voi SDK_BT=/percorso/build-tools SDK_JAR=/per
 adb -s IP-TV:5555 install -r tcl/colori-led-tv.apk
 adb -s IP-TV:5555 shell appops set tv.fam.tcl AUTO_START allow
 ```
+
+L'app cerca da sola la box con il nome `hdmi-syncbox.local`. Se non la trova: **Ferma**, scrivere l'indirizzo IP della box, **Avvia**.
 
 Aprire l'app sulla TV e accettare la finestra di debug con "Consenti sempre". Conservare `chiave.jks` e la password: senza, le app vanno disinstallate per aggiornarle. **Non pubblicarle.**
 

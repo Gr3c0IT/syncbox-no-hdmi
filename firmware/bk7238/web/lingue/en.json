@@ -248,5 +248,19 @@
  "versione non indicata": "version not stated",
  "{0} aggiornato. Poi: ": "{0} updated. Then: ",
  "è incompleto o rovinato": "is incomplete or damaged",
- "è per un altro modulo": "is for another module"
+ "è per un altro modulo": "is for another module",
+ "Scegli la password di aggiornamento": "Choose the update password",
+ "Serve per installare aggiornamenti e per la rete Wi-Fi di emergenza della box. Da 8 a 63 caratteri, senza lettere accentate. Se la dimentichi, tieni premuto il pulsante sulla box per 6 secondi e rilascialo: potrai sceglierne un'altra.": "It is needed to install updates and for the emergency Wi-Fi network of the box. 8 to 63 characters, no accented letters. If you forget it, hold the button on the box for 6 seconds and let go: you can then choose another one.",
+ "Password attuale": "Current password",
+ "Nuova password": "New password",
+ "Ripeti la nuova password": "Repeat the new password",
+ "Salva la password": "Save the password",
+ "Cambia password": "Change password",
+ "La password deve avere da 8 a 63 caratteri, senza lettere accentate": "The password must have 8 to 63 characters, no accented letters",
+ "Le due password sono diverse.": "The two passwords are different.",
+ "La password non è stata salvata. Riprova.": "The password was not saved. Try again.",
+ "Password salvata.": "Password saved.",
+ "Nome per Alexa": "Name for Alexa",
+ "Dopo averlo cambiato, fai cercare di nuovo i dispositivi ad Alexa": "After changing it, ask Alexa to discover devices again",
+ "Nome salvato.": "Name saved."
 }

@@ -1,4 +1,4 @@
-# RGB and RGBW firmware, version 0.9.2
+# RGB and RGBW firmware, version 0.10.0
 
 [Italiano](../rgbw.md)
 
@@ -6,12 +6,12 @@ Two separate firmware builds for the box's BK7238 module, from the same sources:
 
 | File | Strip | Status |
 |---|---|---|
-| `hdmi_syncbox.yaml` (RGB) | the original one, 28 zones, powered by the box | v0.9 is installed and tested on a real box, Alexa included; what is new in 0.9.2 has only been tested on a computer |
+| `hdmi_syncbox.yaml` (RGB) | the original one, 28 zones, powered by the box | v0.10.0 is installed and tested on a real box, Alexa included |
 | `hdmi_syncbox_rgbw.yaml` (RGBW) | addressable SK6812 RGBW, one chip per LED | **experimental: never tested on a box or on an RGBW strip** |
 
 Both have the same features. The RGBW build adds a "Striscia RGBW" group (use and brightness of the white LED, color order) and shows free memory.
 
-The page shows "0.9.2 RGB" or "0.9.2 RGBW". If the file you pick on the update page is for the other type of strip, it is not selected, a warning appears and the button changes to "Switch to the RGBW firmware" (or RGB). Versions up to 0.9.0 do not have this check.
+The page shows "0.10.0 RGB" or "0.10.0 RGBW". If the file you pick on the update page is for the other type of strip, it is not selected, a warning appears and the button changes to "Switch to the RGBW firmware" (or RGB). Versions up to 0.9.0 do not have this check.
 
 ## Hardware warnings for the RGBW strip
 
@@ -27,7 +27,7 @@ The page shows "0.9.2 RGB" or "0.9.2 RGBW". If the file you pick on the update p
 
 ## Adapting it to another TV size
 
-Choose the number of LEDs before building, in the first lines of the YAML file. Everyone has to build anyway, because the image contains your passwords.
+Choose the number of LEDs before building, in the first lines of the YAML file. The ready-made RGBW file is only for 41 left, 73 top and 41 right LEDs, 155 in total. For any other number you have to build it.
 
 | Setting | Meaning | RGBW default |
 |---|---|---|
@@ -54,7 +54,7 @@ Profile names are data: change them on the page, or under `profiles` in the YAML
 
 The box appears as a Philips Hue bridge with a single device, without accounts or skills: on and off, brightness from 1% to 100% and color. "Turn on" always goes back to Ambilight.
 
-Choose the name before building with `alexa_name`. The default is "Striscia" (strip); in English you could use "TV lights".
+The default name is "Striscia" (strip). Change it on the Home page, under System, for example to "TV lights", then ask Alexa to discover devices again.
 
 ## TV program
 

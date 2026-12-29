@@ -20,18 +20,6 @@ static constexpr uint32_t PROFILES_READY_PREF = 0x50524F52;
 
 static uint32_t hash_of(const char *text) { return fnv1a_hash(text); }
 
-// Names go into JSON as they are, so quotes, backslashes and control characters are refused.
-static bool valid_name(const char *name) {
-  const size_t length = strlen(name);
-  if (length == 0 || length >= sizeof(Profile::name) || name[0] == ' ' || name[length - 1] == ' ')
-    return false;
-  for (const char *c = name; *c != '\0'; c++) {
-    if (static_cast<uint8_t>(*c) < 0x20 || *c == '"' || *c == '\\' || *c == 0x7F)
-      return false;
-  }
-  return true;
-}
-
 static uint8_t to_byte(float level) { return static_cast<uint8_t>(std::lround(clamp(level, 0.0f, 1.0f) * 255.0f)); }
 
 void Profiles::add_setting(const char *key, number::Number *number) {

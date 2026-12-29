@@ -8,12 +8,14 @@
 #include <string>
 
 #include "alexa_hue.h"
+#include "names.h"
 #include "esphome/components/light/light_state.h"
 #include "esphome/components/number/number.h"
 #include "esphome/components/socket/socket.h"
 #include "esphome/components/web_server_base/web_server_base.h"
 #include "esphome/core/component.h"
 #include "esphome/core/helpers.h"
+#include "esphome/core/preferences.h"
 
 namespace esphome::hdmi_syncbox {
 
@@ -30,7 +32,7 @@ class AlexaServer : public Component, public AsyncWebHandler {
   void set_light(light::LightState *light) { this->light_ = light; }
   // Brightness of the Ambilight effect, in percent.
   void set_ambilight_brightness(number::Number *number) { this->ambilight_brightness_ = number; }
-  // As called by voice.
+  // As called by voice, until the owner chooses another one with POST /alexa/name.
   void set_name(const char *name) { this->state_.name = name; }
 
   bool canHandle(AsyncWebServerRequest *request) const override;
@@ -45,6 +47,7 @@ class AlexaServer : public Component, public AsyncWebHandler {
   void refresh_();
   void execute_(const HueCommand &cmd);
   void set_brightness_(uint8_t bri);
+  void rename_(AsyncWebServerRequest *request);
   bool is_ambilight_() { return this->light_->get_effect_name() == "Ambilight"; }
 
   light::LightState *light_{nullptr};
@@ -53,6 +56,7 @@ class AlexaServer : public Component, public AsyncWebHandler {
   Mutex mutex_;  // Guards the next three members.
   HueLight state_;
   HueIdentity id_;
+  ESPPreferenceObject name_pref_;
   uint32_t commanded_ms_{0};  // Last command, 0 = none recently.
 
   std::unique_ptr<socket::Socket> socket_;

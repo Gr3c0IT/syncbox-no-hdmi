@@ -26,7 +26,7 @@ substitutions:
 
   # 115200 = log anche sul connettore Wi-Fi (prova al banco); 0 = uso normale, log solo via rete.
   log_baud: "0"
-  version: "0.9.2"
+  version: "0.10.0"
   build_label: "rgb"          # Tells the RGB and RGBW firmware apart on the /aggiorna page. Keep it.
 
 esphome:
@@ -58,13 +58,12 @@ logger:
   baud_rate: ${log_baud}
 
 wifi:
-  # Nessuna rete nel firmware: al primo avvio la box crea la propria rete e la pagina
+  # Nessuna rete e nessuna password nel firmware: al primo avvio la box crea la propria rete e la pagina
   # http://192.168.4.1 chiede il Wi-Fi di casa, che resta salvato nella box.
   power_save_mode: none
   reboot_timeout: 0s
   ap:
     ssid: "${name}-fallback"
-    password: !secret syncbox_fallback_password
 
 captive_portal:
 
@@ -73,7 +72,8 @@ api:
 
 ota:
   - platform: esphome
-    password: !secret syncbox_ota_password
+    id: ota_wifi
+    password: ""   # Never without a password: AccessPassword sets it at every start, also in safe mode.
 
 # Dopo 5 avvii falliti di fila parte solo con Wi-Fi e aggiornamento, senza il codice della striscia.
 safe_mode:
@@ -219,12 +219,10 @@ hdmi_syncbox:
       blue: 0.85
     gamma_correct: ${ambilight_gamma}
   # Console dell'ESP32 via rete, usata per aggiornarlo senza aprire la box.
-  # Pagina http://IP/aggiorna: stessa password dell'aggiornamento via Wi-Fi.
-  web_update:
-    password: !secret syncbox_ota_password
+  # Pagina http://IP/aggiorna. Li' si sceglie la password, unica per aggiornamenti, console e rete di emergenza.
+  web_update: {}
   esp32_console:
     port: 2323
-    password: !secret syncbox_console_password
   hdmi_input:
     name: "HDMI input"
     entity_category: diagnostic
@@ -827,12 +825,18 @@ binary_sensor:
         input: true
         pullup: true
       inverted: true
+    # Under 1 s: strip on or off. 5 to 9 s: deletes the password. 10 s: deletes everything, Wi-Fi included.
     on_multi_click:
       - timing:
           - ON for at most 1s
           - OFF for at least 0.2s
         then:
           - light.toggle: strip
+      - timing:
+          - ON for 5s to 9s
+          - OFF for at least 0.2s
+        then:
+          - lambda: syncbox_password::AccessPassword::clear();
       - timing:
           - ON for at least 10s
         then:
@@ -842,12 +846,7 @@ binary_sensor:
 button:
   - platform: factory_reset
     id: do_factory_reset
-    name: "Reset (incl. Wi-Fi)"
-    disabled_by_default: true
-    web_server:
-      sorting_group_id: grp_status
-      sorting_weight: 100
-    entity_category: diagnostic
+    internal: true   # Only with the button on the box: it also deletes the password.
   - platform: safe_mode
     name: "Restart in safe mode"
     web_server:

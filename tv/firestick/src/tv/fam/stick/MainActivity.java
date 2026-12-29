@@ -18,7 +18,6 @@ import android.widget.TextView;
 
 /** Una schermata: indirizzo della TV, avvia o ferma, stato. */
 public final class MainActivity extends Activity {
-    static final String TV = "192.168.1.50";
     private EditText host;
     private Button button;
     private TextView state;
@@ -49,7 +48,8 @@ public final class MainActivity extends Activity {
         host.setInputType(InputType.TYPE_CLASS_PHONE);
         host.setGravity(Gravity.CENTER);
         host.setTextSize(24);
-        host.setText(prefs.getString("host", TV));
+        host.setHint("per esempio 192.168.1.50");
+        host.setText(prefs.getString("host", ""));
         // Il campo di testo si tiene la freccia giù: con il telecomando non si arriverebbe al pulsante.
         host.setOnKeyListener((v, key, e) -> key == KeyEvent.KEYCODE_DPAD_DOWN
                 && (e.getAction() != KeyEvent.ACTION_DOWN || button.requestFocus()));
@@ -67,7 +67,7 @@ public final class MainActivity extends Activity {
         l.addView(auto, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         l.addView(text("Le app protette, come Netflix, restano nere.", 14));
         setContentView(l);
-        button.requestFocus();
+        if (host.length() == 0) host.requestFocus(); else button.requestFocus();
         button.setOnClickListener(v -> toggle());
     }
 
@@ -87,7 +87,7 @@ public final class MainActivity extends Activity {
         }
         String a = host.getText().toString().trim();
         if (!a.matches("\\d{1,3}(\\.\\d{1,3}){3}")) {
-            CaptureService.status = "Indirizzo non valido";
+            CaptureService.status = "Scrivi l'indirizzo IP della TV";
             return;
         }
         prefs.edit().putString("host", a).apply();

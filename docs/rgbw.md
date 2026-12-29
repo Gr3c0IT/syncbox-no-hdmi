@@ -1,4 +1,4 @@
-# Firmware RGB e RGBW, versione 0.9.2
+# Firmware RGB e RGBW, versione 0.10.0
 
 [English](en/rgbw.md)
 
@@ -6,12 +6,12 @@ Due firmware separati per il modulo BK7238 della box, compilati dagli stessi sor
 
 | File | Striscia | Stato |
 |---|---|---|
-| `hdmi_syncbox.yaml` (RGB) | quella originale, 28 zone, alimentata dalla box | la v0.9 è installata e provata su una box vera, Alexa compresa; le novità della 0.9.2 sono provate solo al PC |
+| `hdmi_syncbox.yaml` (RGB) | quella originale, 28 zone, alimentata dalla box | la v0.10.0 è installata e provata su una box vera, Alexa compresa |
 | `hdmi_syncbox_rgbw.yaml` (RGBW) | SK6812 RGBW indirizzabile, un chip per LED | **sperimentale: mai provato su una box né su una striscia RGBW** |
 
 Le funzioni sono le stesse: home, mappa, profili, effetti, Alexa e aggiornamento dal browser. La versione RGBW aggiunge il gruppo "Striscia RGBW" (uso e luminosità del LED bianco, ordine dei colori) e la memoria libera.
 
-La pagina mostra "0.9.2 RGB" oppure "0.9.2 RGBW". Se il file scelto in Aggiornamento è per l'altro tipo di striscia, non viene selezionato, compare un avviso e il pulsante diventa "Passa al firmware RGBW" (o RGB). Il tipo si legge anche da un `.uf2` caricato da solo. Le versioni fino alla 0.9.0 non hanno questo controllo.
+La pagina mostra "0.10.0 RGB" oppure "0.10.0 RGBW". Se il file scelto in Aggiornamento è per l'altro tipo di striscia, non viene selezionato, compare un avviso e il pulsante diventa "Passa al firmware RGBW" (o RGB). Il tipo si legge anche da un `.uf2` caricato da solo. Le versioni fino alla 0.9.0 non hanno questo controllo.
 
 ## Avvisi hardware per la striscia RGBW
 
@@ -27,7 +27,7 @@ La pagina mostra "0.9.2 RGB" oppure "0.9.2 RGBW". Se il file scelto in Aggiornam
 
 ## Adattarla a un'altra TV
 
-Il numero di LED si sceglie prima di compilare, nelle prime righe del file YAML. Ognuno deve compilare comunque, perché l'immagine contiene le sue password.
+Il numero di LED si sceglie prima di compilare, nelle prime righe del file YAML. Il file RGBW già pronto vale solo per 41 LED a sinistra, 73 in alto e 41 a destra, 155 in tutto. Con un altro numero bisogna compilare.
 
 | Voce | Significato | Predefinito RGBW |
 |---|---|---|
@@ -51,7 +51,7 @@ I nomi dei profili sono dati: si cambiano dalla pagina, oppure in `profiles` nel
 ## Alexa
 
 La box si presenta come un ponte Philips Hue con un solo dispositivo, senza account né skill: acceso, luminosità dall'1 % al 100 % e colore. "Accendi" porta sempre ad Ambilight.
-Il nome si sceglie prima di compilare con `alexa_name` (predefinito "Striscia"; in inglese per esempio "TV lights").
+Il nome predefinito è "Striscia". Si cambia dalla home, sezione Sistema; poi bisogna chiedere ad Alexa di cercare di nuovo i dispositivi.
 
 ## Programma della TV
 

@@ -20,13 +20,16 @@ As of 29 December 2026. All tests used one box, one TCL 55C7K, one Xbox Series X
 | Strip turns on and off with the TV | confirmed |
 | Full TV restart | strip resumes without a computer |
 | Fire Stick with VLC | colors shown, app starts by itself |
+| Firmware v0.10.0: Prime Video movie with the Colori LED app open, switch to the Xbox and back | the box changes source by itself |
+| Firmware v0.10.0: password, power cycle, Alexa, profiles, zone map, turning off with the TV | working |
+| Fire Stick in the box's HDMI input, firmware v0.9.3, Prime Video movie at 4K60, no app | colors shown, about 60 updates/s |
 | Black bars with Rakuten TV on the TCL | stable |
 | Police lights in GTA VI | siren and slow red seen in play |
 
 ## Known limits
 
-- **Protected video:** no colors. Prime Video menus work, protected movies do not.
-- **Fire Stick:** needs its app, because the TCL cannot read that HDMI input (HDCP 2.2).
+- **Protected video read by the TV or the app:** no colors. Prime Video menus work, protected movies do not.
+- **Fire Stick:** the TCL cannot read that HDMI input (HDCP 2.2), so it needs its app or a place in the [box's HDMI input](fire-stick.md#two-ways-to-connect-it).
 - **USB debugging** must stay on.
 - **Variable refresh rate:** tested with a game that stayed close to 120 Hz.
 - **Delay between picture and lights:** judged by eye, never measured.
@@ -34,13 +37,14 @@ As of 29 December 2026. All tests used one box, one TCL 55C7K, one Xbox Series X
 ## Not tested yet
 
 - other TVs and processors;
-- what is new in v0.9.2 on the box: English pages, Alexa brightness from 1%, firmware type warning and configurable number of LEDs;
-- profiles on the box;
+- first flash by cable of the ready-made 0.10.0 file (the same format was used with v0.1);
+- password reset from the button, English pages on the box, Alexa brightness from 1%, firmware type warning and a number of LEDs other than 28;
 - ESP32 update from the `/aggiorna` page;
 - full restore of the factory firmware;
 - explosions and flashes, tuned on a single explosion so far;
-- Fire Stick app 1.4 with a letterboxed movie;
-- game effects of TCL app 1.8 with the console: the HDMI input filter has been checked on a computer only;
+- Fire Stick app 1.5 with a letterboxed movie;
+- game effects of TCL app 1.9 with the console: the HDMI input filter has been checked on a computer only;
+- other sources and apps through the box's HDMI input, including Netflix and DAZN;
 - set-top boxes, YouTube HDR, Netflix and DAZN on the TV;
 - the RGBW strip.
 

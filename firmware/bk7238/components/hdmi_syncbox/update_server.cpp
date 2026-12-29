@@ -49,7 +49,7 @@ template<size_t N> static void random_hex(char (&out)[N]) {
   format_hex_to(out, bytes, sizeof(bytes));
 }
 
-UpdateServer::UpdateServer(SyncBox *box, const char *password) : box_(box), password_(password) {
+UpdateServer::UpdateServer(SyncBox *box) : box_(box) {
   random_hex(this->boot_);
   this->new_code_();
 }
@@ -61,7 +61,8 @@ bool UpdateServer::canHandle(AsyncWebServerRequest *request) const {
   if (request->method() == HTTP_GET)
     return url == "/aggiorna" || url == "/update/info";
   if (request->method() == HTTP_POST)
-    return url == "/update/bk7238" || url == "/update/esp32" || url == "/update/esp32/data";
+    return url == "/update/bk7238" || url == "/update/esp32" || url == "/update/esp32/data" ||
+           url == "/update/password";
   return false;
 }
 
@@ -70,10 +71,13 @@ bool UpdateServer::authorize_(const char *what, const char *auth) {
   const uint32_t now = millis();
   if (this->rejected_ms_ != 0 && now - this->rejected_ms_ < 1000)
     return false;
+  AccessPassword::Text password;
+  if (!AccessPassword::copy(password))
+    return false;
   char expected[33];
   md5::MD5Digest md5{};
   md5.init();
-  for (const char *part : {(const char *) this->code_, ":", this->password_, ":", what})
+  for (const char *part : {(const char *) this->code_, ":", (const char *) password, ":", what})
     md5.add((const uint8_t *) part, strlen(part));
   md5.calculate();
   md5.get_hex(expected);
@@ -90,13 +94,15 @@ bool UpdateServer::authorize_(const char *what, const char *auth) {
 
 void UpdateServer::send_info_(AsyncWebServerRequest *request) {
   const EspUpdate &esp = this->box_->esp_update_;
-  char text[400];
+  char text[420];
+  AccessPassword::Text password;
   const unsigned version = this->box_->esp_version();
   snprintf(text, sizeof(text),
-           "{\"boot\":\"%s\",\"code\":\"%s\",\"bk7238\":\"%s\",\"esp32\":\"%u.%u\",\"busy\":%s,"
+           "{\"boot\":\"%s\",\"code\":\"%s\",\"bk7238\":\"%s\",\"esp32\":\"%u.%u\",\"busy\":%s,\"password\":%s,"
            "\"state\":\"%s\",\"next\":%" PRIu32 ",\"error\":\"%s\"}",
            this->boot_, this->code_, ESPHOME_PROJECT_VERSION, version / 10, version % 10,
-           this->backend_ || esp.active() ? "true" : "false", esp.state_name(), esp.next_offset(),
+           this->backend_ || esp.active() ? "true" : "false",
+           AccessPassword::copy(password) ? "true" : "false", esp.state_name(), esp.next_offset(),
            esp.state() == EspUpdate::FAILED ? esp.error() : "");
   AsyncWebServerResponse *response = request->beginResponse(200, "application/json", text);
   response->addHeader("Cache-Control", "no-store");
@@ -112,6 +118,8 @@ void UpdateServer::handleRequest(AsyncWebServerRequest *request) {
     request->send(response);
   } else if (url == "/update/info") {
     this->send_info_(request);
+  } else if (url == "/update/password") {
+    this->set_password_(request);
   } else if (url == "/update/esp32") {
     this->start_esp_(request);
   } else if (url == "/update/esp32/data") {
@@ -213,6 +221,24 @@ void UpdateServer::bk_body_(AsyncWebServerRequest *request, uint8_t *data, size_
   ESP_LOGI(TAG, "BK7238 update received");
   this->backend_.reset();
   this->bk_done_ = true;
+}
+
+void UpdateServer::set_password_(AsyncWebServerRequest *request) {
+  const std::string text = request->arg("new").c_str(), auth = request->arg("auth").c_str();
+  AccessPassword::Text old;
+  if (!request->hasHeader("X-Syncbox")) {
+    // Pages of other sites cannot send this header, so they cannot choose the first password.
+    request->send(400, "text/plain", "Invio non valido");
+  } else if (!AccessPassword::valid(text.c_str())) {
+    request->send(400, "text/plain", "La password deve avere da 8 a 63 caratteri, senza lettere accentate");
+  } else if (this->backend_ || this->bk_done_ || this->box_->esp_update_.active()) {
+    request->send(400, "text/plain", "Un altro aggiornamento e' in corso");
+  } else if (AccessPassword::copy(old) && !this->authorize_(("password:" + text).c_str(), auth.c_str())) {
+    request->send(403, "text/plain", "Password errata");
+  } else {
+    this->box_->defer([text]() { AccessPassword::change(text.c_str()); });
+    request->send(200, "text/plain", "ok");
+  }
 }
 
 void UpdateServer::start_esp_(AsyncWebServerRequest *request) {

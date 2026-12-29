@@ -25,6 +25,7 @@ import java.security.spec.X509EncodedKeySpec;
 /** Tiene acceso tvambi: lo copia, lo avvia e lo rilancia se si ferma o se la box cambia indirizzo. */
 public final class KeeperService extends Service {
     static final String BOX = "hdmi-syncbox.local";
+    static final String FIXED = "fisso"; /* solo un IPv4 già controllato: finisce in un comando */
     private static final int CHECK_MS = 15000;
     private static final String DIR = "/data/local/tmp/";
     private static final String OPTIONS = " --map mappa.json --map-box --gamma 0.5 --bridge-port 5569 --bars --fx-src 11";
@@ -69,7 +70,7 @@ public final class KeeperService extends Service {
                 }
                 if (!copied) { copy(adb, "tvambi", true); copy(adb, "mappa.json", false); copied = true; }
                 String box = box();
-                if (box == null) status = "Box non trovata sulla rete, riprovo";
+                if (box == null) status = "Box non trovata sulla rete: premi Ferma e scrivi il suo indirizzo";
                 else check(adb, box);
             } catch (Exception e) {
                 if (adb != null) adb.close();
@@ -124,9 +125,11 @@ public final class KeeperService extends Service {
         }
     }
 
-    /** Indirizzo della box: il nome in rete, altrimenti l'ultimo che ha funzionato. */
+    /** Indirizzo della box: quello scritto dall'utente, altrimenti il nome in rete, altrimenti l'ultimo che ha funzionato. */
     private String box() {
         SharedPreferences p = prefs(this);
+        String fixed = p.getString(FIXED, "");
+        if (!fixed.isEmpty()) return fixed;
         try {
             for (InetAddress a : InetAddress.getAllByName(BOX))
                 if (a instanceof Inet4Address) {

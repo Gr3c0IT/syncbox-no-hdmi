@@ -16,6 +16,7 @@ Firmware modificato e programmi per far seguire alla striscia della **LSC Smart 
 - Le sorgenti non passano dalla box, quindi i suoi limiti video non contano: provato con una Xbox in 4K a 120 Hz collegata direttamente alla TV.
 - Funzionano anche le app della TV che permettono la lettura dello schermo, per esempio YouTube.
 - **I video protetti no**: se la TV o l'app vieta la lettura, i colori mancano. Il programma non aggira la protezione.
+- **L'ingresso HDMI della box funziona ancora**, come alternativa per una singola sorgente: vedi [Fire Stick](tv/firestick/README.md#due-modi-di-collegarla).
 
 ## Si controlla dal telefono
 
@@ -64,7 +65,8 @@ Prima di comprare o aprire qualcosa, leggere [quali TV possono funzionare](docs/
 | Xbox in 4K a 120 Hz collegata alla TV | circa 60 invii al secondo, striscia fluida e in tempo a occhio |
 | YouTube e Rakuten TV sul TCL | colori presenti |
 | Fire Stick 4K Max con VLC | colori presenti, tramite l'app Colori LED |
-| Prime Video | colori nei menu, **assenti nei film protetti** |
+| Prime Video da Fire Stick collegata alla TV | colori nei menu, **assenti nei film protetti** |
+| Prime Video da Fire Stick [collegata alla box](tv/firestick/README.md#due-modi-di-collegarla), 4K60 | colori presenti, circa 60 al secondo, senza app |
 | Accensione, spegnimento e riavvio della TV | la striscia segue da sola, senza PC |
 | Firmware RGB v0.9 della box | installato e provato |
 | Alexa con un Echo vero | trova il dispositivo "Striscia" e lo comanda |
@@ -72,7 +74,9 @@ Prima di comprare o aprire qualcosa, leggere [quali TV possono funzionare](docs/
 | Non provato o incerto | Stato |
 |---|---|
 | Altri modelli di TV | nessuna prova nostra: vedi [compatibilità](docs/compatibilita.md) |
-| Novità della **v0.9.2**, quella di questi sorgenti: pagine anche in inglese, luminosità Alexa dall'1 % al 100 %, avviso se si sceglie il firmware per l'altra striscia, numero di LED configurabile | provate solo al PC |
+| Novità della **v0.10.0**, quella di questi sorgenti: scelta automatica tra i colori via Wi-Fi e l'HDMI della box | provata su una box vera con Prime Video e Xbox |
+| Password scelta al primo avvio, riavvio dalla spina, profili, mappa, Alexa | provati su una box vera con la v0.10.0 |
+| Recupero della password dal pulsante, numero di LED diverso, avviso se si sceglie il firmware per l'altra striscia | provati solo al PC |
 | Esplosioni e lampi nei giochi | soglie tarate su una sola esplosione |
 | Striscia RGBW | mai provata su una striscia vera |
 | Netflix e DAZN sulla TV | da provare; se protetti non danno colori |
@@ -119,12 +123,12 @@ La particolarità è l'insieme: una box HDMI economica usata senza HDMI, con un 
 ## Installazione
 
 1. [Fare il backup dei due chip](docs/backup.md). **Senza backup non si torna al firmware originale.**
-2. [Compilare e installare il firmware della box](docs/installazione.md).
+2. Scaricare i file pronti dalle [release](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases), oppure compilarli, e [installare il firmware della box](docs/installazione.md).
 3. [Preparare la TV](tv/README.md).
 4. Allineare la striscia da `http://IP-DELLA-BOX/mappa`.
 5. Se serve, [installare l'app sulla Fire Stick](tv/firestick/README.md).
 
-Non ci sono firmware del modulo Wi-Fi già compilati: contengono le password di chi li compila, quindi ognuno crea il proprio.
+I file pronti non contengono password: ognuno sceglie la propria al primo avvio.
 
 ## Due firmware: RGB e RGBW
 
@@ -136,7 +140,7 @@ Il modulo Wi-Fi ha due firmware distinti. Si sceglie in base alla striscia e non
 | Striscia | quella originale, 28 zone | SK6812 RGBW a 12 V, 60 LED/m, controllabile LED per LED |
 | Zone | 7 a sinistra, 14 sopra, 7 a destra | 155 LED: 41 a sinistra, 73 sopra, 41 a destra |
 | Alimentazione | alimentatore della box | **alimentatore separato** a 12 V per la striscia, circa 5 A (stima per 2,6 m) |
-| Stato | v0.9 installata e provata; novità della v0.9.2 provate solo al PC | compila, **mai provato su una striscia vera** |
+| Stato | v0.10.0 installata e provata su una box vera | compila, **mai provato su una striscia vera** |
 
 Con la RGBW il bianco viene calcolato dalla box e il numero di LED va adattato nel file. Alla box si collegano solo dati e massa: i 12 V arrivano dall'alimentatore separato. Prima di collegare qualcosa leggere la [guida RGBW](docs/rgbw.md).
 

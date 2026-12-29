@@ -32,6 +32,18 @@ Expected: `attivo` (running) and about 60 fps. `tv.sh ferma` stops it and `tv.sh
 
 ## 3. Start automatically
 
+**Ready-made app:** download `colori-led-tv-1.9.apk` from [Releases](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases), then:
+
+```bash
+adb connect TV-IP
+adb -s TV-IP:5555 install -r colori-led-tv-1.9.apk
+adb -s TV-IP:5555 shell appops set tv.fam.tcl AUTO_START allow
+```
+
+Open **Colori LED TV**, choose **Avvia** (start) and "Always allow" in the debugging prompt. The app finds the box by itself. If it does not, press **Ferma** (stop), type the box's IP address and start again. If you already installed an app signed with your own key, uninstall it first.
+
+**Built by you:**
+
 ```bash
 cd tv
 export KEY_PASS=choose-a-password SDK_BT=/path/to/build-tools SDK_JAR=/path/to/android.jar

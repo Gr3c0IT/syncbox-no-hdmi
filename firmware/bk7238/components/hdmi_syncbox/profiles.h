@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <vector>
 
+#include "names.h"
 #include "esphome/components/light/light_state.h"
 #include "esphome/components/number/number.h"
 #include "esphome/components/web_server_base/web_server_base.h"
@@ -23,7 +24,7 @@ struct Profile {
     uint32_t key;  // 0 = unused
     float value;
   };
-  char name[32];     // UTF-8. Empty = free slot
+  char name[NAME_SIZE];  // UTF-8. Empty = free slot
   uint32_t effect;   // 0 = fixed color
   uint8_t color[3];  // Not used by Ambilight
   uint8_t brightness;

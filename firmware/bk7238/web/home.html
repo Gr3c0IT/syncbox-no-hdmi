@@ -73,6 +73,7 @@ details[open] summary::after{transform:rotate(225deg);margin-top:4px}
 <h2>Regolazioni</h2>
 <div id="groups"></div>
 <details class="card"><summary>Sistema</summary>
+<form class="set" id="alexa" hidden><label><span>Nome per Alexa<small>Dopo averlo cambiato, fai cercare di nuovo i dispositivi ad Alexa</small></span></label><div class="pedit"><input type="text" maxlength="31" aria-label="Nome per Alexa" autocomplete="off"><button class="main" hidden>Salva</button></div></form>
 <div class="set line"><span>Riavvia la box<small>La striscia torna dopo circa mezzo minuto</small></span><button data-b="Restart">Riavvia</button></div>
 <div class="set line"><span>Modalità di recupero<small>Solo Wi-Fi e aggiornamento dal PC, senza striscia e senza questa pagina. Dopo 10 minuti la box si riavvia da sola.</small></span><button data-b="Restart in safe mode">Avvia</button></div>
 <div class="set line"><span>Pagina originale<small>Tutti i comandi, in inglese</small></span><a class="btn" href="/?originale">Apri</a></div>
@@ -251,6 +252,14 @@ $('pnew').onsubmit=async e=>{
   if(await change('save',{n})){plast=n;i.value='';i.blur();marks();say(T('Profilo {0} salvato.',n),true)}
 };
 profiles();
+{const f=$('alexa'),i=f.querySelector('input'),b=f.querySelector('button');let was='';
+fetch('/alexa.json').then(r=>r.ok?r.json():0).then(j=>{if(j){i.value=was=j.name;f.hidden=false}}).catch(()=>{});
+i.oninput=()=>b.hidden=!i.value.trim()||i.value.trim()===was;
+f.onsubmit=async e=>{
+  e.preventDefault();const n=i.value.trim();if(!n||n===was)return;
+  try{const r=await fetch('/alexa/name',{method:'POST',body:new URLSearchParams({n})});if(!r.ok){say(r.status<500?await r.text():'Comando non riuscito. Riprova.');return}was=n;b.hidden=true;i.blur();say('Nome salvato.',true)}
+  catch(x){say('Comando non arrivato alla box. Riprova.')}
+}}
 let es,seen=0,pending=false;
 function connect(){
   if(es)es.close();seen=Date.now();es=new EventSource('/events');
@@ -269,5 +278,5 @@ connect();
 setInterval(()=>{if(document.hidden)return;if(Date.now()-seen>35000){$('off').hidden=false;connect()}},5000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)es.close();else{connect();if($('pedit').hidden)profiles()}});
 addEventListener('pagehide',()=>es.close());
-fetch('/update/info',{cache:'no-store'}).then(r=>r.json()).then(i=>$('ver').textContent=T('Versione {0}',i.bk7238.replace(/-(uso|rgb)$/,' RGB').replace(/-rgbw$/,' RGBW'))+(i.esp32!=='0.0'?', ESP32 '+i.esp32:'')).catch(()=>{});
+fetch('/update/info',{cache:'no-store'}).then(r=>r.json()).then(i=>$('ver').textContent=i.password===false?T('Scegli la password di aggiornamento'):T('Versione {0}',i.bk7238.replace(/-(uso|rgb)$/,' RGB').replace(/-rgbw$/,' RGBW'))+(i.esp32!=='0.0'?', ESP32 '+i.esp32:'')).catch(()=>{});
 </script></body></html>

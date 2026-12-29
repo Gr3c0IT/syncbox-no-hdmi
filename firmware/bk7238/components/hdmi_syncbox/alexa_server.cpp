@@ -12,9 +12,21 @@ namespace esphome::hdmi_syncbox {
 
 static const char *const TAG = "hdmi_syncbox.alexa";
 static constexpr size_t MAX_BODY = 512;
+static constexpr uint32_t NAME_PREF = 0x5342414E;  // "SBAN"
 static constexpr uint32_t HOLD_MS = 3000;  // Keep the commanded state while the strip catches up.
 
+struct StoredName {
+  char text[NAME_SIZE];
+};
+
 void AlexaServer::setup() {
+  this->name_pref_ = global_preferences->make_preference<StoredName>(NAME_PREF, true);
+  StoredName stored{};
+  if (this->name_pref_.load(&stored)) {
+    stored.text[NAME_SIZE - 1] = '\0';
+    if (valid_name(stored.text))
+      this->state_.name = stored.text;
+  }
   this->state_.color = true;
   get_mac_address_raw(this->id_.mac);
   this->refresh_();
@@ -174,6 +186,8 @@ void AlexaServer::execute_(const HueCommand &cmd) {
 
 bool AlexaServer::canHandle(AsyncWebServerRequest *request) const {
   uint32_t number;
+  if (request->url() == (request->method() == HTTP_GET ? "/alexa.json" : "/alexa/name"))
+    return true;
   return hue_route(request->url().c_str(), number) != HueRoute::NONE;
 }
 
@@ -187,7 +201,41 @@ void AlexaServer::handleBody(AsyncWebServerRequest *request, uint8_t *data, size
     memcpy(static_cast<char *>(request->_tempObject) + index, data, len);
 }
 
+//   GET  /alexa.json   {"name"}
+//   POST /alexa/name   n=
+void AlexaServer::rename_(AsyncWebServerRequest *request) {
+  if (request->method() == HTTP_GET) {
+    std::string name;
+    {
+      LockGuard lock(this->mutex_);
+      name = this->state_.name;
+    }
+    request->send(200, "application/json", ("{\"name\":\"" + name + "\"}").c_str());
+    return;
+  }
+  const std::string name = request->arg("n").c_str();
+  if (!valid_name(name.c_str())) {
+    request->send(400, "text/plain", "Nome non valido");
+    return;
+  }
+  this->defer([this, name]() {
+    StoredName stored{};
+    strncpy(stored.text, name.c_str(), NAME_SIZE - 1);
+    {
+      LockGuard lock(this->mutex_);
+      this->state_.name = name;
+    }
+    this->name_pref_.save(&stored);
+    global_preferences->sync();
+  });
+  request->send(200, "text/plain", "ok");
+}
+
 void AlexaServer::handleRequest(AsyncWebServerRequest *request) {
+  if (request->url() == "/alexa.json" || request->url() == "/alexa/name") {
+    this->rename_(request);
+    return;
+  }
   uint32_t number = 0;
   const HueRoute route = hue_route(request->url().c_str(), number);
   if (route == HueRoute::REGISTER) {

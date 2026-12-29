@@ -28,6 +28,6 @@ It does not read screen colors and none of its code is here: **you do not need i
 
 ## Build requirements, not included
 
-[ESPHome](https://github.com/esphome/esphome) (C++ parts GPLv3, the rest MIT) and [LibreTiny](https://github.com/libretiny-eu/libretiny) (MIT). Anyone distributing a compiled BK7238 firmware must also follow ESPHome's GPLv3, including providing the source. Only sources are published here.
+[ESPHome](https://github.com/esphome/esphome) (C++ parts GPLv3, the rest MIT) and [LibreTiny](https://github.com/libretiny-eu/libretiny) (MIT). Anyone distributing a compiled BK7238 firmware must also follow ESPHome's GPLv3, including providing the source. The files in [Releases](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases) therefore come with the exact build sources and the license texts. They also contain radio libraries from Beken, the chip maker, which are only available precompiled through LibreTiny and have no overall license.
 
 The factory firmware belongs to the manufacturer and is not distributed here.

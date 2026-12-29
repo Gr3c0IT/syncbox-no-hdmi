@@ -11,6 +11,7 @@
 
 #include "frame_timing.h"
 #include "input_activity.h"
+#include "source_arbiter.h"
 #include "esp_update.h"
 #include "zone_map.h"
 
@@ -33,8 +34,11 @@
 #endif
 #include "esphome/components/socket/socket.h"
 #include "esphome/components/switch/switch.h"
+#include "esphome/components/syncbox_password/access_password.h"
 
 namespace esphome::hdmi_syncbox {
+
+using syncbox_password::AccessPassword;
 
 enum SyncBoxMode : uint8_t { MODE_LIGHT, MODE_VIDEO };
 enum Side : uint8_t { SIDE_LEFT = 0, SIDE_TOP = 1, SIDE_RIGHT = 2, SIDE_BOTTOM = 3 };
@@ -243,13 +247,7 @@ class SyncBox : public Component {
 #ifdef USE_SENSOR
   void set_hdmi_dropouts_sensor(sensor::Sensor *s) { this->hdmi_dropouts_sensor_ = s; }
 #endif
-#ifdef HDMI_SYNCBOX_WEB_UPDATE
-  void set_update_password(const char *password) { this->update_password_ = password; }
-#endif
-  void set_console(uint16_t port, const std::string &password) {
-    this->console_port_ = port;
-    this->console_password_ = password;
-  }
+  void set_console(uint16_t port) { this->console_port_ = port; }
 
  protected:
   void setup_zone_map_();
@@ -425,7 +423,6 @@ class SyncBox : public Component {
   EspUpdate esp_update_;
   std::unique_ptr<uint8_t[]> esp_block_;  // Kept after the first update: the web task may still be using it.
   bool esp_tunnel_{false};                // The update owns the console tunnel.
-  const char *update_password_{nullptr};
 #endif
   void console_close_(const char *why);
   uint8_t aux_raw_[24]{};              // ostatni stan z ESP32; pisze watek SPI
@@ -440,7 +437,6 @@ class SyncBox : public Component {
   bool reset_applied_{false};
   Ring con_up_, con_dn_;               // ESP32 -> klient (pisze watek SPI), klient -> ESP32 (pisze petla)
   uint16_t console_port_{0};
-  std::string console_password_;
   std::unique_ptr<socket::Socket> con_server_, con_client_;
   bool con_server_failed_{false}, con_authed_{false};
   uint32_t con_reset_ms_{0};
@@ -472,6 +468,9 @@ class SyncBox : public Component {
   SyncBoxMode mode_{MODE_LIGHT};
   AmbilightSource source_{AmbilightSource::MANUAL};
   UdpActivity raw_activity_;
+  SourceArbiter arbiter_;
+  bool network_wins_{false};
+  uint32_t hdmi_sample_ms_{0};
   std::unique_ptr<socket::Socket> raw_socket_;
   std::vector<uint8_t> raw_packet_, raw_rgb_;
   std::vector<float> aux_levels_;

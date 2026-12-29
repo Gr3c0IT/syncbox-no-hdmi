@@ -344,7 +344,7 @@ static const uint32_t SOURCE_LOST_FADE_US = 1000000;
 
 bool SyncBox::update_source_() {
   const auto next = select_ambilight_source(this->mode_ == MODE_VIDEO, this->signal_ && this->hdmi_target_ready_,
-                                             this->raw_activity_.active());
+                                             this->network_wins_);
   if (next == this->source_)
     return false;
 
@@ -572,7 +572,7 @@ void SyncBox::setup_zone_map_() {
   web_server_base::global_web_server_base->add_handler(new MapServer(this));  // NOLINT(cppcoreguidelines-owning-memory)
 #ifdef HDMI_SYNCBOX_WEB_UPDATE
   // NOLINTNEXTLINE(cppcoreguidelines-owning-memory)
-  web_server_base::global_web_server_base->add_handler(new UpdateServer(this, this->update_password_));
+  web_server_base::global_web_server_base->add_handler(new UpdateServer(this));
 #endif
 }
 
@@ -950,12 +950,19 @@ void SyncBox::loop() {
   bool received_hdmi_frame = false;
 #ifdef HDMI_SYNCBOX_VIDEO
   this->link_loop_();
-  const bool udp_active = this->raw_activity_.active();
-  if (this->skip_hdmi_ != udp_active) {
-    this->skip_hdmi_ = udp_active;
+  if (!this->raw_activity_.active())
+    this->arbiter_.network_lost();
+  else if (received_udp_frame)
+    this->arbiter_.network_frame(now, this->raw_rgb_.data(), this->raw_rgb_.size() / 3);
+  const bool udp_active = this->raw_activity_.active() && !(this->signal_ && this->arbiter_.prefers_hdmi());
+  if (this->network_wins_ != udp_active) {
+    this->network_wins_ = udp_active;
+    this->hdmi_sample_ms_ = now;
     this->hdmi_target_ready_ = false;
     this->hdmi_cadence_ = {};
   }
+  // While the network plays, look at a few HDMI frames per second to compare the two pictures.
+  this->skip_hdmi_ = udp_active && now - this->hdmi_sample_ms_ < SourceArbiter::SAMPLE_MS;
   const uint32_t captures = this->frames_total_;
   const bool spi_activity = captures != this->last_hdmi_count_;
   this->last_hdmi_count_ = captures;
@@ -963,13 +970,21 @@ void SyncBox::loop() {
   if (consumed_hdmi_frame && !udp_active) {
     received_hdmi_frame = this->process_frame_();
     this->hdmi_target_ready_ = received_hdmi_frame;
+  } else if (consumed_hdmi_frame && !this->skip_hdmi_) {
+    this->hdmi_sample_ms_ = now;
+    this->skip_hdmi_ = true;
+    if (this->source_ == AmbilightSource::UDP && this->process_frame_())
+      this->arbiter_.compare(now, this->udp_levels_.data(), this->hdmi_levels_.data(), this->seq_.size());
+    this->hdmi_cadence_ = {};
   }
   const bool sig = this->hdmi_activity_.update(now, spi_activity, true, this->signal_timeout_ms_);
   const bool signal_changed = sig != this->signal_;
   if (signal_changed) {
     this->signal_ = sig;
-    if (!sig)
+    if (!sig) {
       this->hdmi_cadence_ = {};
+      this->arbiter_.hdmi_lost();
+    }
     ESP_LOGD(TAG, "Signal from the video chip: %s", sig ? "present" : "none");
   }
 #ifdef USE_BINARY_SENSOR
@@ -980,6 +995,8 @@ void SyncBox::loop() {
     this->log_stats_();
   if (consumed_hdmi_frame)
     this->frame_ready_ = false;
+#else
+  this->network_wins_ = this->raw_activity_.active();
 #endif
   if (this->test_active_) {
     this->run_test_(now);
@@ -1276,8 +1293,7 @@ void SyncBox::console_loop_() {
       this->con_server_failed_ = true;
       return;
     }
-    ESP_LOGI(TAG, "ESP32 console: TCP port %u%s", this->console_port_,
-             this->console_password_.empty() ? " (NO PASSWORD)" : "");
+    ESP_LOGI(TAG, "ESP32 console: TCP port %u", this->console_port_);
   }
 #ifdef HDMI_SYNCBOX_WEB_UPDATE
   if (this->esp_update_.active() || this->esp_tunnel_) {
@@ -1295,7 +1311,7 @@ void SyncBox::console_loop_() {
     c->setsockopt(IPPROTO_TCP, TCP_NODELAY, &en, sizeof(en));
     c->setblocking(false);
     this->con_client_ = std::move(c);
-    this->con_authed_ = this->console_password_.empty();
+    this->con_authed_ = false;
     this->con_auth_buf_.clear();
     this->con_up_.drop_all();
     this->tun_resetting_ = true;  // obie strony tunelu zaczynaja od zera
@@ -1339,7 +1355,8 @@ void SyncBox::console_loop_() {
         if (this->con_authed_) {
           this->con_dn_.write(buf + i, 1);
         } else if (buf[i] == '\n') {
-          if (this->con_auth_buf_ == this->console_password_) {
+          AccessPassword::Text password;
+          if (AccessPassword::copy(password) && this->con_auth_buf_ == password) {
             this->con_authed_ = true;
           } else {
             this->con_client_->write("ERR password\n", 13);

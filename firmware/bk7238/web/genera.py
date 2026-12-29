@@ -15,7 +15,7 @@ here = Path(__file__).resolve().parent
 code = here.parent / "components/hdmi_syncbox"
 SAME = {"Sync Box", "Ambilight", "Home", "…", "‹", "›", "."}  # Uguali in ogni lingua.
 # Messaggi che la pagina riceve dalla box.
-FROM_BOX = {"home": ["profiles.cpp"], "mappa": [], "aggiorna": ["update_server.cpp", "esp_update.h", "hdmi_syncbox.cpp"]}
+FROM_BOX = {"home": ["profiles.cpp", "alexa_server.cpp"], "mappa": [], "aggiorna": ["update_server.cpp", "esp_update.h", "hdmi_syncbox.cpp"]}
 STRING = r"'((?:[^'\\]|\\.)*)'"
 
 

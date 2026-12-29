@@ -18,7 +18,9 @@ Custom firmware and a TV-side sender for the **LSC Smart Connect HDMI Sync Box**
 - **No root** on the TV.
 - **Everything runs locally**: phone-friendly web page, light profiles, zone map and browser updates.
 
-**Protected video gives no colors.** If the TV or an app blocks screen reading, the strip gets nothing. This project does not bypass that protection.
+**When the TV reads the screen, protected video gives no colors.** If the TV or an app blocks screen reading, the strip gets nothing, and this project does not bypass that.
+
+The box's own **HDMI input still works** too, as an option for a single source: see [Fire Stick](docs/en/fire-stick.md#two-ways-to-connect-it).
 
 ## Compatibility
 
@@ -31,12 +33,13 @@ Custom firmware and a TV-side sender for the **LSC Smart Connect HDMI Sync Box**
 | Xbox Series X on the TV, 4K120 | ✅ about 60 color updates per second |
 | YouTube and Rakuten TV on the TV | ✅ works |
 | Fire Stick 4K Max with VLC | ✅ works through the optional Fire Stick app |
-| Prime Video | ⚠️ menus only, no colors in protected movies |
+| Prime Video on a Fire Stick plugged into the TV | ⚠️ menus only, no colors in protected movies |
+| Prime Video on a Fire Stick [plugged into the box](docs/en/fire-stick.md#two-ways-to-connect-it), 4K60 | ✅ about 60 updates per second, without the app |
 | Netflix and DAZN on the TV | ❔ not tested |
 | Alexa | ✅ a real Echo finds the "Striscia" (strip) device and controls it. You can [change its name](docs/en/rgbw.md#alexa) |
 | RGBW strip | 🧪 experimental, never tested on a real strip |
 
-The RGB firmware **v0.9** is installed and tested on a real box. These sources are **v0.9.2**, which adds English pages, simpler Alexa brightness, a configurable number of LEDs and a warning if you pick the firmware for the wrong strip. Those additions have only been tested on a computer. Full list: [test log](docs/en/test-log.md).
+The RGB firmware **v0.10.0**, the one in these sources, is installed and tested on a real box. Since v0.9 it adds automatic switching between Wi-Fi colors and HDMI, English pages, simpler Alexa brightness, a password you choose on first start, a configurable number of LEDs and a warning if you pick the firmware for the wrong strip. Not tried on the box yet: password reset from the button, a different number of LEDs and the wrong-strip warning. Full list: [test log](docs/en/test-log.md).
 
 **Being an Android TV is not enough.** See [which TVs can work](docs/en/compatibility.md) and run the read-only check before you buy or open anything.
 
@@ -72,19 +75,19 @@ Real pages, captured against a simulated box. They are in English and Italian an
 | File | `hdmi_syncbox.yaml` | `hdmi_syncbox_rgbw.yaml` |
 | Strip | the original one, 28 zones | SK6812 RGBW, 12 V, 60 LEDs/m, 155 LEDs |
 | Power | the box's own supply | **separate 12 V supply** for the strip, about 5 A (estimate for 2.6 m) |
-| Status | v0.9 installed and tested; v0.9.2 additions tested on a computer only | compiles, **never tested on a real strip** |
+| Status | v0.10.0 installed and tested on a real box | compiles, **never tested on a real strip** |
 
 Both files are in `firmware/bk7238/`. They are not interchangeable. Read the [RGBW guide](docs/en/rgbw.md) before wiring anything: it covers the supply, the connector and other strip lengths.
 
 ## Install
 
 1. [Back up both chips](docs/en/backup.md). **Without a backup there is no way back to the factory firmware.**
-2. [Build and flash the box](docs/en/install.md).
+2. Download the ready-made files from [Releases](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases), or build your own, and [flash the box](docs/en/install.md).
 3. [Set up the TV](docs/en/tv.md).
 4. Align the strip at `http://BOX-IP/mappa`.
 5. Optional: [install the Fire Stick app](docs/en/fire-stick.md).
 
-There are no prebuilt Wi-Fi module images, because each one contains its builder's passwords. Factory dumps are not provided either: they belong to the manufacturer and hold data unique to each box.
+Ready-made files contain no passwords: you choose your own on first start. Factory dumps are not provided: they belong to the manufacturer and hold data unique to each box.
 
 ## How it compares
 

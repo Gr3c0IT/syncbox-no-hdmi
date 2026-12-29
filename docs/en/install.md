@@ -8,48 +8,46 @@ This procedure has been tested on **one box only**, with v0.1. Run the commands 
 
 | Chip | What gets written | Address | What stays |
 |---|---|---|---|
-| BK7238 | firmware built from these sources | 0x11000 | Tuya bootloader, radio calibration and address |
+| BK7238 | this project's firmware | 0x11000 | Tuya bootloader, radio calibration and address |
 | ESP32 | matiserv v14.7 | 0x0 | nothing |
 
 The LSC app and its voice commands stop working until you restore your backup.
 
 Do not install OpenBeken: it would replace the Tuya bootloader, which this version needs for Wi-Fi updates. Vevsvevs also describes a first install over Wi-Fi without opening the box. We have not tried it, and it does not let you make a backup first.
 
-## 1. Build the BK7238 firmware
+## 1. Get the BK7238 firmware
 
-```bash
-cp firmware/bk7238/secrets.example.yaml firmware/bk7238/secrets.yaml
-```
+**Ready-made:** download `syncbox-0.10.0-rgb-cavo-0x11000.bin` ("cavo" means cable) from [Releases](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases) and check it against `SHA256SUMS`. It contains no Wi-Fi network and no password: you choose both on first start.
 
-In `secrets.yaml`, replace each `cambiami` with your own password of at least 8 characters. Your home Wi-Fi does not go here: you enter it from your phone on first start.
-
-To give the strip an English name for Alexa, change `alexa_name` in `firmware/bk7238/hdmi_syncbox.yaml`, for example to "TV lights".
-
-For the first flash, set `log_baud: "115200"` in `firmware/bk7238/hdmi_syncbox.yaml`, then:
+**Built by you:**
 
 ```bash
 esphome compile firmware/bk7238/hdmi_syncbox.yaml
 B=firmware/bk7238/.esphome/build/hdmi-syncbox/.pioenvs/hdmi-syncbox
-cp $B/image_bk7238_app.0x011000.crc banco_0x11000.bin
+cp $B/image_bk7238_app.0x011000.crc syncbox-0.10.0-rgb-cavo-0x11000.bin
 ```
 
-These commands are for the original strip. The experimental RGBW firmware uses `hdmi_syncbox_rgbw.yaml` and a strip with a [separate supply](rgbw.md). Install and test the RGB firmware first.
+We used ESPHome 2026.12.2 and LibreTiny 1.14.0. Both files are for the original strip. The experimental RGBW firmware uses the `rgbw` files and a strip with a [separate supply](rgbw.md). Install and test the RGB firmware first.
 
-We used ESPHome 2026.12.2 and LibreTiny 1.14.0. **Compiled files contain your passwords: do not publish them.**
+**Never write this file at address 0x0:** it has no bootloader and would erase the Tuya one. The script below uses the right address.
 
 ## 2. Flash the BK7238
 
 Same wiring as the backup, 3V3 not connected.
 
 ```bash
-python strumenti/bk7238.py scrivi backup/bk7238-1.bin banco_0x11000.bin -p /dev/ttyUSB0
+python strumenti/bk7238.py scrivi backup/bk7238-1.bin syncbox-0.10.0-rgb-cavo-0x11000.bin -p /dev/ttyUSB0
 ```
 
 1. Type `SCRIVI` (write) when asked.
 2. While it waits, short CEN to GND for a moment, or unplug and replug the supply.
 3. It must end with `VERIFICA OK` (verified). If it is interrupted, run the same command again and it resumes.
 
-On your phone, join the `hdmi-syncbox-fallback` network with the `syncbox_fallback_password` you chose. Open `http://192.168.4.1`, enter your 2.4 GHz Wi-Fi and find the box's address in your router.
+### First start
+
+1. On your phone, join the open network `hdmi-syncbox-fallback`. Open `http://192.168.4.1` and enter your 2.4 GHz home Wi-Fi.
+2. Find the box's address in your router and open `http://BOX-IP/aggiorna`.
+3. **Choose a password right away**, 8 to 63 characters. It protects updates, the ESP32 console and the box's own network. Until you do, updates are refused, but anyone on the same network could choose it before you.
 
 **Stop** if neither the network nor the page appears within two minutes, and restore the backup.
 
@@ -67,18 +65,17 @@ Expected: `Hash of data verified`. Restart without pressing 5S1.
 
 ## 4. Test updates before closing the box
 
-Set `log_baud: "0"` again, rebuild and create the zip:
+Download `aggiornamento-0.10.0-rgb.zip` ("aggiornamento" means update) from the same release and do not extract it. If you built the firmware yourself, create the zip:
 
 ```bash
-esphome compile firmware/bk7238/hdmi_syncbox.yaml
 cp $B/firmware.uf2 rgb.uf2
-python firmware/bk7238/crea_zip.py aggiornamento.zip rgb.uf2=0.9.2-rgb firmware/esp32/syncbox_esp32_v14.7_app_0x20000.bin=14.7
+python firmware/bk7238/crea_zip.py aggiornamento.zip rgb.uf2=0.10.0-rgb firmware/esp32/syncbox_esp32_v14.7_app_0x20000.bin=14.7
 ```
 
-Open `http://BOX-IP/aggiorna`, pick the zip and enter `syncbox_ota_password`. Do not cut power or close the page until it reports the result. Updating the ESP32 from this page has not been tested on a real box yet. From a terminal it has:
+Open `http://BOX-IP/aggiorna`, pick the zip and enter your password. Do not cut power or close the page until it reports the result. Updating the ESP32 from this page has not been tested on a real box yet. From a terminal it has:
 
 ```bash
-export SYNCBOX_CONSOLE_PASSWORD=YOUR_CONSOLE_PASSWORD
+export SYNCBOX_CONSOLE_PASSWORD=YOUR_PASSWORD
 python firmware/esp32/esp32_upload.py tcp://BOX-IP:2323 firmware/esp32/syncbox_esp32_v14.7_app_0x20000.bin
 ```
 
@@ -104,6 +101,8 @@ With **Ambilight** on, colors move along the strip. Then [set up the TV](tv.md).
 
 The ESP32 has a previous version only after its first Wi-Fi update. Until then the second partition is empty.
 
+**Forgotten password:** hold the button on the box for 6 seconds, release it, then choose a new one at `/aggiorna`. Holding it for 10 seconds erases everything, Wi-Fi included.
+
 ## Restore the factory firmware
 
 You need your own backup. The two restores are independent, and **we have not run them on a real box yet**. Type `RIPRISTINA` (restore) when asked.
@@ -115,4 +114,4 @@ esptool --chip esp32 -p /dev/ttyUSB0 -b 115200 --before no-reset --after no-rese
 
 ## Security
 
-The Home and Map pages have no password, so anyone on your home network can change the lights. Updates do ask for one. Never expose the box to the internet.
+The Home and Map pages have no password, so anyone on your home network can change the lights. Updates do ask for one, and it crosses your network unencrypted once, when you save it. Never expose the box to the internet.

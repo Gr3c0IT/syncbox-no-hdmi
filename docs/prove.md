@@ -19,6 +19,7 @@ Stato al 29/12/2026. Tutte su una sola box, un TCL 55C7K, una Xbox Series X e un
 | Riavvio completo del TCL | la striscia riparte senza PC |
 | Fire Stick con VLC | colori presenti, app avviata da sola |
 | Firmware v0.10.0: film di Prime con l'app Colori LED aperta, passaggio alla Xbox e ritorno | la box cambia sorgente da sola |
+| Firmware v0.10.1: accensione da Alexa a TV spenta e ritorno ad Ambilight | funziona |
 | Firmware v0.10.0: password, riavvio dalla spina, Alexa, profili, mappa, spegnimento con la TV | funzionano |
 | Fire Stick nell'ingresso HDMI della box, firmware v0.9.3, film di Prime Video in 4K60, senza app | colori presenti, circa 60 al secondo |
 | Bande nere con Rakuten TV sul TCL | stabili |
@@ -35,7 +36,7 @@ Stato al 29/12/2026. Tutte su una sola box, un TCL 55C7K, una Xbox Series X e un
 ## Da provare
 
 - altre TV e altri processori;
-- accensione da Alexa, home e pulsante a TV spenta con la v0.10.1, provata solo al PC;
+- tempi della v0.10.1 sulla box, misurati solo al PC;
 - prima scrittura via cavo del file già pronto 0.10.1 (lo stesso formato è stato usato con la v0.1);
 - recupero della password dal pulsante, pagine in inglese sulla box, luminosità Alexa dall'1 %, avviso sul tipo di firmware e numero di LED diverso da 28;
 - aggiornamento dell'ESP32 dalla pagina `/aggiorna`;

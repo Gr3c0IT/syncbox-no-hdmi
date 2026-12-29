@@ -6,7 +6,7 @@ Two separate firmware builds for the box's BK7238 module, from the same sources:
 
 | File | Strip | Status |
 |---|---|---|
-| `hdmi_syncbox.yaml` (RGB) | the original one, 28 zones, powered by the box | v0.10.0 is installed and tested on a real box, Alexa included |
+| `hdmi_syncbox.yaml` (RGB) | the original one, 28 zones, powered by the box | v0.10.1 is installed and tested on a real box, Alexa included |
 | `hdmi_syncbox_rgbw.yaml` (RGBW) | addressable SK6812 RGBW, one chip per LED | **experimental: never tested on a box or on an RGBW strip** |
 
 Both have the same features. The RGBW build adds a "Striscia RGBW" group (use and brightness of the white LED, color order) and shows free memory.
@@ -52,7 +52,7 @@ Profile names are data: change them on the page, or under `profiles` in the YAML
 
 ## Alexa
 
-**With the TV off** the strip is dark and, after about 15 seconds without colors, it shows as off. "Turn on" gives a steady light in the last color you chose, warm white the first time. When the TV shows a picture, Ambilight comes back by itself. "Turn off" keeps it off until the next "turn on". The box page and the button work the same way. If a Fire Stick stays on in the box's HDMI input, the strip follows it instead. New in v0.10.1, tested on a computer only.
+**With the TV off** the strip is dark and, after about 15 seconds without colors, it shows as off. "Turn on" gives a steady light in the last color you chose, warm white the first time. When the TV shows a picture, Ambilight comes back by itself. "Turn off" keeps it off until the next "turn on". The box page and the button work the same way. If a Fire Stick stays on in the box's HDMI input, the strip follows it instead. New in v0.10.1.
 
 The box appears as a Philips Hue bridge with a single device, without accounts or skills: on and off, brightness from 1% to 100% and color. "Turn on" always goes back to Ambilight.
 

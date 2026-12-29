@@ -21,6 +21,7 @@ As of 29 December 2026. All tests used one box, one TCL 55C7K, one Xbox Series X
 | Full TV restart | strip resumes without a computer |
 | Fire Stick with VLC | colors shown, app starts by itself |
 | Firmware v0.10.0: Prime Video movie with the Colori LED app open, switch to the Xbox and back | the box changes source by itself |
+| Firmware v0.10.1: turning on from Alexa with the TV off, then back to Ambilight | working |
 | Firmware v0.10.0: password, power cycle, Alexa, profiles, zone map, turning off with the TV | working |
 | Fire Stick in the box's HDMI input, firmware v0.9.3, Prime Video movie at 4K60, no app | colors shown, about 60 updates/s |
 | Black bars with Rakuten TV on the TCL | stable |
@@ -37,7 +38,7 @@ As of 29 December 2026. All tests used one box, one TCL 55C7K, one Xbox Series X
 ## Not tested yet
 
 - other TVs and processors;
-- turning on from Alexa, the box page and the button with the TV off in v0.10.1, tested on a computer only;
+- v0.10.1 timings on the box, measured on a computer only;
 - first flash by cable of the ready-made 0.10.1 file (the same format was used with v0.1);
 - password reset from the button, English pages on the box, Alexa brightness from 1%, firmware type warning and a number of LEDs other than 28;
 - ESP32 update from the `/aggiorna` page;

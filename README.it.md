@@ -74,7 +74,7 @@ Prima di comprare o aprire qualcosa, leggere [quali TV possono funzionare](docs/
 | Non provato o incerto | Stato |
 |---|---|
 | Altri modelli di TV | nessuna prova nostra: vedi [compatibilità](docs/compatibilita.md) |
-| Novità della **v0.10.1**, quella di questi sorgenti: accensione da Alexa, home e pulsante anche a TV spenta | provata al PC, controlli sulla box da registrare |
+| Novità della **v0.10.1**, quella di questi sorgenti: accensione da Alexa, home e pulsante anche a TV spenta | provata su una box vera |
 | Novità della v0.10.0: scelta automatica tra i colori via Wi-Fi e l'HDMI della box | provata su una box vera con Prime Video e Xbox |
 | Password scelta al primo avvio, riavvio dalla spina, profili, mappa, Alexa | provati su una box vera con la v0.10.0 |
 | Recupero della password dal pulsante, numero di LED diverso, avviso se si sceglie il firmware per l'altra striscia | provati solo al PC |
@@ -147,7 +147,7 @@ Il modulo Wi-Fi ha due firmware distinti. Si sceglie in base alla striscia e non
 | Striscia | quella originale, 28 zone | SK6812 RGBW a 12 V, 60 LED/m, controllabile LED per LED |
 | Zone | 7 a sinistra, 14 sopra, 7 a destra | 155 LED: 41 a sinistra, 73 sopra, 41 a destra |
 | Alimentazione | alimentatore della box | **alimentatore separato** a 12 V per la striscia, circa 5 A (stima per 2,6 m) |
-| Stato | v0.10.0 provata su una box vera; novità della v0.10.1 solo al PC | compila, **mai provato su una striscia vera** |
+| Stato | v0.10.1 installata e provata su una box vera | compila, **mai provato su una striscia vera** |
 
 Con la RGBW il bianco viene calcolato dalla box e il numero di LED va adattato nel file. Alla box si collegano solo dati e massa: i 12 V arrivano dall'alimentatore separato. Prima di collegare qualcosa leggere la [guida RGBW](docs/rgbw.md).
 

@@ -6,7 +6,7 @@ Due firmware separati per il modulo BK7238 della box, compilati dagli stessi sor
 
 | File | Striscia | Stato |
 |---|---|---|
-| `hdmi_syncbox.yaml` (RGB) | quella originale, 28 zone, alimentata dalla box | la v0.10.0 è installata e provata su una box vera, Alexa compresa |
+| `hdmi_syncbox.yaml` (RGB) | quella originale, 28 zone, alimentata dalla box | la v0.10.1 è installata e provata su una box vera, Alexa compresa |
 | `hdmi_syncbox_rgbw.yaml` (RGBW) | SK6812 RGBW indirizzabile, un chip per LED | **sperimentale: mai provato su una box né su una striscia RGBW** |
 
 Le funzioni sono le stesse: home, mappa, profili, effetti, Alexa e aggiornamento dal browser. La versione RGBW aggiunge il gruppo "Striscia RGBW" (uso e luminosità del LED bianco, ordine dei colori) e la memoria libera.
@@ -50,7 +50,7 @@ I nomi dei profili sono dati: si cambiano dalla pagina, oppure in `profiles` nel
 
 ## Alexa
 
-**A TV spenta** la striscia è al buio e, dopo circa 15 secondi senza colori, risulta spenta. "Accendi" dà una luce fissa con l'ultimo colore scelto, bianco caldo la prima volta. Quando la TV manda un'immagine, Ambilight torna da solo. "Spegni" la tiene spenta fino al prossimo "accendi". Vale anche per la home e il pulsante della box. Se una Fire Stick resta accesa nell'HDMI della box, la striscia segue quella. Dalla v0.10.1, provato solo al PC.
+**A TV spenta** la striscia è al buio e, dopo circa 15 secondi senza colori, risulta spenta. "Accendi" dà una luce fissa con l'ultimo colore scelto, bianco caldo la prima volta. Quando la TV manda un'immagine, Ambilight torna da solo. "Spegni" la tiene spenta fino al prossimo "accendi". Vale anche per la home e il pulsante della box. Se una Fire Stick resta accesa nell'HDMI della box, la striscia segue quella. Dalla v0.10.1.
 
 La box si presenta come un ponte Philips Hue con un solo dispositivo, senza account né skill: acceso, luminosità dall'1 % al 100 % e colore. "Accendi" porta sempre ad Ambilight.
 Il nome predefinito è "Striscia". Si cambia dalla home, sezione Sistema; poi bisogna chiedere ad Alexa di cercare di nuovo i dispositivi.

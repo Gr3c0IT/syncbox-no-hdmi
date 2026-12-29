@@ -42,11 +42,11 @@ Atteso: `attivo` e circa 60 fps. `tv.sh ferma` lo arresta, `tv.sh pulisci` togli
 
 ## 3. Avvio automatico
 
-**App già pronta:** scaricare `led-colors-tv-1.9.apk` dalle [release](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases), poi:
+**App già pronta:** scaricare `led-colors-tv-1.9.1.apk` dalle [release](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases), poi:
 
 ```bash
 adb connect IP-TV
-adb -s IP-TV:5555 install -r led-colors-tv-1.9.apk
+adb -s IP-TV:5555 install -r led-colors-tv-1.9.1.apk
 adb -s IP-TV:5555 shell appops set tv.fam.tcl AUTO_START allow
 ```
 
@@ -103,6 +103,21 @@ Sul TCL provato, il Debug USB apre la porta 5555 a tutta la rete di casa. Chiede
 Dettagli, prove e idee future: [effetti per i giochi](../docs/effetti.md).
 
 **Attenzione:** sono luci lampeggianti, da non usare in presenza di persone fotosensibili.
+
+## Un'altra app: Universal Ambient Light
+
+La box accetta anche i colori di [Universal Ambient Light](https://github.com/vasmarfas/universal-ambient-light) di vasmarfas. Abbiamo provato la versione 2.7.0 sul TCL 55C7K, con YouTube e una Xbox. Prima fermare Colori LED TV, poi impostare:
+
+| Voce | Valore |
+|---|---|
+| Uscita | UDP raw, indirizzo IP della box, porta 5568 |
+| Ordine dei colori | BRG |
+| LED | sinistra 7, alto 14, destra 7, in basso nessuno |
+| Angolo di partenza e verso | come è montata la striscia; sulla nostra, in basso a destra e in senso antiorario, vista di fronte |
+| Smoothing | spento |
+| Cattura | MTK, tramite ADB |
+
+Ha inviato circa 30 aggiornamenti al secondo. Non usa la mappa delle zone della box, e i giochi scuri sono risultati meno luminosi che con la nostra app.
 
 ## Licenza
 

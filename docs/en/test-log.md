@@ -25,6 +25,7 @@ As of 29 December 2026. All tests used one box, one TCL 55C7K, one Xbox Series X
 | Firmware v0.10.0: password, power cycle, Alexa, profiles, zone map, turning off with the TV | working |
 | Fire Stick in the box's HDMI input, firmware v0.9.3, Prime Video movie at 4K60, no app | colors shown, about 60 updates/s |
 | Black bars with Rakuten TV on the TCL | stable |
+| [Universal Ambient Light](https://github.com/vasmarfas/universal-ambient-light) 2.7.0 on the TCL sending to the box, YouTube and Xbox | 28-31 updates/s; 20 s on a still picture without losing the source |
 | Police lights in GTA VI | siren and slow red seen in play |
 
 ## Known limits
@@ -48,6 +49,8 @@ As of 29 December 2026. All tests used one box, one TCL 55C7K, one Xbox Series X
 - game effects of TCL app 1.9 with the console: the HDMI input filter has been checked on a computer only;
 - other sources and apps through the box's HDMI input, including Netflix and DAZN;
 - set-top boxes, YouTube HDR, Netflix and DAZN on the TV;
+- updating the TCL app from 1.9 to 1.9.1 on the TV;
+- Universal Ambient Light with Smoothing on: in a computer test a still picture could turn the strip off;
 - the RGBW strip.
 
 Automated tests are `tv/prova.py` and `tv/prova_effetti.py`. They need Linux, Python 3, `gcc` and Java.

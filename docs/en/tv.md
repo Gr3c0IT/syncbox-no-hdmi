@@ -32,11 +32,11 @@ Expected: `attivo` (running) and about 60 fps. `tv.sh ferma` stops it and `tv.sh
 
 ## 3. Start automatically
 
-**Ready-made app:** download `led-colors-tv-1.9.apk` from [Releases](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases), then:
+**Ready-made app:** download `led-colors-tv-1.9.1.apk` from [Releases](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases), then:
 
 ```bash
 adb connect TV-IP
-adb -s TV-IP:5555 install -r led-colors-tv-1.9.apk
+adb -s TV-IP:5555 install -r led-colors-tv-1.9.1.apk
 adb -s TV-IP:5555 shell appops set tv.fam.tcl AUTO_START allow
 ```
 
@@ -86,5 +86,22 @@ On the TCL we tested, USB debugging opens port 5555 to the whole home network. E
 For GTA VI, the police effect reads the wanted stars: red and blue while you are chased, slow red while they search. Explosion detection is still unreliable. Details: [game effects](game-effects.md).
 
 **Warning:** these effects flash the lights. Do not use them around photosensitive people.
+
+## Another app: Universal Ambient Light
+
+The box also accepts colors from [Universal Ambient Light](https://github.com/vasmarfas/universal-ambient-light) by vasmarfas. We tested version 2.7.0 on the TCL 55C7K, with YouTube and an Xbox. Stop Colori LED TV first, then set:
+
+| Setting | Value |
+|---|---|
+| Output | raw UDP, the box's IP address, port 5568 |
+| Color order | BRG |
+| LEDs | left 7, top 14, right 7, bottom none |
+| Start corner and direction | as your strip is mounted; on ours, bottom right and counterclockwise, seen from the front |
+| Smoothing | off |
+| Capture | MTK, over ADB |
+
+It sent about 30 updates per second. It does not use the box's zone map, and dark games looked dimmer than with our app.
+
+## License
 
 `tvambi.c`, and therefore `tvambi-arm` and the TCL app that contains it, contain code from Universal Ambient Light, used with its author's permission and for noncommercial purposes only. The texts in [tv/licenze/](../../tv/licenze/UAL-permission-syncbox-no-hdmi.md) must stay with every copy: see [credits](credits.md#universal-ambient-light).

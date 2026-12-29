@@ -13,6 +13,8 @@ As of 29 December 2026. All tests used one box, one TCL 55C7K, one Xbox Series X
 | First ESP32 v14.7 flash by cable | hash verified |
 | BK7238 update over Wi-Fi | about 10 s, also from an iPhone |
 | ESP32 update over Wi-Fi from a terminal | about 15 s |
+| RGB firmware v0.9 on the box | installed and tested |
+| Alexa with a real Echo | finds "Striscia" (strip) and controls it |
 | BK7238 upload cut halfway | previous version kept |
 | Xbox at 4K 120 Hz, plugged into the TV | about 60 updates/s, smooth and in time by eye |
 | Strip turns on and off with the TV | confirmed |
@@ -32,7 +34,8 @@ As of 29 December 2026. All tests used one box, one TCL 55C7K, one Xbox Series X
 ## Not tested yet
 
 - other TVs and processors;
-- v0.9.1 on the box, and Alexa with a real Echo;
+- what is new in v0.9.1 on the box: firmware type warning and configurable number of LEDs;
+- profiles called through Alexa routines;
 - profiles on the box;
 - ESP32 update from the `/aggiorna` page;
 - full restore of the factory firmware;

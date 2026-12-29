@@ -33,10 +33,10 @@ Custom firmware and a TV-side sender for the **LSC Smart Connect HDMI Sync Box**
 | Fire Stick 4K Max with VLC | ✅ works through the optional Fire Stick app |
 | Prime Video | ⚠️ menus only, no colors in protected movies |
 | Netflix and DAZN on the TV | ❔ not tested |
-| Alexa | ❔ written, never tested with a real Echo |
+| Alexa | ✅ a real Echo finds the "Striscia" (strip) device and controls it; profile routines not tested |
 | RGBW strip | 🧪 experimental, never tested on a real strip |
 
-Firmware **v0.8** is in daily use. These sources are **v0.9.1**: they compile, but have only been tested on a computer so far. Full list: [test log](docs/en/test-log.md).
+The RGB firmware **v0.9** is installed and tested on a real box. These sources are **v0.9.1**, which adds a warning if you pick the firmware for the wrong strip and a configurable number of LEDs. Those additions have only been tested on a computer. Full list: [test log](docs/en/test-log.md).
 
 **Being an Android TV is not enough.** See [which TVs can work](docs/en/compatibility.md) and run the read-only check before you buy or open anything.
 
@@ -66,7 +66,7 @@ Real pages, captured against a simulated box. The interface is in Italian.
 | File | `hdmi_syncbox.yaml` | `hdmi_syncbox_rgbw.yaml` |
 | Strip | the original one, 28 zones | SK6812 RGBW, 12 V, 60 LEDs/m, 155 LEDs |
 | Power | the box's own supply | **separate 12 V supply** for the strip, about 5 A (estimate for 2.6 m) |
-| Status | v0.8 in use, v0.9.1 not installed yet | compiles, **never tested on a real strip** |
+| Status | v0.9 installed and tested; v0.9.1 additions tested on a computer only | compiles, **never tested on a real strip** |
 
 Both files are in `firmware/bk7238/`. They are not interchangeable. Read the [RGBW guide](docs/en/rgbw.md) before wiring anything: it covers the supply, the connector and other strip lengths.
 

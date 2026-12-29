@@ -6,7 +6,7 @@ Two separate firmware builds for the box's BK7238 module, from the same sources:
 
 | File | Strip | Status |
 |---|---|---|
-| `hdmi_syncbox.yaml` (RGB) | the original one, 28 zones, powered by the box | v0.8 is in use on a real box; what is new in 0.9 and 0.9.1 has only been tested on a computer |
+| `hdmi_syncbox.yaml` (RGB) | the original one, 28 zones, powered by the box | v0.9 is installed and tested on a real box; what is new in 0.9.1 has only been tested on a computer |
 | `hdmi_syncbox_rgbw.yaml` (RGBW) | addressable SK6812 RGBW, one chip per LED | **experimental: never tested on a box or on an RGBW strip** |
 
 Both have the same features. The RGBW build adds a "Striscia RGBW" group (use and brightness of the white LED, color order) and shows free memory.

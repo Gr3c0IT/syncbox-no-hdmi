@@ -11,6 +11,8 @@ Stato al 29/12/2026. Tutte su una sola box, un TCL 55C7K, una Xbox Series X e un
 | Prima scrittura dell'ESP32 v14.7 via cavo | impronta verificata |
 | Aggiornamento Wi-Fi del BK7238 | circa 10 s, anche da iPhone |
 | Aggiornamento Wi-Fi dell'ESP32 da terminale | circa 15 s |
+| Firmware RGB v0.9 sulla box | installato e provato |
+| Alexa con un Echo vero | trova "Striscia" e la comanda |
 | Invio al BK7238 interrotto a metà | resta la versione precedente |
 | Xbox 4K a 120 Hz collegata alla TV | circa 60 invii/s, fluida e in tempo a occhio |
 | Striscia accesa e spenta con la TV | confermato |
@@ -30,7 +32,8 @@ Stato al 29/12/2026. Tutte su una sola box, un TCL 55C7K, una Xbox Series X e un
 ## Da provare
 
 - altre TV e altri processori;
-- v0.9.1 sulla box e Alexa con un Echo vero;
+- novità della v0.9.1 sulla box: avviso sul tipo di firmware e numero di LED configurabile;
+- profili richiamati con le routine Alexa;
 - profili sulla box;
 - aggiornamento dell'ESP32 dalla pagina `/aggiorna`;
 - ripristino completo del firmware originale;

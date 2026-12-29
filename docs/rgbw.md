@@ -6,7 +6,7 @@ Due firmware separati per il modulo BK7238 della box, compilati dagli stessi sor
 
 | File | Striscia | Stato |
 |---|---|---|
-| `hdmi_syncbox.yaml` (RGB) | quella originale, 28 zone, alimentata dalla box | la v0.8 è in uso su una box vera; le novità della 0.9 e della 0.9.1 sono provate solo al PC |
+| `hdmi_syncbox.yaml` (RGB) | quella originale, 28 zone, alimentata dalla box | la v0.9 è installata e provata su una box vera; le novità della 0.9.1 sono provate solo al PC |
 | `hdmi_syncbox_rgbw.yaml` (RGBW) | SK6812 RGBW indirizzabile, un chip per LED | **sperimentale: mai provato su una box né su una striscia RGBW** |
 
 Le funzioni sono le stesse: home, mappa, profili, effetti, Alexa e aggiornamento dal browser. La versione RGBW aggiunge il gruppo "Striscia RGBW" (uso e luminosità del LED bianco, ordine dei colori) e la memoria libera.

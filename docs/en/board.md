@@ -8,6 +8,8 @@ Taken from photos, the serial log and measurements of one box.
 
 *Front side, joined from four microscope photos. The lower right edge was outside the shots, so 6J2 is only partly visible. The module's serial number and QR code are covered.*
 
+**The LED strip output has the shape of a USB port but carries 12 V: never plug a computer, phone or USB stick into it.** Its four contacts, left to right in this photo: switched +12 V, 12 V enable, data, GND. Details are [below](#strip).
+
 - PCB `A4E32MGS02KR_V5`, dated 2022-08-21
 - ESP32-D0WD-V3 with 4 MB flash
 - BK7238 on a T1-U-HL Wi-Fi module, Puya P25Q16HBK 2 MB flash
@@ -32,7 +34,7 @@ The MX9291 is on the back of the board; the others are on the front.
 
 The original strip has 28 zones (7 left, 14 top, 7 right), SM16703/WS2811 type.
 
-**The USB-shaped output is not USB. Never plug a USB device into it.** With HDMI on the left and H4 on the right, counting **from the right**:
+**The strip output uses a USB-shaped connector, but it is not a USB port: it carries 12 V. Never plug a USB device into it.** With HDMI on the left and H4 on the right, counting **from the right**:
 
 | Pin | Function | Measured |
 |---|---|---|

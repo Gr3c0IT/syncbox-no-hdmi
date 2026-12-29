@@ -63,6 +63,8 @@ Real pages, captured against a simulated box. They are in English and Italian an
 
 *Real board, joined from four microscope photos. The module's serial number and QR code are covered. Chip close-ups and pinouts are in the [board notes](docs/en/board.md).*
 
+**The LED strip output has the shape of a USB port but carries 12 V: never plug a computer, phone or USB stick into it.** Its four contacts, left to right in this photo: switched +12 V, 12 V enable, data, GND.
+
 ## Two firmware builds
 
 | | RGB | RGBW, **experimental** |

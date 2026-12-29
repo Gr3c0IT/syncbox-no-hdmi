@@ -42,6 +42,8 @@ Le schermate vengono dalle pagine della box, aperte con una box simulata.
 
 *Scheda vera, unita da quattro foto al microscopio. Numero di serie e codice QR del modulo sono coperti. Primi piani dei chip e piedinature sono nella [pagina della scheda](docs/scheda.md).*
 
+**L'uscita della striscia LED ha la forma di una porta USB ma porta 12 V: non collegarci mai PC, telefoni o chiavette.** I suoi quattro contatti, da sinistra a destra in questa foto: +12 V comandati, consenso ai 12 V, dati, GND.
+
 ## Quali TV
 
 **Essere una Android TV non basta**: servono il servizio di cattura MediaTek, la libreria trovata sul TCL e un firmware che li conceda al Debug USB.

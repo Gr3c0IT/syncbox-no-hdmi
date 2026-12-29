@@ -6,6 +6,8 @@ Fonti: foto del 27/12/2026, log seriale ed esptool del 28/12/2026.
 
 *Lato componenti, unito da quattro foto al microscopio. Il bordo in basso a destra era fuori dalle inquadrature, quindi 6J2 si vede solo in parte. Numero di serie e codice QR del modulo sono coperti.*
 
+**L'uscita della striscia LED ha la forma di una porta USB ma porta 12 V: non collegarci mai PC, telefoni o chiavette.** I suoi quattro contatti, da sinistra a destra in questa foto: +12 V comandati, consenso ai 12 V, dati, GND.
+
 ## Componenti
 
 - PCB `A4E32MGS02KR_V5`, 2022-08-21
@@ -51,7 +53,7 @@ Le piste verso 5J2 non sono ancora state misurate.
 - Originale: 28 zone (7 sinistra, 14 sopra, 7 destra), SM16703/WS2811.
 - Montaggio, vista di fronte: parte in basso a destra, sale, va a sinistra, scende. Le due estremità girano sul lato basso.
 
-### Uscita a forma di USB: **non è USB**, non collegarla mai a un dispositivo USB
+### Uscita della striscia: connettore a forma di USB, ma con 12 V. Mai collegarci dispositivi USB
 
 HDMI a sinistra e H4 a destra, contando **da destra**:
 

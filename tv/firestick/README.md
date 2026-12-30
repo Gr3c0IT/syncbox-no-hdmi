@@ -7,7 +7,7 @@
 | Collegamento | direttamente alla TV | ingresso HDMI della box, uscita della box verso la TV |
 | Chi legge i colori | l'app sulla Fire Stick | la box, come fa di fabbrica |
 | Film protetti | nessun colore | Prime Video in 4K60: colori presenti, circa 60 al secondo |
-| Provato | VLC | solo Prime Video; Netflix e DAZN no |
+| Provato | VLC | solo Prime Video; Netflix e DAZN non provato ancora |
 
 Con la Fire Stick collegata alla box l'app non serve: con un film protetto manda nero. Dalla v0.10.0 può restare aperta, perché la box passa da sola all'HDMI (provato con Prime Video). Con le versioni precedenti va fermata, spegnendo anche il suo avvio automatico. Le altre sorgenti, come la console, restano collegate alla TV.
 

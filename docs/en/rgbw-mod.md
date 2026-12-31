@@ -4,9 +4,9 @@
 
 This mod brings everything an SK6812 RGBW strip needs out of the box on a single cable: fused +12 V, ground and data. You no longer need a second power supply. The original output stays where it is, and no component on the board is replaced.
 
-<img src="../immagini/modifica-rgbw/steps-en.webp" width="560" alt="Animation on a real photo of the board. One at a time it lights up the ground wire to pad C, the +12 V wire through the fuse to pad A, and the data wire through the resistor to pin 2">
+<img src="../immagini/modifica-rgbw/steps-en.webp" width="560" alt="Animation on a real photo of the board. One at a time it lights up the ground wire to pad C, the +12 V wire through the fuse to pad A, and the data wire through the resistor. Then the board turns over and the data wire reaches pin 2 of the LED output, on the front">
 
-*Animation drawn over a real photo of our board.*
+*Animation drawn over real photos of our board. On the front the pin is the right one, but the wire's path is approximate. The gray box covers the serial number; the dark green edge is an area the photos do not show.*
 
 ## Where we are
 

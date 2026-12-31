@@ -4,9 +4,9 @@
 
 Questa modifica porta fuori dalla box, con un solo cavo, tutto ciò che serve a una striscia SK6812 RGBW: +12 V protetti da fusibile, massa e dati. Il secondo alimentatore non serve più. L'uscita originale resta al suo posto e sulla scheda non si sostituisce nessun componente.
 
-<img src="immagini/modifica-rgbw/steps-it.webp" width="560" alt="Animazione sulla foto vera della scheda: si accendono uno alla volta il filo di massa verso la piazzola C, il +12 V che passa dal fusibile e arriva alla piazzola A, e il filo dati che passa dalla resistenza e arriva al pin 2">
+<img src="immagini/modifica-rgbw/steps-it.webp" width="560" alt="Animazione sulla foto vera della scheda: si accendono uno alla volta il filo di massa verso la piazzola C, il +12 V che passa dal fusibile e arriva alla piazzola A, e il filo dati che passa dalla resistenza. Poi la scheda si gira e il filo dati arriva al pin 2 dell'uscita LED, sul fronte">
 
-*Animazione disegnata su una foto vera della nostra scheda.*
+*Animazione disegnata sulle foto vere della nostra scheda. Sul fronte il pin è quello giusto, ma il percorso del filo è indicativo. Il riquadro grigio copre il numero di serie; il bordo verde scuro è una zona che le foto non mostrano.*
 
 ## A che punto siamo
 

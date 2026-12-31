@@ -1,8 +1,17 @@
-# TV-synced lights with nothing plugged into the HDMI box
+# Syncbox No HDMI: custom firmware + RGBW hardware mod
+
+**TV-synced lights with nothing plugged into the HDMI box.**
 
 Custom firmware and a TV-side sender for the **LSC Smart Connect HDMI Sync Box** sold by Action (3225765). The TV reads its own screen and sends the colors to the box over Wi-Fi. Consoles and players stay plugged into the TV.
 
 **English** · [Italiano](README.it.md)
+
+| Two projects for the same box | Status |
+|---|---|
+| **[Custom firmware](#install)**: the TV sends the colors over Wi-Fi, with a web page, profiles and Alexa | ✅ installed and tested with the original strip |
+| **[RGBW hardware mod](docs/en/rgbw-mod.md)**: one plug and one cable for the box and an SK6812 RGBW strip, with labeled photos | 🧪 fitted and powered on, not tested with an RGBW strip yet |
+
+You can use the firmware without the mod.
 
 <!-- RIPRESA-VERA: when real footage exists, put docs/immagini/demo.gif here and move the simulation below -->
 <img src="docs/immagini/simulazione-en.webp" width="800" alt="Simulation, drawn and not filmed: the strip follows a sunset and a city, then shows police lights and a slow red pulse, then skips the black bars of a movie">

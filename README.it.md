@@ -1,8 +1,17 @@
-# Sync Box Action, senza cavi HDMI nella box
+# Syncbox No HDMI: firmware modificato + modifica hardware RGBW
+
+**Luci sincronizzate con la TV, senza cavi HDMI nella Sync Box Action.**
 
 Firmware modificato e programmi per far seguire alla striscia della **LSC Smart Connect HDMI Sync Box Action 3225765** i colori letti **dentro la TV** e inviati via Wi-Fi. Alla box non è collegata nessuna sorgente HDMI: console e lettori restano attaccati alla TV.
 
 [English](README.md) · **Italiano**
+
+| Due progetti per la stessa box | Stato |
+|---|---|
+| **[Firmware modificato](#due-firmware-rgb-e-rgbw)**: la TV invia i colori via Wi-Fi, con pagina web, profili e Alexa | ✅ installato e provato con la striscia originale |
+| **[Modifica hardware RGBW](docs/modifica-rgbw.md)**: una sola spina e un solo cavo per la box e una striscia SK6812 RGBW, con foto e indicazioni | 🧪 montata e accesa, non ancora provata con una striscia RGBW |
+
+Il firmware si può usare anche senza la modifica.
 
 <!-- RIPRESA-VERA: quando c'è una ripresa reale, mettere qui docs/immagini/demo.gif e spostare sotto la simulazione -->
 <img src="docs/immagini/simulazione-it.webp" width="800" alt="Simulazione, disegnata e non ripresa: la striscia segue un tramonto e una città, poi mostra le luci della polizia e un respiro rosso, infine salta le bande nere di un film">

@@ -1,6 +1,6 @@
 # Game effects
 
-[Italiano](../effetti.md)
+[Italiano](../it/game-effects.md)
 
 > [!WARNING]
 > These effects flash the strip. **Do not use them around people with photosensitivity or epilepsy.** They are off until you turn them on.
@@ -56,4 +56,4 @@ To see the siren without playing, use `--fx-demo polizia`: see the [TV guide](tv
 - **Football matches:** spot a goal from the score changing on screen and light the strip in the colors of the team that scored.
 - **A small trained model:** for things that rules recognize poorly, such as explosions, a model could be trained on many pictures of each game or sport. Whether the TV can run one without slowing the colors down still has to be checked.
 
-To add a game, start from `tv/effetti.h` and `tv/stelle.h`. `tv/raccogli.py` records pictures from your own TV, and `tv/rivedi.py` shows which effects would have been triggered.
+To add a game, start from `tv/effects.h` and `tv/stars.h`. `tv/record.py` records pictures from your own TV, and `tv/replay.py` shows which effects would have been triggered.

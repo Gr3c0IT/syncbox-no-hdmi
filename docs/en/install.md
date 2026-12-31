@@ -1,6 +1,6 @@
 # Install and restore
 
-[Italiano](../installazione.md)
+[Italiano](../it/install.md)
 
 For board `A4E32MGS02KR_V5`, with a BK7238 (T1-U-HL module, Puya P25Q16H flash) and an ESP32-D0WD-V3. Make your [backup](backup.md) first.
 
@@ -36,7 +36,7 @@ We used ESPHome 2026.12.2 and LibreTiny 1.14.0. Both files are for the original 
 Same wiring as the backup, 3V3 not connected.
 
 ```bash
-python strumenti/bk7238.py scrivi backup/bk7238-1.bin syncbox-0.10.1-rgb-cable-0x11000.bin -p /dev/ttyUSB0
+python tools/bk7238.py scrivi backup/bk7238-1.bin syncbox-0.10.1-rgb-cable-0x11000.bin -p /dev/ttyUSB0
 ```
 
 1. Type `SCRIVI` (write) when asked.
@@ -69,7 +69,7 @@ Download `update-0.10.1-rgb.zip` from the same release and do not extract it. If
 
 ```bash
 cp $B/firmware.uf2 rgb.uf2
-python firmware/bk7238/crea_zip.py update.zip rgb.uf2=0.10.1-rgb firmware/esp32/syncbox_esp32_v14.7_app_0x20000.bin=14.7
+python firmware/bk7238/make_zip.py update.zip rgb.uf2=0.10.1-rgb firmware/esp32/syncbox_esp32_v14.7_app_0x20000.bin=14.7
 ```
 
 Open `http://BOX-IP/aggiorna`, pick the zip and enter your password. Do not cut power or close the page until it reports the result. Updating the ESP32 from this page has not been tested on a real box yet. From a terminal it has:
@@ -84,7 +84,7 @@ After a BK7238 update, wait two minutes before using this command.
 ## 5. Test the strip
 
 ```bash
-python strumenti/prova_udp.py BOX-IP 60
+python tools/udp_test.py BOX-IP 60
 ```
 
 With **Ambilight** on, colors move along the strip. Then [set up the TV](tv.md).
@@ -108,7 +108,7 @@ The ESP32 has a previous version only after its first Wi-Fi update. Until then t
 You need your own backup. The two restores are independent, and **we have not run them on a real box yet**. Type `RIPRISTINA` (restore) when asked.
 
 ```bash
-python strumenti/bk7238.py ripristina backup/bk7238-1.bin -p /dev/ttyUSB0
+python tools/bk7238.py ripristina backup/bk7238-1.bin -p /dev/ttyUSB0
 esptool --chip esp32 -p /dev/ttyUSB0 -b 115200 --before no-reset --after no-reset write-flash 0x0 backup/esp32-1.bin
 ```
 

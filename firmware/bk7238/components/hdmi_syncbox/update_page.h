@@ -1,5 +1,5 @@
 #pragma once
-// Generated from web/aggiorna.html by web/genera.py
+// Generated from web/update.html by web/generate.py
 
 #include <cstdint>
 

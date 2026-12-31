@@ -1,14 +1,14 @@
 # Credits and licenses
 
-[Italiano](../../CREDITI.md)
+[Italiano](../it/credits.md)
 
 | Project | What we use | License |
 |---|---|---|
-| [vevsvevs/action-hdmi-syncbox](https://github.com/vevsvevs/action-hdmi-syncbox), commit 2786fc5 | base of `firmware/bk7238/`, modified | [MIT](../../LICENZE/action-hdmi-syncbox-MIT.txt), (c) 2026 matiserv |
+| [vevsvevs/action-hdmi-syncbox](https://github.com/vevsvevs/action-hdmi-syncbox), commit 2786fc5 | base of `firmware/bk7238/`, modified | [MIT](../../LICENSES/action-hdmi-syncbox-MIT.txt), (c) 2026 matiserv |
 | [matiserv/action-hdmi-sync-box](https://github.com/matiserv/action-hdmi-sync-box), commit ff67443 | the original ESPHome component; the images and scripts in `firmware/esp32/`, unchanged; the ESP32 console ported to the Wi-Fi module; board research | [MIT](../../firmware/esp32/LICENSE), (c) 2026 matiserv |
-| [vasmarfas/universal-ambient-light](https://github.com/vasmarfas/universal-ambient-light) | screen reading in `tv/tvambi.c`, see below | noncommercial use only, with [permission](../../tv/licenze/UAL-permission-syncbox-no-hdmi.md) |
-| [Aymendje/s06-t1-3s-esphome](https://github.com/Aymendje/s06-t1-3s-esphome) | 256-byte write method in `strumenti/bk7238.py` | [MIT](../../LICENZE/s06-t1-3s-esphome-MIT.txt), (c) 2026 Aymen Djellal |
-| [Espalexa](https://github.com/Aircoookie/Espalexa) | Hue protocol messages in `alexa_hue.h` | [MIT](../../LICENZE/Espalexa-MIT.txt), (c) 2017 Christian Schwinne |
+| [vasmarfas/universal-ambient-light](https://github.com/vasmarfas/universal-ambient-light) | screen reading in `tv/tvambi.c`, see below | noncommercial use only, with [permission](../../tv/licenses/UAL-permission-syncbox-no-hdmi.md) |
+| [Aymendje/s06-t1-3s-esphome](https://github.com/Aymendje/s06-t1-3s-esphome) | 256-byte write method in `tools/bk7238.py` | [MIT](../../LICENSES/s06-t1-3s-esphome-MIT.txt), (c) 2026 Aymen Djellal |
+| [Espalexa](https://github.com/Aircoookie/Espalexa) | Hue protocol messages in `alexa_hue.h` | [MIT](../../LICENSES/Espalexa-MIT.txt), (c) 2017 Christian Schwinne |
 
 ## Universal Ambient Light
 
@@ -18,7 +18,7 @@ We started from commit 744921b, which predates [#82](https://github.com/vasmarfa
 
 vasmarfas gave us permission to use, modify and distribute that code in this project for **noncommercial purposes** ([#83](https://github.com/vasmarfas/universal-ambient-light/issues/83)). It covers `tv/tvambi.c`, the compiled program and the TCL app. Recipients may download, copy, compile, install, run and modify them for personal, noncommercial use.
 
-The full texts must stay with every copy, source or binary: [permission for this project](../../tv/licenze/UAL-permission-syncbox-no-hdmi.md), [original terms of the code we used](../../tv/licenze/UAL-legacy-LICENSE.txt), [current Universal Ambient Light license](../../tv/licenze/UAL-LICENSE.txt). `tv/tcl/compila.sh` also puts them inside the APK.
+The full texts must stay with every copy, source or binary: [permission for this project](../../tv/licenses/UAL-permission-syncbox-no-hdmi.md), [original terms of the code we used](../../tv/licenses/UAL-legacy-LICENSE.txt), [current Universal Ambient Light license](../../tv/licenses/UAL-LICENSE.txt). `tv/tcl/build.sh` also puts them inside the APK.
 
 Zones, map, black bars, effects and the Fire Stick app are our own code, under MIT.
 

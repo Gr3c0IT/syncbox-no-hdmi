@@ -1,6 +1,6 @@
 # Test log
 
-[Italiano](../prove.md)
+[Italiano](../it/test-log.md)
 
 As of 29 December 2026. All tests used one box, one TCL 55C7K, one Xbox Series X and one Fire Stick 4K Max.
 
@@ -54,4 +54,4 @@ As of 29 December 2026. All tests used one box, one TCL 55C7K, one Xbox Series X
 - the RGBW strip;
 - the [RGBW mod](rgbw-mod.md): fitted and powered without strips (12.11 V on the +12 V line); still to do are the voltage on the data wire, the original strip after the mod, the capacitor and a load test.
 
-Automated tests are `tv/prova.py` and `tv/prova_effetti.py`. They need Linux, Python 3, `gcc` and Java.
+Automated tests are `tv/test_tvambi.py` and `tv/test_effects.py`. They need Linux, Python 3, `gcc` and Java.

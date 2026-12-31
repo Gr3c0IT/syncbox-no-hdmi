@@ -1,6 +1,6 @@
 # Which TVs can work
 
-[Italiano](../compatibilita.md) · As of 29 December 2026
+[Italiano](../it/compatibility.md) · As of 29 December 2026
 
 **Android TV or Google TV is required, but it is not enough.** You need all of these:
 
@@ -52,7 +52,7 @@ Turn on USB debugging on the TV, then on your computer:
 
 ```bash
 cd tv
-./controlla_tv.sh TV-IP
+./check_tv.sh TV-IP
 ```
 
 The check is read-only: it installs, copies and changes nothing on the TV, and does not read the screen. The best result is **possible**. Only the [real test](tv.md#2-build-and-try-it) tells you whether it works.

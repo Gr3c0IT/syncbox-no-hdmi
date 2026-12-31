@@ -1,6 +1,6 @@
 # RGB and RGBW firmware, version 0.10.1
 
-[Italiano](../rgbw.md)
+[Italiano](../it/rgbw.md)
 
 Two separate firmware builds for the box's BK7238 module, from the same sources:
 
@@ -48,7 +48,7 @@ Top speed of the RGBW strip: about 94 updates per second with 155 LEDs and 57 wi
 
 Italian and English, following the browser's language, with English for everything else. Change it from the menu at the top right of the home page; that browser remembers it.
 
-To add a language, copy `web/lingue/en.json` to `web/lingue/<code>.json` (for example `fr.json`), translate the values and `_nome`, then run `python3 web/genera.py`, which lists any missing text, and rebuild. Paths start from `firmware/bk7238/`.
+To add a language, copy `web/languages/en.json` to `web/languages/<code>.json` (for example `fr.json`), translate the values and `_nome`, then run `python3 web/generate.py`, which lists any missing text, and rebuild. Paths start from `firmware/bk7238/`.
 
 Profile names are data: change them on the page, or under `profiles` in the YAML file before building.
 

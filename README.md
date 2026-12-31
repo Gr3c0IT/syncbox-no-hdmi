@@ -13,12 +13,12 @@ Custom firmware and a TV-side sender for the **LSC Smart Connect HDMI Sync Box**
 
 You can use the firmware without the mod.
 
-<!-- RIPRESA-VERA: when real footage exists, put docs/immagini/demo.gif here and move the simulation below -->
-<img src="docs/immagini/simulazione-en.webp" width="800" alt="Simulation, drawn and not filmed: the strip follows a sunset and a city, then shows police lights and a slow red pulse, then skips the black bars of a movie">
+<!-- RIPRESA-VERA: when real footage exists, put docs/images/demo.gif here and move the simulation below -->
+<img src="docs/images/simulation-en.webp" width="800" alt="Simulation, drawn and not filmed: the strip follows a sunset and a city, then shows police lights and a slow red pulse, then skips the black bars of a movie">
 
-*Simulation, not real footage. The scenes are drawn; the 28 colors come from the same code that runs on the TV. [How it is made](docs/immagini/simulazione/crea.py).*
+*Simulation, not real footage. The scenes are drawn; the 28 colors come from the same code that runs on the TV. [How it is made](docs/images/simulation/make.py).*
 
-<img src="docs/immagini/schema-en.svg" alt="Consoles and a Fire Stick connect to the TV, the TV sends colors to the box over Wi-Fi, the box drives the strip">
+<img src="docs/images/diagram-en.svg" alt="Consoles and a Fire Stick connect to the TV, the TV sends colors to the box over Wi-Fi, the box drives the strip">
 
 ## Why
 
@@ -48,13 +48,13 @@ The box's own **HDMI input still works** too, as an option for a single source: 
 | Alexa | ✅ a real Echo finds the "Striscia" (strip) device and controls it. You can [change its name](docs/en/rgbw.md#alexa) |
 | RGBW strip | 🧪 experimental, never tested on a real strip |
 
-The RGB firmware **v0.10.1**, the one in these sources, is installed and tested on a real box with the original strip. Its latest addition: Alexa, the box page and the button can turn the strip on while the TV is off. Since v0.9 it also adds automatic switching between Wi-Fi colors and HDMI, English pages, simpler Alexa brightness, a password you choose on first start, a configurable number of LEDs and a warning if you pick the firmware for the wrong strip. Not tried on the box yet: password reset from the button, a different number of LEDs and the wrong-strip warning. Full list: [test log](docs/en/test-log.md).
+The RGB firmware **v0.10.1**, the one in these sources, is installed and tested on a real box with the original strip. Its latest addition: Alexa, the box page and the button can turn the strip on while the TV is off. Since v0.9 it also adds automatic switching between Wi-Fi colors and HDMI, English pages, simpler Alexa brightness, a password you choose on first start, a configurable number of LEDs and a warning if you pick the firmware for the wrong strip. Not tried on the box yet: password reset from the button, a different number of LEDs and the wrong-strip warning. Full list: [test log](docs/en/test-log.md) and [versions](docs/en/versions.md).
 
 **Being an Android TV is not enough.** See [which TVs can work](docs/en/compatibility.md) and run the read-only check before you buy or open anything.
 
 ## Control it from your phone
 
-<img src="docs/immagini/home-en.png" width="300" alt="Box home page in English: power, profiles, brightness, smoothness and colors"> <img src="docs/immagini/map-en.png" width="300" alt="Strip map page in English: drag each zone to where it lights up">
+<img src="docs/images/home-en.png" width="300" alt="Box home page in English: power, profiles, brightness, smoothness and colors"> <img src="docs/images/map-en.png" width="300" alt="Strip map page in English: drag each zone to where it lights up">
 
 Real pages, captured against a simulated box. They are in English and Italian and follow your browser's language; [other languages](docs/en/rgbw.md#page-language) are easy to add. The names of the starting profiles are in Italian and can be changed.
 
@@ -79,7 +79,7 @@ It uses hand-written rules tuned on recorded gameplay, not an AI model. The same
 
 ## Inside the box
 
-<img src="docs/immagini/scheda-en.webp" width="800" alt="Front of the board with labels: HK32C030C8T7, ESP32-D0WD-V3 and its flash, 5J1 serial header, 5S1 BOOT button, T1-U-HL Wi-Fi module with the BK7238, 12 V input, HDMI ports, GSV2002, LED strip output, 6J2 serial header">
+<img src="docs/images/board-en.webp" width="800" alt="Front of the board with labels: HK32C030C8T7, ESP32-D0WD-V3 and its flash, 5J1 serial header, 5S1 BOOT button, T1-U-HL Wi-Fi module with the BK7238, 12 V input, HDMI ports, GSV2002, LED strip output, 6J2 serial header">
 
 *Real board, joined from four microscope photos. The module's serial number and QR code are covered. Chip close-ups and pinouts are in the [board notes](docs/en/board.md).*
 
@@ -98,7 +98,7 @@ Both files are in `firmware/bk7238/`. They are not interchangeable. Read the [RG
 
 ### New: one plug for the box and the RGBW strip
 
-[<img src="docs/immagini/modifica-rgbw/inside-en.webp" width="640" alt="Back of the modified board with labels: ground to pad C, +12 V through a fuse to pad A, data through a 453 ohm resistor to pin 2">](docs/en/rgbw-mod.md)
+[<img src="docs/images/rgbw-mod/inside-en.webp" width="640" alt="Back of the modified board with labels: ground to pad C, +12 V through a fuse to pad A, data through a 453 ohm resistor to pin 2">](docs/en/rgbw-mod.md)
 
 A small hardware mod brings fused 12 V, ground and data out of the box on one cable, so the RGBW strip needs no supply of its own. The [step-by-step guide](docs/en/rgbw-mod.md) has labeled photos, a wiring diagram and every measurement. Status: fitted and powered on, **not tested with an RGBW strip yet**.
 
@@ -134,6 +134,6 @@ Made by **[Gr3c0IT](https://github.com/Gr3c0IT)** together with **Claude** by An
 
 Built on the work of **[matiserv](https://github.com/matiserv/action-hdmi-sync-box)**, **[vevsvevs](https://github.com/vevsvevs/action-hdmi-syncbox)** and **[Universal Ambient Light](https://github.com/vasmarfas/universal-ambient-light)** by vasmarfas, with the original MTK AIDL server by LorexIQ. Thanks also to **[Clean Your TV](https://github.com/Gathin23/cleanyourtv)** by Gathin23, used to clean up the TV we tested. Details in [credits](docs/en/credits.md).
 
-[MIT](LICENSE), **except** `tv/tvambi.c` and any program containing it, including the TCL app. Those use code from Universal Ambient Light with [its author's permission](tv/licenze/UAL-permission-syncbox-no-hdmi.md), for noncommercial use only. [Full terms](docs/en/credits.md#universal-ambient-light).
+[MIT](LICENSE), **except** `tv/tvambi.c` and any program containing it, including the TCL app. Those use code from Universal Ambient Light with [its author's permission](tv/licenses/UAL-permission-syncbox-no-hdmi.md), for noncommercial use only. [Full terms](docs/en/credits.md#universal-ambient-light).
 
 Use at your own risk: opening the box probably voids the warranty and a mistake can brick it. The optional game effects flash the lights, so keep them off around photosensitive people. Independent project, not affiliated with Action, LSC, TCL, Amazon, Microsoft or any other brand mentioned.

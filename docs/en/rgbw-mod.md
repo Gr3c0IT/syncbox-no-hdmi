@@ -1,10 +1,10 @@
 # RGBW mod: one plug for the box and the strip
 
-[Italiano](../modifica-rgbw.md)
+[Italiano](../it/rgbw-mod.md)
 
 This mod brings everything an SK6812 RGBW strip needs out of the box on a single cable: fused +12 V, ground and data. You no longer need a second power supply. The original output stays where it is, and no component on the board is replaced.
 
-<img src="../immagini/modifica-rgbw/steps-en.webp" width="560" alt="Animation on a real photo of the board. One at a time it lights up the ground wire to pad C, the +12 V wire through the fuse to pad A, and the data wire through the resistor. Then the board turns over and the data wire reaches pin 2 of the LED output, on the front">
+<img src="../images/rgbw-mod/steps-en.webp" width="560" alt="Animation on a real photo of the board. One at a time it lights up the ground wire to pad C, the +12 V wire through the fuse to pad A, and the data wire through the resistor. Then the board turns over and the data wire reaches pin 2 of the LED output, on the front">
 
 *Animation drawn over real photos of our board. On the front the pin is the right one, but the wire's path is approximate. The gray box covers the serial number; the dark green edge is an area the photos do not show.*
 
@@ -36,7 +36,7 @@ As of 31 December 2026, on a single box with board `A4E32MGS02KR_V5`.
 
 ## Wiring diagram
 
-<img src="../immagini/modifica-rgbw/schema-en.svg" width="100%" alt="Wiring diagram: +12 V from pad A to the 5 A fuse and the red wires; ground from pad C to the black and yellow wires; data from pin 2 to the 453 ohm resistor and the blue wires. A 1000 microfarad capacitor sits between +12 V and ground at the start of the strip">
+<img src="../images/rgbw-mod/diagram-en.svg" width="100%" alt="Wiring diagram: +12 V from pad A to the 5 A fuse and the red wires; ground from pad C to the black and yellow wires; data from pin 2 to the 453 ohm resistor and the blue wires. A 1000 microfarad capacitor sits between +12 V and ground at the start of the strip">
 
 | Cable wire | Function | Path |
 |---|---|---|
@@ -71,7 +71,7 @@ The strip current does not flow through the thin traces on the board: +12 V and 
 
 Look at the back of the board with the HDMI ports at the top. Near the POWER jack there are three pads in a row.
 
-<img src="../immagini/modifica-rgbw/pads-en.webp" width="800" alt="Back of the board near the POWER jack: from the left, pad C, ground; pad B, ground, to be left free; pad A, +12 V. Capacitor 3C3 is next to A">
+<img src="../images/rgbw-mod/pads-en.webp" width="800" alt="Back of the board near the POWER jack: from the left, pad C, ground; pad B, ground, to be left free; pad A, +12 V. Capacitor 3C3 is next to A">
 
 | Measurement, box unplugged | On our board |
 |---|---|
@@ -86,13 +86,13 @@ With the original supply plugged in, we read 12.08 V between A (positive) and C.
 
 Turn the board over, with HDMI on the left and hole H4 on the right. Count the four contacts of the LED output **from the right**.
 
-<img src="../immagini/modifica-rgbw/pin2-en.webp" width="800" alt="Front of the board above the LED output: from the right, pin 1 ground, pin 2 data, pin 3 12 volt enable, pin 4 switched +12 volt, with hole H4 on the right">
+<img src="../images/rgbw-mod/pin2-en.webp" width="800" alt="Front of the board above the LED output: from the right, pin 1 ground, pin 2 data, pin 3 12 volt enable, pin 4 switched +12 volt, with hole H4 on the right">
 
 Pin 2 should read about 0.3 ohm to the second contact from the right inside the socket, and must not be shorted to pins 1 and 3. **Pin 4 can carry 12 V:** a bridge to the data line would ruin the board or the strip.
 
 ## 2. Make the cable
 
-<img src="../immagini/modifica-rgbw/cable-en.webp" width="900" alt="Four photos: the PWM fan extension; the two socket ends side by side; wires joined color with color; the finished cable, 24 cm long, with three 7.5 cm white wires">
+<img src="../images/rgbw-mod/cable-en.webp" width="900" alt="Four photos: the PWM fan extension; the two socket ends side by side; wires joined color with color; the finished cable, 24 cm long, with three 7.5 cm white wires">
 
 1. Cut two identical extensions in half. The halves with **sockets** go to the box, those with **pins** to the strip, so the live contacts stay covered.
 2. Join the two socket halves, color with color.
@@ -104,7 +104,7 @@ Fan wire colors can vary between manufacturers. Trust the multimeter, not the co
 
 ## 3. Fit the fuse
 
-<img src="../immagini/modifica-rgbw/fuse-en.webp" width="800" alt="5 A mini blade fuse with the red-marked +12 V wire soldered to one leg; the other leg is still free and goes to pad A">
+<img src="../images/rgbw-mod/fuse-en.webp" width="800" alt="5 A mini blade fuse with the red-marked +12 V wire soldered to one leg; the other leg is still free and goes to pad A">
 
 1. Solder the +12 V wire from the connector to one leg. The fuse has no polarity.
 2. Solder a new 0.5 mm² wire, about 10 cm long, to the other leg.
@@ -114,7 +114,7 @@ Fan wire colors can vary between manufacturers. Trust the multimeter, not the co
 
 ## 4. Solder to the board
 
-<img src="../immagini/modifica-rgbw/inside-en.webp" width="900" alt="Back of the board after the mod, with labels: ground wire to pad C, +12 V wire to the fuse and then pad A, data wire to the 453 ohm resistor, enameled wire going round the edge to pin 2">
+<img src="../images/rgbw-mod/inside-en.webp" width="900" alt="Back of the board after the mod, with labels: ground wire to pad C, +12 V wire to the fuse and then pad A, data wire to the 453 ohm resistor, enameled wire going round the edge to pin 2">
 
 *Photo taken before insulating the bare joints. Cover them with Kapton before closing the box.*
 
@@ -125,7 +125,7 @@ Fan wire colors can vary between manufacturers. Trust the multimeter, not the co
 
 ### The data line
 
-<img src="../immagini/modifica-rgbw/data-en.webp" width="800" alt="Close-up of the data line: from the board edge the enameled wire runs down to the 453 ohm resistor, where the white data wire starts. The thermal pad is on the right">
+<img src="../images/rgbw-mod/data-en.webp" width="800" alt="Close-up of the data line: from the board edge the enameled wire runs down to the 453 ohm resistor, where the white data wire starts. The thermal pad is on the right">
 
 1. Strip about 1 mm of enamel, tin the tip and solder it to pin 2, behind the socket.
 2. Take the wire round the edge of the board and fix it flat. It must not pass under a screw or where the case pinches.
@@ -134,7 +134,7 @@ Fan wire colors can vary between manufacturers. Trust the multimeter, not the co
 
 ## 5. Cable exit and closing the box
 
-<img src="../immagini/modifica-rgbw/exit-en.webp" width="800" alt="Slot in the short side of the case, next to the POWER jack: only the three white wires go in, the black cable stays outside">
+<img src="../images/rgbw-mod/exit-en.webp" width="800" alt="Slot in the short side of the case, next to the POWER jack: only the three white wires go in, the black cable stays outside">
 
 1. Cut a slot in the short side of the case, next to the POWER jack.
 2. Bring in only the three white wires and tighten a cable tie **inside**, as strain relief.

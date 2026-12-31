@@ -2,7 +2,7 @@ package tv.fam.stick;
 
 import java.nio.ByteBuffer;
 
-/** Bande nere dei film. Stessa logica di bande.h, usato sulla TV e spiegato lì: cambiarli insieme. */
+/** Bande nere dei film. Stessa logica di bars.h, usato sulla TV e spiegato lì: cambiarli insieme. */
 final class Bars {
     private static final int BLACK = 14, GREY = 48, NOISE = 16;
     private static final int GROW_MS = 1000, MORE_MS = 3000, STEP_MS = 100, FORGET_MS = 10000, DROP_MS = 300, ONE_MS = 20000;

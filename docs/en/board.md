@@ -1,10 +1,10 @@
 # Board notes
 
-[Italiano](../scheda.md), with more detail on the ESP32 pins.
+[Italiano](../it/board.md), with more detail on the ESP32 pins.
 
 Taken from photos, the serial log and measurements of one box.
 
-<img src="../immagini/scheda-en.webp" alt="Front of the board with labels: HK32C030C8T7, ESP32-D0WD-V3 and its flash, 5J1 serial header, 5S1 BOOT button, T1-U-HL Wi-Fi module with the BK7238, 12 V input, HDMI ports, GSV2002, LED strip output, 6J2 serial header">
+<img src="../images/board-en.webp" alt="Front of the board with labels: HK32C030C8T7, ESP32-D0WD-V3 and its flash, 5J1 serial header, 5S1 BOOT button, T1-U-HL Wi-Fi module with the BK7238, 12 V input, HDMI ports, GSV2002, LED strip output, 6J2 serial header">
 
 *Front side, joined from four microscope photos. The lower right edge was outside the shots, so 6J2 is only partly visible. The module's serial number and QR code are covered.*
 
@@ -18,7 +18,7 @@ Taken from photos, the serial log and measurements of one box.
 
 ## Chips up close
 
-<img src="../immagini/chip-en.webp" width="800" alt="Close-ups of six chips: ESP32-D0WD-V3, T1-U-HL module with the BK7238, GSV2002, MX9291, HK32C030C8T7 and the 25VQ32BSIG flash">
+<img src="../images/chip-en.webp" width="800" alt="Close-ups of six chips: ESP32-D0WD-V3, T1-U-HL module with the BK7238, GSV2002, MX9291, HK32C030C8T7 and the 25VQ32BSIG flash">
 
 The MX9291 is on the back of the board; the others are on the front.
 

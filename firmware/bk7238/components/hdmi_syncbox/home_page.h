@@ -1,5 +1,5 @@
 #pragma once
-// Generated from web/home.html by web/genera.py
+// Generated from web/home.html by web/generate.py
 
 #include <cstdint>
 

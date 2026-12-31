@@ -28,7 +28,7 @@ public final class KeeperService extends Service {
     static final String FIXED = "fisso"; /* solo un IPv4 già controllato: finisce in un comando */
     private static final int CHECK_MS = 15000;
     private static final String DIR = "/data/local/tmp/";
-    private static final String OPTIONS = " --map mappa.json --map-box --gamma 0.5 --bridge-port 5569 --bars --fx-src 11";
+    private static final String OPTIONS = " --map zone-map.json --map-box --gamma 0.5 --bridge-port 5569 --bars --fx-src 11";
 
     static volatile String status = "Fermo";
     static volatile boolean running;
@@ -68,7 +68,7 @@ public final class KeeperService extends Service {
                     adb = new Adb(5555, key(), () -> status = "Accetta il debug sulla TV e scegli \"Consenti sempre\"");
                     copied = false;
                 }
-                if (!copied) { copy(adb, "tvambi", true); copy(adb, "mappa.json", false); copied = true; }
+                if (!copied) { copy(adb, "tvambi", true); copy(adb, "zone-map.json", false); copied = true; }
                 String box = box();
                 if (box == null) status = "Box non trovata sulla rete: premi Ferma e scrivi il suo indirizzo";
                 else check(adb, box);

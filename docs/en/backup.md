@@ -1,6 +1,6 @@
 # Back up the factory firmware
 
-[Italiano](../backup.md)
+[Italiano](../it/backup.md)
 
 Do this **before writing anything**. It is the only way back to the factory firmware.
 
@@ -8,7 +8,7 @@ Do this **before writing anything**. It is the only way back to the factory firm
 
 - The firmware belongs to the manufacturer.
 - A dump holds data from one specific box: its Tuya identity, radio address and possibly the Wi-Fi password. **Do not publish or share yours.**
-- Someone else's dump would not work for the Wi-Fi module anyway: `strumenti/bk7238.py` compares it with the chip and refuses to write if the radio calibration differs.
+- Someone else's dump would not work for the Wi-Fi module anyway: `tools/bk7238.py` compares it with the chip and refuses to write if the radio calibration differs.
 
 ## Before you start
 
@@ -48,7 +48,7 @@ Connect GND to GND, TXD to TUYA_RX and RXD to TUYA_TX. Use [BK7231GUIFlashTool](
 ```bash
 sha256sum backup/*.bin
 ls -l backup
-python strumenti/bk7238.py controlla backup/bk7238-1.bin
+python tools/bk7238.py controlla backup/bk7238-1.bin
 ```
 
 | Check | Expected |

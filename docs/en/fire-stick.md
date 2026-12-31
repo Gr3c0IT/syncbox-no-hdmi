@@ -1,6 +1,6 @@
 # Fire Stick app, optional
 
-[Italiano](../../tv/firestick/README.md)
+[Italiano](../it/fire-stick.md)
 
 ## Two ways to connect it
 
@@ -42,7 +42,7 @@ With the ready-made TCL app the Fire Stick must be on **HDMI3**, because the inp
 ```bash
 cd tv/firestick
 export KEY_PASS=choose-a-password SDK_BT=/path/to/build-tools SDK_JAR=/path/to/android.jar
-./compila.sh
+./build.sh
 adb connect FIRE-STICK-IP
 adb -s FIRE-STICK-IP:5555 install -r colori-led.apk
 ```

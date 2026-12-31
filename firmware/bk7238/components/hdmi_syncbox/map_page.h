@@ -1,5 +1,5 @@
 #pragma once
-// Generated from web/mappa.html by web/genera.py
+// Generated from web/map.html by web/generate.py
 
 #include <cstdint>
 

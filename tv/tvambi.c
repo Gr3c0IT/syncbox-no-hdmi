@@ -1,7 +1,7 @@
 /*
  * Screen reading derived from Universal Ambient Light, Copyright (c) 2026 vasmarfas, and its original MTK AIDL server
  * by LorexIQ (https://github.com/vasmarfas/universal-ambient-light/pull/73). Used with permission, noncommercial use only.
- * Keep the three texts in tv/licenze/ with every copy, source or binary.
+ * Keep the three texts in tv/licenses/ with every copy, source or binary.
  *
  * tvambi: legge i colori dei bordi dello schermo e li invia in UDP RAW alla LSC Sync Box.
  * Pacchetto: 3 byte per zona, senza intestazione (firmware vevsvevs, porta 5568).
@@ -10,11 +10,11 @@
  */
 #define _GNU_SOURCE
 #include "zones.h"
-#include "mappa.h"
-#include "ponte.h"
-#include "bande.h"
-#include "effetti.h"
-#include "stelle.h"
+#include "map.h"
+#include "bridge.h"
+#include "bars.h"
+#include "effects.h"
+#include "stars.h"
 #include <arpa/inet.h>
 #include <dlfcn.h>
 #include <errno.h>
@@ -79,7 +79,7 @@ static capture_fn load_capture(void) {
 #endif
 }
 
-#include "misura.h"
+#include "measure.h"
 
 /* Lettura finta con i tempi dello schermo a 60 Hz e una stella bianca nell'angolo, solo per le prove sul PC. */
 static int fake_capture(int type, int x, int y, int w, int h, int fmt, int ow, int oh, void *dst, int size, unsigned *io) {

@@ -15,6 +15,8 @@ The page shows "0.10.1 RGB" or "0.10.1 RGBW". If the file you pick on the update
 
 ## Hardware warnings for the RGBW strip
 
+These warnings are for a strip with a **separate supply** and an unmodified box. To use a single plug, see the [illustrated RGBW mod](rgbw-mod.md), which takes 12 V from the POWER jack through a fuse.
+
 1. **Power supply.** The one that came with our box is 12 V 1.5 A (18 W), not enough for a long strip. Multiply meters by the seller's W/m and add at least 25%. Example: 2.6 m at 12 W/m is 31 W, so 12 V 5 A.
 2. **Voltage.** It must match the strip. A 5 V strip connected to 12 V is destroyed.
 3. **Direct power.** Connect the strip's positive and negative to the supply, never to the box output. Put a suitable fuse on the positive wire. If white turns yellowish at the far end, power that end too.

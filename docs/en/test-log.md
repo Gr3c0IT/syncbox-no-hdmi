@@ -51,6 +51,7 @@ As of 29 December 2026. All tests used one box, one TCL 55C7K, one Xbox Series X
 - other sources and apps through the box's HDMI input, including Netflix and DAZN;
 - set-top boxes, YouTube HDR, Netflix and DAZN on the TV;
 - Universal Ambient Light with Smoothing on: in a computer test a still picture could turn the strip off;
-- the RGBW strip.
+- the RGBW strip;
+- the [RGBW mod](rgbw-mod.md): fitted and powered without strips (12.11 V on the +12 V line); still to do are the voltage on the data wire, the original strip after the mod, the capacitor and a load test.
 
 Automated tests are `tv/prova.py` and `tv/prova_effetti.py`. They need Linux, Python 3, `gcc` and Java.

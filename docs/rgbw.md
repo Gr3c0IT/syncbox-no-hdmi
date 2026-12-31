@@ -15,6 +15,8 @@ La pagina mostra "0.10.1 RGB" oppure "0.10.1 RGBW". Se il file scelto in Aggiorn
 
 ## Avvisi hardware per la striscia RGBW
 
+Questi avvisi valgono per una striscia con **alimentatore separato**, senza modificare la box. Per usare una spina sola c'è la [modifica RGBW illustrata](modifica-rgbw.md), che preleva i 12 V dalla presa POWER tramite un fusibile.
+
 1. **Alimentatore.** Quello trovato con la nostra box è da 12 V 1,5 A (18 W) e non basta per una striscia lunga. Calcola metri x W/m dichiarati dal venditore, più almeno il 25 %. Esempio: 2,6 m a 12 W/m sono 31 W, quindi 12 V 5 A.
 2. **Tensione.** Deve essere quella della striscia. Una striscia da 5 V collegata a 12 V si distrugge.
 3. **Alimentazione diretta.** Positivo e negativo della striscia vanno all'alimentatore, mai all'uscita della box. Metti un fusibile adatto sul positivo. Se in fondo il bianco diventa giallastro, alimenta anche l'altro capo.

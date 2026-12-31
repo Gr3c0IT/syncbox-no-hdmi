@@ -151,6 +151,12 @@ Il modulo Wi-Fi ha due firmware distinti. Si sceglie in base alla striscia e non
 
 Con la RGBW il bianco viene calcolato dalla box e il numero di LED va adattato nel file. Alla box si collegano solo dati e massa: i 12 V arrivano dall'alimentatore separato. Prima di collegare qualcosa leggere la [guida RGBW](docs/rgbw.md).
 
+### Novità: una sola spina per box e striscia RGBW
+
+[<img src="docs/immagini/modifica-rgbw/inside-it.webp" width="640" alt="Retro della scheda modificata con le etichette: massa alla piazzola C, +12 V alla piazzola A tramite fusibile, dati al pin 2 tramite resistenza da 453 ohm">](docs/modifica-rgbw.md)
+
+Una piccola modifica hardware porta fuori dalla box, con un solo cavo, 12 V protetti da fusibile, massa e dati: la striscia RGBW non ha più bisogno di un suo alimentatore. La [guida passo passo](docs/modifica-rgbw.md) ha foto con le indicazioni, schema e tutte le misure. Stato: montata e accesa, **non ancora provata con una striscia RGBW**.
+
 ## Cartelle
 
 | Cartella | Contenuto |

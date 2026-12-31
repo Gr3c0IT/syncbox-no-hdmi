@@ -87,6 +87,12 @@ It uses hand-written rules tuned on recorded gameplay, not an AI model. The same
 
 Both files are in `firmware/bk7238/`. They are not interchangeable. Read the [RGBW guide](docs/en/rgbw.md) before wiring anything: it covers the supply, the connector and other strip lengths.
 
+### New: one plug for the box and the RGBW strip
+
+[<img src="docs/immagini/modifica-rgbw/inside-en.webp" width="640" alt="Back of the modified board with labels: ground to pad C, +12 V through a fuse to pad A, data through a 453 ohm resistor to pin 2">](docs/en/rgbw-mod.md)
+
+A small hardware mod brings fused 12 V, ground and data out of the box on one cable, so the RGBW strip needs no supply of its own. The [step-by-step guide](docs/en/rgbw-mod.md) has labeled photos, a wiring diagram and every measurement. Status: fitted and powered on, **not tested with an RGBW strip yet**.
+
 ## Install
 
 1. [Back up both chips](docs/en/backup.md). **Without a backup there is no way back to the factory firmware.**

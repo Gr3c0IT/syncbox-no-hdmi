@@ -49,6 +49,7 @@ Stato al 29/12/2026. Tutte su una sola box, un TCL 55C7K, una Xbox Series X e un
 - altre sorgenti e altre app attraverso l'ingresso HDMI della box, compresi Netflix e DAZN;
 - decoder, YouTube HDR, Netflix e DAZN sulla TV;
 - Universal Ambient Light con Smoothing acceso: al PC, a immagine ferma, la striscia poteva spegnersi;
-- striscia RGBW.
+- striscia RGBW;
+- [modifica RGBW](modifica-rgbw.md): montata e alimentata senza strisce (12,11 V sulla linea dei +12 V); mancano la tensione sul filo dati, la striscia originale dopo la modifica, il condensatore e la prova sotto carico.
 
 Le prove automatiche al PC sono `tv/prova.py` e `tv/prova_effetti.py`: richiedono Linux, Python 3, `gcc` e Java.

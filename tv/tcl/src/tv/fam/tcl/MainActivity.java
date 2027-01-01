@@ -11,6 +11,10 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import java.io.IOException;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /** Una schermata: stato, indirizzo della box e pulsante avvia o ferma. La scelta vale anche dopo un riavvio. */
 public final class MainActivity extends Activity {
@@ -18,6 +22,8 @@ public final class MainActivity extends Activity {
     private Button button;
     private EditText box;
     private TextView state;
+    private TextView gamma;
+    private ExecutorService net;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -42,6 +48,13 @@ public final class MainActivity extends Activity {
         int w = (int) (200 * getResources().getDisplayMetrics().density);
         l.addView(box, new LinearLayout.LayoutParams(w * 3 / 2, LinearLayout.LayoutParams.WRAP_CONTENT));
         l.addView(button, new LinearLayout.LayoutParams(w, LinearLayout.LayoutParams.WRAP_CONTENT));
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER);
+        gamma = text("Gamma scene scure: ...", 18);
+        row.addView(step("Più scure", 5));
+        row.addView(gamma, new LinearLayout.LayoutParams(w * 3 / 2, LinearLayout.LayoutParams.WRAP_CONTENT));
+        row.addView(step("Più chiare", -5));
+        l.addView(row);
         l.addView(text("Parte da solo quando la TV si riavvia. Serve il Debug USB acceso.", 14));
         setContentView(l);
         button.requestFocus();
@@ -56,6 +69,29 @@ public final class MainActivity extends Activity {
             if (on) KeeperService.start(this); else stopService(new Intent(this, KeeperService.class));
         });
         if (b == null && KeeperService.enabled(this)) KeeperService.start(this);
+    }
+
+    private Button step(String label, int by) {
+        Button b = new Button(this);
+        b.setText(label);
+        b.setOnClickListener(v -> shade(by));
+        return b;
+    }
+
+    /** by in centesimi; 0 = legge soltanto. La rete sta fuori dalla schermata, un comando alla volta. */
+    private void shade(int by) {
+        net.execute(() -> {
+            String s;
+            try {
+                String a = KeeperService.box(this);
+                if (a == null) throw new IOException("box non trovata");
+                s = String.format(Locale.ITALY, "Gamma scene scure: %.2f", Shadows.change("http://" + a, by) / 100.0);
+            } catch (IOException e) {
+                s = "Gamma scene scure: la box non risponde";
+            }
+            String shown = s;
+            handler.post(() -> gamma.setText(shown));
+        });
     }
 
     private TextView text(String s, int size) {
@@ -74,7 +110,7 @@ public final class MainActivity extends Activity {
         handler.postDelayed(this::refresh, 500);
     }
 
-    @Override protected void onResume() { super.onResume(); refresh(); }
+    @Override protected void onResume() { super.onResume(); net = Executors.newSingleThreadExecutor(); refresh(); shade(0); }
 
-    @Override protected void onPause() { handler.removeCallbacksAndMessages(null); super.onPause(); }
+    @Override protected void onPause() { net.shutdown(); handler.removeCallbacksAndMessages(null); super.onPause(); }
 }

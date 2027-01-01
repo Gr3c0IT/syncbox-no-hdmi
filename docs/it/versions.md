@@ -1,6 +1,8 @@
-# Versioni del firmware BK7238
+# Versioni
 
 [English](../en/versions.md)
+
+## Firmware BK7238
 
 | Versione | Novità | Stato |
 |---|---|---|
@@ -19,6 +21,14 @@
 | 0.1 | base vevsvevs con aggiornamento dell'ESP32 via Wi-Fi | provata sulla box |
 
 La 0.2 era una prova per la striscia RGBW, mai caricata su una box e ora sostituita da `hdmi_syncbox_rgbw.yaml`.
+
+## App per TV e Fire Stick
+
+| App | Novità | Stato |
+|---|---|---|
+| TV 1.10 | pulsanti per schiarire o scurire le scene scure, per tutte le sorgenti | provata dal vivo sul TCL 55C7K |
+| Fire Stick 1.6 | gli stessi pulsanti, solo per i colori della Fire Stick | provata dal vivo su una Fire Stick 4K Max con VLC |
+| TV 1.9.1 | testi delle licenze dentro l'app | provata dal vivo |
 
 ## Profili iniziali
 

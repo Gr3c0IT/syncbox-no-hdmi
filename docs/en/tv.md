@@ -32,11 +32,11 @@ Expected: `attivo` (running) and about 60 fps. `tv.sh ferma` stops it and `tv.sh
 
 ## 3. Start automatically
 
-**Ready-made app:** download `led-colors-tv-1.9.1.apk` from [Releases](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases), then:
+**Ready-made app:** download `led-colors-tv-1.10.apk` from [Releases](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases), then:
 
 ```bash
 adb connect TV-IP
-adb -s TV-IP:5555 install -r led-colors-tv-1.9.1.apk
+adb -s TV-IP:5555 install -r led-colors-tv-1.10.apk
 adb -s TV-IP:5555 shell appops set tv.fam.tcl AUTO_START allow
 ```
 
@@ -79,7 +79,8 @@ On the TCL we tested, USB debugging opens port 5555 to the whole home network. E
 
 ## Settings
 
-- **Dark scenes:** `GAMMA=0.4 ./tv.sh avvia` brightens them. The default is 0.5. With box firmware v0.8 or later, set it on the box page.
+- **Dark scenes:** `GAMMA=0.4 ./tv.sh avvia` brightens them. The default is 0.5. With box firmware v0.8 or later, set it on the box page or in the Colori LED TV app.
+  From app 1.10, **Più chiare** (brighter) and **Più scure** (darker) change the box's own "Dark scenes" value, from 0.30 to 1.00: lower means brighter shadows. It applies to every source, and choosing a profile replaces it.
 - **Black bars** are removed after about 1 second, up to 20% at top and bottom and 14% at the sides.
 - **Game effects** are turned on under "Game effects" on the box page. `--fx-demo polizia` shows the police lights without playing.
 

@@ -2,7 +2,7 @@
 
 [English](../en/test-log.md)
 
-Stato al 29/12/2026. Tutte su una sola box, un TCL 55C7K, una Xbox Series X e una Fire Stick 4K Max.
+Stato al 01/01/2027. Tutte su una sola box, un TCL 55C7K, una Xbox Series X e una Fire Stick 4K Max.
 
 ## Riuscite su apparecchi veri
 
@@ -27,6 +27,9 @@ Stato al 29/12/2026. Tutte su una sola box, un TCL 55C7K, una Xbox Series X e un
 | Bande nere con Rakuten TV sul TCL | stabili |
 | [Universal Ambient Light](https://github.com/vasmarfas/universal-ambient-light) 2.7.0 sul TCL verso la box, YouTube e Xbox | 28-31 aggiornamenti al secondo; 20 s su immagine ferma senza perdere la sorgente |
 | App TCL aggiornata dalla 1.9 alla 1.9.1 | impostazioni e autorizzazione conservate; programma fermato e rilanciato dall'app in 12 s, 60 aggiornamenti al secondo |
+| App TCL 1.10, pulsanti delle scene scure | valore cambiato sulla box e applicato in circa 3 s; il colore medio cambia |
+| App TCL 1.10, programma fermato apposta | rilanciato dall'app in 13 s, 60 aggiornamenti al secondo |
+| App Fire Stick 1.6, pulsanti delle scene scure con un video scuro in VLC | più chiaro a +2, più scuro a -2, stesso colore di prima a 0 |
 | Luci della polizia in GTA VI | sirena e respiro rosso visti in partita |
 
 ## Limiti noti
@@ -51,6 +54,8 @@ Stato al 29/12/2026. Tutte su una sola box, un TCL 55C7K, una Xbox Series X e un
 - altre sorgenti e altre app attraverso l'ingresso HDMI della box, compresi Netflix e DAZN;
 - decoder, YouTube HDR, Netflix e DAZN sulla TV;
 - Universal Ambient Light con Smoothing acceso: al PC, a immagine ferma, la striscia poteva spegnersi;
+- pulsanti delle scene scure nelle app: giudizio a occhio con un film, prova con la Xbox e valori limite;
+- riavvio completo di TV e Fire Stick con le app 1.10 e 1.6;
 - striscia RGBW;
 - [modifica RGBW](rgbw-mod.md): montata e alimentata senza strisce (12,11 V sulla linea dei +12 V); mancano la tensione sul filo dati, la striscia originale dopo la modifica, il condensatore e la prova sotto carico.
 

@@ -35,6 +35,17 @@ public final class CaptureService extends Service {
     static volatile boolean running;
     static volatile String status = "Fermo";
     static volatile long sent, frames;
+    static volatile float[] gains = Grid.gains(1);
+
+    /** Scene scure rispetto alla TV, in passi da 0,1: positivo = più chiare. 0 = come la TV. */
+    static final String SHADOWS = "ombre";
+    static final int MAX_SHADOWS = 4;
+
+    static int shadows(Context c) {
+        return Math.max(-MAX_SHADOWS, Math.min(MAX_SHADOWS, c.getSharedPreferences("led", MODE_PRIVATE).getInt(SHADOWS, 0)));
+    }
+
+    static void useShadows(int steps) { gains = Grid.gains(1 - steps / 10f); }
 
     private HandlerThread thread;
     private Handler handler;
@@ -71,6 +82,7 @@ public final class CaptureService extends Service {
         final String address = i.getStringExtra(HOST);
         running = true;
         sent = frames = 0;
+        useShadows(shadows(this));
         status = "Avvio...";
         thread = new HandlerThread("cattura");
         thread.start();
@@ -108,7 +120,7 @@ public final class CaptureService extends Service {
                 loggedH = bars.cutH();
                 Log.i("ColoriLED", "bande nere: " + loggedV + " righe su " + H + " sopra e sotto, " + loggedH + " colonne su " + W + " ai lati");
             }
-            Grid.fill(p.getBuffer(), W, H, p.getPixelStride(), p.getRowStride(), bars.cutH(), bars.cutV(), counter++, packet);
+            Grid.fill(p.getBuffer(), W, H, p.getPixelStride(), p.getRowStride(), bars.cutH(), bars.cutV(), counter++, gains, packet);
             haveFrame = true;
             frames++;
         } finally {

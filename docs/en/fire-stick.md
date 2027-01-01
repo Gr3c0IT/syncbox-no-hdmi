@@ -37,7 +37,7 @@ The TCL cannot read that HDMI input because it is protected with HDCP 2.2. The a
 
 With the ready-made TCL app the Fire Stick must be on **HDMI3**, because the input is fixed in the program, and `tvambi` must be running on the TV. For another input, see [HDMI inputs](tv.md#hdmi-inputs).
 
-**Ready-made app:** download `led-colors-firestick-1.5.apk` from [Releases](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases), skip the first three commands and install that file.
+**Ready-made app:** download `led-colors-firestick-1.6.apk` from [Releases](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases), skip the first three commands and install that file.
 
 ```bash
 cd tv/firestick
@@ -55,3 +55,9 @@ To start it automatically, run this once:
 adb -s FIRE-STICK-IP:5555 shell appops set tv.fam.stick SYSTEM_ALERT_WINDOW allow
 adb -s FIRE-STICK-IP:5555 shell appops set tv.fam.stick PROJECT_MEDIA allow
 ```
+
+## Dark scenes
+
+From app 1.6, **Più chiare** (brighter) and **Più scure** (darker) adjust dark scenes for the Fire Stick only, from -4 to +4 compared with the TV. At 0, shown as "come la TV" (same as the TV), nothing is changed. It works at once, even while the app is sending.
+
+It has an effect only with the Fire Stick plugged into the TV and the app running. Through the box's HDMI input the box reads the colors by itself. To change every source, use the [TV app or the box page](tv.md#settings).

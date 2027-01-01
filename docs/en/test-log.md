@@ -2,7 +2,7 @@
 
 [Italiano](../it/test-log.md)
 
-As of 29 December 2026. All tests used one box, one TCL 55C7K, one Xbox Series X and one Fire Stick 4K Max.
+As of 1 January 2027. All tests used one box, one TCL 55C7K, one Xbox Series X and one Fire Stick 4K Max.
 
 ## Passed on real hardware
 
@@ -27,6 +27,9 @@ As of 29 December 2026. All tests used one box, one TCL 55C7K, one Xbox Series X
 | Black bars with Rakuten TV on the TCL | stable |
 | [Universal Ambient Light](https://github.com/vasmarfas/universal-ambient-light) 2.7.0 on the TCL sending to the box, YouTube and Xbox | 28-31 updates/s; 20 s on a still picture without losing the source |
 | TCL app updated from 1.9 to 1.9.1 | settings and authorization kept; sender restarted by the app in 12 s after being stopped, 60 updates/s |
+| TCL app 1.10, dark scene buttons | value changed on the box and applied in about 3 s; the average color changes |
+| TCL app 1.10, sender stopped on purpose | restarted by the app in 13 s, 60 updates/s |
+| Fire Stick app 1.6, dark scene buttons with a dark video in VLC | brighter at +2, darker at -2, back to the same color at 0 |
 | Police lights in GTA VI | siren and slow red seen in play |
 
 ## Known limits
@@ -51,6 +54,8 @@ As of 29 December 2026. All tests used one box, one TCL 55C7K, one Xbox Series X
 - other sources and apps through the box's HDMI input, including Netflix and DAZN;
 - set-top boxes, YouTube HDR, Netflix and DAZN on the TV;
 - Universal Ambient Light with Smoothing on: in a computer test a still picture could turn the strip off;
+- dark scene buttons of the apps: judged by eye with a movie, with the Xbox and at the ends of their range;
+- full restart of the TV and Fire Stick with apps 1.10 and 1.6;
 - the RGBW strip;
 - the [RGBW mod](rgbw-mod.md): fitted and powered without strips (12.11 V on the +12 V line); still to do are the voltage on the data wire, the original strip after the mod, the capacitor and a load test.
 

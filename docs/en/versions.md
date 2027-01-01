@@ -1,6 +1,8 @@
-# BK7238 firmware versions
+# Versions
 
 [Italiano](../it/versions.md)
+
+## BK7238 firmware
 
 | Version | What is new | Status |
 |---|---|---|
@@ -19,6 +21,14 @@
 | 0.1 | vevsvevs base, with ESP32 updates over Wi-Fi | tested on the box |
 
 Version 0.2 was a trial for the RGBW strip. It was never loaded on a box and `hdmi_syncbox_rgbw.yaml` now replaces it.
+
+## TV and Fire Stick apps
+
+| App | What is new | Status |
+|---|---|---|
+| TV 1.10 | buttons to brighten or darken dark scenes, for every source | tested live on the TCL 55C7K |
+| Fire Stick 1.6 | the same buttons, for the Fire Stick colors only | tested live on a Fire Stick 4K Max with VLC |
+| TV 1.9.1 | license texts inside the app | tested live |
 
 ## Starting profiles
 

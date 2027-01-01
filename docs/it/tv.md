@@ -44,11 +44,11 @@ Atteso: `attivo` e circa 60 fps. `tv.sh ferma` lo arresta, `tv.sh pulisci` togli
 
 ## 3. Avvio automatico
 
-**App già pronta:** scaricare `led-colors-tv-1.9.1.apk` dalle [release](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases), poi:
+**App già pronta:** scaricare `led-colors-tv-1.10.apk` dalle [release](https://github.com/Gr3c0IT/syncbox-no-hdmi/releases), poi:
 
 ```bash
 adb connect IP-TV
-adb -s IP-TV:5555 install -r led-colors-tv-1.9.1.apk
+adb -s IP-TV:5555 install -r led-colors-tv-1.10.apk
 adb -s IP-TV:5555 shell appops set tv.fam.tcl AUTO_START allow
 ```
 
@@ -93,7 +93,8 @@ Sul TCL provato, il Debug USB apre la porta 5555 a tutta la rete di casa. Chiede
 
 ## Regolazioni
 
-- **Scene scure:** `GAMMA=0.4 ./tv.sh avvia` le schiarisce; il valore predefinito è 0,5. Con la box v0.8 o successiva si regola dalla sua pagina.
+- **Scene scure:** `GAMMA=0.4 ./tv.sh avvia` le schiarisce; il valore predefinito è 0,5. Con la box v0.8 o successiva si regola dalla sua pagina o dall'app Colori LED TV.
+  Dalla versione 1.10 dell'app, **Più chiare** e **Più scure** cambiano il valore "Scene scure" della box, da 0,30 a 1,00: più è basso, più le ombre sono chiare. Vale per tutte le sorgenti e un cambio di profilo lo sostituisce.
 - **Bande nere:** vengono tolte dopo circa 1 secondo, fino al 20 % sopra e sotto e al 14 % ai lati.
 - **Effetti:** si accendono da "Effetti nei giochi" nella pagina della box. `--fx-demo polizia` li mostra senza giocare.
 

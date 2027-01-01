@@ -134,6 +134,7 @@ Sono regole scritte a mano e tarate su registrazioni del gioco, non un modello d
 - app che lo riavvia all'accensione della TV;
 - app per la Fire Stick;
 - eliminazione delle bande nere dei film;
+- pulsanti per schiarire o scurire le [scene scure](docs/it/tv.md#regolazioni) dalle due app;
 - effetti per GTA VI, spenti in partenza: luci della polizia ed esplosioni: vedi [effetti](docs/it/game-effects.md).
 
 ## Installazione

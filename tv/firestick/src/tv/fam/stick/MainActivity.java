@@ -20,7 +20,7 @@ import android.widget.TextView;
 public final class MainActivity extends Activity {
     private EditText host;
     private Button button;
-    private TextView state;
+    private TextView state, shadows;
     private SharedPreferences prefs;
     private final Handler handler = new Handler();
 
@@ -59,6 +59,14 @@ public final class MainActivity extends Activity {
         l.addView(button, new LinearLayout.LayoutParams(p * 4, LinearLayout.LayoutParams.WRAP_CONTENT));
         state = text("", 18);
         l.addView(state);
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER);
+        shadows = text("", 18);
+        row.addView(step("Più scure", -1));
+        row.addView(shadows, new LinearLayout.LayoutParams(p * 6, LinearLayout.LayoutParams.WRAP_CONTENT));
+        row.addView(step("Più chiare", 1));
+        l.addView(row);
+        shade(0);
         CheckBox auto = new CheckBox(this);
         auto.setText("Avvia da solo all'accensione");
         auto.setTextSize(18);
@@ -69,6 +77,21 @@ public final class MainActivity extends Activity {
         setContentView(l);
         if (host.length() == 0) host.requestFocus(); else button.requestFocus();
         button.setOnClickListener(v -> toggle());
+    }
+
+    private Button step(String label, int by) {
+        Button b = new Button(this);
+        b.setText(label);
+        b.setOnClickListener(v -> shade(by));
+        return b;
+    }
+
+    /** Vale subito, anche mentre la cattura è attiva. */
+    private void shade(int by) {
+        int max = CaptureService.MAX_SHADOWS, n = Math.max(-max, Math.min(max, CaptureService.shadows(this) + by));
+        if (by != 0) prefs.edit().putInt(CaptureService.SHADOWS, n).apply();
+        CaptureService.useShadows(n);
+        shadows.setText("Gamma scene scure: " + (n == 0 ? "come la TV" : (n > 0 ? "+" : "") + n));
     }
 
     private TextView text(String s, int size) {

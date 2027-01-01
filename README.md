@@ -25,6 +25,7 @@ You can use the firmware without the mod.
 - **Your video signal skips the box.** Tested with an Xbox in 4K at 120 Hz, plugged straight into the TV.
 - **Built-in TV apps work too**, as long as they allow screen reading. YouTube does.
 - **No root** on the TV.
+- **Dark scenes your way**: [brighten or darken them](docs/en/tv.md#settings) from the TV and Fire Stick apps.
 - **Everything runs locally**: phone-friendly web page, light profiles, zone map and browser updates.
 
 **When the TV reads the screen, protected video gives no colors.** If the TV or an app blocks screen reading, the strip gets nothing, and this project does not bypass that.

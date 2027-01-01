@@ -69,7 +69,7 @@ public final class KeeperService extends Service {
                     copied = false;
                 }
                 if (!copied) { copy(adb, "tvambi", true); copy(adb, "zone-map.json", false); copied = true; }
-                String box = box();
+                String box = box(this);
                 if (box == null) status = "Box non trovata sulla rete: premi Ferma e scrivi il suo indirizzo";
                 else check(adb, box);
             } catch (Exception e) {
@@ -126,8 +126,8 @@ public final class KeeperService extends Service {
     }
 
     /** Indirizzo della box: quello scritto dall'utente, altrimenti il nome in rete, altrimenti l'ultimo che ha funzionato. */
-    private String box() {
-        SharedPreferences p = prefs(this);
+    static String box(Context c) {
+        SharedPreferences p = prefs(c);
         String fixed = p.getString(FIXED, "");
         if (!fixed.isEmpty()) return fixed;
         try {

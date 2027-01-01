@@ -212,4 +212,43 @@ class Ombre(unittest.TestCase):
         for c in ((40, 20, 10), (8, 16, 32), (200, 100, 50)):
             o = self.z(c); k = max(o) / max(c)
             for a, b in zip(c, o): self.assertAlmostEqual(a * k, b, delta=2)
+@unittest.skipUnless(__import__("shutil").which("javac"), "manca javac")
+class GammaApp(unittest.TestCase):
+    """Regolazione delle scene scure nelle due app, sul codice Java vero."""
+    def java(self, nome, sorgente, corpo, *arg):
+        d = Path(TMP.name) / nome; d.mkdir(exist_ok=True); pacchetto = "tcl" if "tcl" in sorgente else "stick"
+        (d / "T.java").write_text(f"package tv.fam.{pacchetto}; import java.nio.*; public class T {{ public static void main(String[] a) throws Exception {{ {corpo} }} }}")
+        subprocess.run(["javac", "-d", str(d), str(d / "T.java"), str(QUI / sorgente)], check=True, stderr=subprocess.DEVNULL)
+        return subprocess.run(["java", "-cp", str(d), f"tv.fam.{pacchetto}.T", *arg], check=True, capture_output=True, text=True).stdout.split()
+    def test_fire_stick(self):
+        # una riga per gamma e livello: colore (v, v/2, v/4) su tutta la griglia, un pixel per cella
+        out = self.java("grid", "firestick/src/tv/fam/stick/Grid.java", """for (int s = -4; s <= 4; s++) for (int v = 0; v < 256; v++) {
+ byte[] p = new byte[32 * 15 * 4], o = Grid.newPacket(); for (int i = 0; i < p.length; i += 4) { p[i] = (byte) v; p[i + 1] = (byte) (v / 2); p[i + 2] = (byte) (v / 4); }
+ Grid.fill(ByteBuffer.wrap(p), 32, 15, 4, 128, 0, 0, 0, Grid.gains(1 - s / 10f), o); System.out.println((o[8] & 255) + "," + (o[9] & 255) + "," + (o[10] & 255)); }""")
+        v = [tuple(map(int, r.split(","))) for r in out]; self.assertEqual(len(v), 9 * 256); t = {s: v[(s + 4) * 256:(s + 5) * 256] for s in range(-4, 5)}
+        self.assertEqual(t[0], [(i, i // 2, i // 4) for i in range(256)])   # 0 = identico a prima
+        for s, r in t.items():
+            top = [x[0] for x in r]
+            with self.subTest(s): self.assertEqual((top[:3] if s >= 0 else [0, 1, 2], top[255]), ([0, 1, 2], 255)); self.assertEqual(top, sorted(top))
+            for i in range(40, 256): self.assertAlmostEqual(r[i][1] / r[i][0], (i // 2) / i, delta=.04)
+            if s < 4: self.assertTrue(all(a[0] <= b[0] for a, b in zip(r, t[s + 1])))
+        self.assertAlmostEqual(t[4][32][0], 255 * (32 / 255) ** .6, delta=1); self.assertAlmostEqual(t[-4][32][0], 255 * (32 / 255) ** 1.4, delta=1)
+    def test_tcl_e_box(self):
+        st = {"g": .5, "rotta": False}; visti = []
+        class H(http.server.BaseHTTPRequestHandler):
+            def r(s, c, b=b""): s.send_response(c); s.send_header("Content-Length", str(len(b))); s.end_headers(); s.wfile.write(b)
+            def do_GET(s): s.r(200, b"{}" if st["rotta"] else b'{"rev":"0a","gamma":%.2f,"lampi":false,"polizia":false,"intensita":70}' % st["g"]) if s.path == "/tv.json" else s.r(404)
+            def do_POST(s):
+                visti.append((s.path, s.headers["Content-Length"])); u, q = s.path.split("?value=")
+                if u != "/number/TV%3A%20shadow%20curve/set": return s.r(404)
+                st["g"] = float(q); s.r(200)
+            def log_message(s, *a): pass
+        srv = http.server.HTTPServer(("127.0.0.1", 0), H); threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.addCleanup(srv.server_close); self.addCleanup(srv.shutdown)
+        def cambia(*passi): return self.java("tcl", "tcl/src/tv/fam/tcl/Shadows.java", 'for (int i = 1; i < a.length; i++) try { System.out.println(Shadows.change("http://127.0.0.1:" + a[0], Integer.parseInt(a[i]))); } catch (java.io.IOException e) { System.out.println("errore"); }', str(srv.server_port), *map(str, passi))
+        self.assertEqual(cambia(0), ["50"]); self.assertEqual(visti, [])                      # leggere non scrive
+        self.assertEqual(cambia(-5, -5, 5), ["45", "40", "45"]); self.assertEqual((st["g"], visti[-1][1]), (.45, "0"))
+        st["g"] = .3; n = len(visti); self.assertEqual(cambia(-5), ["30"]); self.assertEqual(len(visti), n)   # ai limiti non scrive
+        st["g"] = 1; self.assertEqual(cambia(5, -5), ["100", "95"])
+        st["rotta"] = True; self.assertEqual(cambia(-5), ["errore"]); self.assertEqual(st["g"], .95)
 if __name__ == "__main__": unittest.main()
